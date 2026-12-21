@@ -13,7 +13,7 @@ También puedes abrir `index.html` en un navegador.
 | W A S D | moverse |
 | Ratón | mirar |
 | Clic izquierdo | romper bloque / atacar |
-| Clic derecho | poner bloque / abrir un horno |
+| Clic derecho | poner bloque / abrir un horno o un cofre / dormir en una cama |
 | Clic derecho (mantener) | comer |
 | Clic derecho con armadura | ponértela |
 | 1–0 / rueda | elegir casilla |
@@ -34,7 +34,9 @@ También puedes abrir `index.html` en un navegador.
 - Antorchas (carbón + palo = 4): se ponen en el suelo o en paredes e iluminan de noche y en cuevas.
 - Horno (8 piedra rota): clic derecho para abrirlo. Funde minerales en lingotes, arena en vidrio, piedra rota en piedra y troncos en carbón, y asa la carne. Cada objeto tarda 10 s; el carbón dura 80 s y la madera 15 s. Brilla mientras funciona.
 - Barra de comida: correr, saltar y curarte gasta comida. Con hambre no puedes correr y no te curas.
-- Comida: manzanas (caen de las hojas) y carne de los lanudos, animales mansos que pasean de día. La carne se asa con carbón.
+- Cofres (8 tablones): 27 casillas para guardar cosas. Si rompes el cofre, suelta todo lo que tenía.
+- Camas (3 lana + 3 tablones): miden dos bloques. Al usarla guardas tu punto de reaparición; de noche duermes hasta la mañana, si no hay criaturas cerca. En el Inframundo no se puede dormir.
+- Comida: manzanas (caen de las hojas) y carne de los lanudos (que también sueltan lana), animales mansos que pasean de día. La carne se asa con carbón.
 - Armaduras de cuero, hierro, diamante e infernita: casco, peto, grebas y botas. Reducen el daño de golpes, fuego y explosiones.
 - Inventario de 30 casillas, 4 casillas de armadura y más de 40 recetas.
 - El Inframundo, una dimensión de fuego. Al poner un Portal se construye un marco de ladrillo ígneo con el portal dentro; entra para viajar.
