@@ -20,21 +20,21 @@ También puedes abrir `index.html` en un navegador.
 | Espacio | saltar / nadar (junto a la orilla sales del agua) |
 | Ctrl o doble W | correr (gasta comida) |
 | Shift | agacharse (no te caes de los bordes) |
-| E | inventario, armadura y fabricar |
+| E o botón «Inventario» | inventario, armadura y fabricar |
 | F | volar (modo creativo) |
 | Esc | pausa |
 
 ## Qué tiene
 
 - Modo supervivencia y modo creativo.
-- Mundo generado con colinas, árboles, playas, agua y cuevas.
+- Mundo de 100 × 100 chunks (1600 × 1600 bloques) con colinas, montañas, árboles, playas, océanos y cuevas. Se carga alrededor del jugador mientras caminas.
 - Minerales: carbón, hierro, oro, diamante e infernita.
 - Picos y espadas de madera, piedra, hierro, diamante e infernita.
 - Barra de comida: correr, saltar y curarte gasta comida. Con hambre no puedes correr y no te curas.
 - Comida: manzanas (caen de las hojas) y carne de los lanudos, animales mansos que pasean de día. La carne se asa con carbón.
 - Armaduras de cuero, hierro, diamante e infernita: casco, peto, grebas y botas. Reducen el daño de golpes, fuego y explosiones.
 - Inventario de 30 casillas, 4 casillas de armadura y más de 40 recetas.
-- El Inframundo, una dimensión de fuego a la que se llega con un portal.
+- El Inframundo, una dimensión de fuego. Al poner un Portal se construye un marco de ladrillo ígneo con el portal dentro; entra para viajar.
 - El Wyrm de Ceniza, un dragón jefe que se despierta con una Ofrenda de brasa en el Inframundo.
 - Ciclo de día y noche, sombras, nubes de bloques en 3D, agua y lava animadas, y criaturas de noche.
 - Hierba alta, flores, robles y abedules; el verde del pasto cambia según la zona y las cuevas son oscuras.
@@ -52,3 +52,8 @@ Pulsa **Multijugador**, escribe tu nombre y un código de mundo, y comparte ese 
 
 - La partida no se guarda entre visitas.
 - Las construcciones de un jugador desaparecen del mundo compartido cuando ese jugador se va.
+
+## Archivos
+
+- `index.html`: el juego.
+- `three.min.js` (three.js r128) y `peerjs.min.js` (PeerJS 1.5.5): copias de las librerías, por si no cargan desde internet. Las dos tienen licencia MIT.
