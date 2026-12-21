@@ -14,11 +14,13 @@ También puedes abrir `index.html` en un navegador.
 | Ratón | mirar |
 | Clic izquierdo | romper bloque / atacar |
 | Clic derecho | poner bloque |
+| Clic derecho (mantener) | comer |
+| Clic derecho con armadura | ponértela |
 | 1–0 / rueda | elegir casilla |
 | Espacio | saltar / nadar (junto a la orilla sales del agua) |
-| Ctrl | correr |
+| Ctrl o doble W | correr (gasta comida) |
 | Shift | agacharse (no te caes de los bordes) |
-| E | inventario y fabricar |
+| E | inventario, armadura y fabricar |
 | F | volar (modo creativo) |
 | Esc | pausa |
 
@@ -28,10 +30,15 @@ También puedes abrir `index.html` en un navegador.
 - Mundo generado con colinas, árboles, playas, agua y cuevas.
 - Minerales: carbón, hierro, oro, diamante e infernita.
 - Picos y espadas de madera, piedra, hierro, diamante e infernita.
-- Inventario de 30 casillas y 28 recetas.
+- Barra de comida: correr, saltar y curarte gasta comida. Con hambre no puedes correr y no te curas.
+- Comida: manzanas (caen de las hojas) y carne de los lanudos, animales mansos que pasean de día. La carne se asa con carbón.
+- Armaduras de cuero, hierro, diamante e infernita: casco, peto, grebas y botas. Reducen el daño de golpes, fuego y explosiones.
+- Inventario de 30 casillas, 4 casillas de armadura y más de 40 recetas.
 - El Inframundo, una dimensión de fuego a la que se llega con un portal.
 - El Wyrm de Ceniza, un dragón jefe que se despierta con una Ofrenda de brasa en el Inframundo.
-- Ciclo de día y noche, sombras, agua y lava animadas, y criaturas de noche.
+- Ciclo de día y noche, sombras, nubes de bloques en 3D, agua y lava animadas, y criaturas de noche.
+- Hierba alta, flores, robles y abedules; el verde del pasto cambia según la zona y las cuevas son oscuras.
+- Menú principal con el mundo de fondo y opciones de gráficos, distancia de visión, campo de visión y sensibilidad.
 
 ## Multijugador
 
