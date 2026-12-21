@@ -4,7 +4,9 @@ Juego sandbox de bloques en 3D en primera persona, hecho con HTML y three.js. To
 
 ## Cómo jugar
 
-Abre `index.html` en un navegador, o usa el enlace de GitHub Pages del repositorio.
+Juega en línea: https://1305534-ship-it.github.io/mundo-de-bloques/
+
+También puedes abrir `index.html` en un navegador.
 
 | Tecla | Acción |
 |---|---|
@@ -31,7 +33,15 @@ Abre `index.html` en un navegador, o usa el enlace de GitHub Pages del repositor
 - El Wyrm de Ceniza, un dragón jefe que se despierta con una Ofrenda de brasa en el Inframundo.
 - Ciclo de día y noche, sombras, agua y lava animadas, y criaturas de noche.
 
+## Multijugador
+
+Pulsa **Multijugador**, escribe tu nombre y un código de mundo, y comparte ese código con tus amigos. Quien tenga el mismo código entra al mismo mundo.
+
+- Fuera de claude.ai los navegadores se conectan directamente entre sí (WebRTC, con el servidor público de PeerJS para encontrarse).
+- El primero en entrar hace de anfitrión. Si se va, otro jugador toma su lugar.
+- En algunas redes muy cerradas (empresas, colegios) la conexión directa puede fallar.
+
 ## Limitaciones fuera de claude.ai
 
-- El multijugador solo funciona dentro de claude.ai.
 - La partida no se guarda entre visitas.
+- Las construcciones de un jugador desaparecen del mundo compartido cuando ese jugador se va.

@@ -1145,7 +1145,10 @@ async function joinMP(){
   const nick=cleanName($('nick').value),code=($('code').value||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20)||'mundo';
   $('code').value=code;$('nick').value=nick;$('bJoin').disabled=true;$('mpst').textContent='Entrando…';
   if(!mp)spState=spSnap();
-  let r;try{r=await room.join('mb-'+code)}catch(e){r=room}
+  let r;
+  if(room){try{r=await room.join('mb-'+code)}catch(e){r=room}}
+  else{$('mpst').textContent='Buscando el mundo «'+code+'»…';
+    try{r=await p2pJoin(code)}catch(e){$('mpst').textContent='No se pudo conectar. Revisa tu internet y vuelve a intentarlo.';$('bJoin').disabled=false;return}}
   mp={r,code,nick,seed:codeHash(code)%100000,clock:0,meta:new Map(),mine:[],av:new Map(),sw:0,un:[],ed:[new Map(),new Map()]};
   mode=$('mpC').checked?'creative':'survival';
   backPos=null;loadDim(0);
@@ -1164,13 +1167,85 @@ function leaveMP(){
 function mpStatus(){
   const st=$('mpst');
   if(!roomReady){st.textContent='Conectando al servicio multijugador…';$('bJoin').disabled=true;return}
-  if(!room){st.textContent='El multijugador no está disponible en esta vista. Funciona al abrir la página en claude.ai con tu sesión iniciada.';$('bJoin').disabled=true;return}
+  if(!room&&inClaude){st.textContent='El multijugador no está disponible en esta vista. Funciona al abrir la página en claude.ai con tu sesión iniciada.';$('bJoin').disabled=true;return}
+  if(!room){st.textContent='Conexión directa: los jugadores con el mismo código se conectan entre sí.';$('bJoin').disabled=false;return}
   st.textContent='';$('bJoin').disabled=false;
 }
-if(window.claude&&window.claude.use){
+const inClaude=!!(window.claude&&window.claude.use);
+if(inClaude){
   const to=setTimeout(()=>{roomReady=true;mpStatus()},20000);
   window.claude.use('room').then(r=>{room=r;roomReady=true;clearTimeout(to);mpStatus()},()=>{roomReady=true;clearTimeout(to);mpStatus()});
-}else{roomReady=true}
+}else{roomReady=true;mpStatus()}
+addEventListener('pagehide',()=>{if(mp&&mp.r!==room&&mp.r.leave)mp.r.leave()});
+
+// ---- conexión directa entre navegadores (fuera de claude.ai, p. ej. GitHub Pages) ----
+// El primero en entrar con un código hace de anfitrión y reenvía el estado de cada jugador a los demás.
+// Ofrece las mismas funciones que la sala de claude.ai: presence, onPeers y leave.
+let peerLib=null;
+function loadPeer(){return peerLib||(peerLib=new Promise((ok,no)=>{if(window.Peer)return ok();const sc=document.createElement('script');
+  sc.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';sc.onload=()=>ok();sc.onerror=()=>{peerLib=null;no(new Error('load'))};document.head.append(sc)}))}
+async function p2pJoin(code){
+  await loadPeer();
+  const hostId='mundo-de-bloques-'+code;
+  const st={me:'',host:false,peer:null,conns:new Map(),hostConn:null,pres:{},pending:{},others:new Map(),hs:[],dead:false,timer:0};
+  const P=(id,pr,me)=>Object.freeze({peer:id,by:null,isMe:me,sameTab:me,kind:'viewer',guest:false,presence:pr||{},updatedAt:Date.now()});
+  const snap=()=>[P(st.me,st.pres,true),...[...st.others].map(([id,pr])=>P(id,pr,false))];
+  const fire=(j,u,l)=>{const peers=snap();st.hs.forEach(h=>{try{h({peers,joined:j,left:l,updated:u})}catch(e){}})};
+  const setOther=(id,patch,full)=>{if(typeof id!=='string'||id===st.me||!patch||typeof patch!=='object')return;
+    const had=st.others.has(id),pr=full?{}:{...st.others.get(id)};
+    for(const k in patch){if(k==='__proto__')continue;if(patch[k]===null)delete pr[k];else pr[k]=patch[k]}
+    st.others.set(id,pr);const pe=P(id,pr,false);fire(had?[]:[pe],had?[pe]:[],[])};
+  const drop=id=>{if(!st.others.has(id))return;const pr=st.others.get(id);st.others.delete(id);fire([],[],[P(id,pr,false)])};
+  const send=(c,m)=>{try{if(c&&c.open)c.send(m)}catch(e){}};
+  const bcast=(m,except)=>st.conns.forEach((c,id)=>{if(id!==except)send(c,m)});
+  function onMsg(from,m){
+    if(!m||typeof m!=='object'||JSON.stringify(m).length>8000)return;
+    if(st.host){if(m.t==='p'){setOther(from,m.patch);bcast({t:'p',id:from,patch:m.patch},from)}}
+    else if(m.t==='all'&&m.peers&&typeof m.peers==='object'){for(const id of Object.keys(m.peers))setOther(id,m.peers[id],true)}
+    else if(m.t==='p')setOther(m.id,m.patch);
+    else if(m.t==='left')drop(m.id);
+  }
+  function asHost(peer){
+    st.host=true;st.peer=peer;st.me=peer.id;
+    peer.on('connection',c=>{
+      c.on('open',()=>{st.conns.set(c.peer,c);const all={[st.me]:st.pres};st.others.forEach((pr,id)=>all[id]=pr);send(c,{t:'all',peers:all})});
+      c.on('data',m=>onMsg(c.peer,m));
+      const gone=()=>{if(st.conns.get(c.peer)!==c)return;st.conns.delete(c.peer);drop(c.peer);bcast({t:'left',id:c.peer})};
+      c.on('close',gone);c.on('error',gone);
+    });
+  }
+  function asClient(peer){
+    st.host=false;st.peer=peer;st.me=peer.id;
+    const c=peer.connect(hostId,{reliable:true});st.hostConn=c;
+    c.on('open',()=>send(c,{t:'p',patch:st.pres}));
+    setTimeout(()=>{if(!st.dead&&st.hostConn===c&&!c.open)$('players').textContent='No se pudo conectar con el anfitrión. Puede que tu red bloquee la conexión directa.'},12000);
+    c.on('data',m=>onMsg(hostId,m));
+    const lost=()=>{if(st.dead||st.hostConn!==c)return;st.hostConn=null;[...st.others.keys()].forEach(drop);try{peer.destroy()}catch(e){}
+      setTimeout(()=>{if(!st.dead)connect().catch(()=>{})},400+Math.random()*1600)}; // el anfitrión se fue: alguien toma su lugar
+    c.on('close',lost);c.on('error',lost);
+  }
+  function connect(){return new Promise((ok,no)=>{
+    const h=new Peer(hostId);let done=false;
+    const keep=pe=>pe.on('disconnected',()=>{if(!st.dead)try{pe.reconnect()}catch(e){}});
+    h.on('open',()=>{if(done)return;done=true;keep(h);asHost(h);ok()});
+    h.on('error',e=>{if(done)return;done=true;try{h.destroy()}catch(x){}
+      if(e.type!=='unavailable-id')return no(e);
+      const c=new Peer();let ready=false;
+      c.on('open',()=>{ready=true;keep(c);asClient(c);ok()});
+      c.on('error',er=>{if(!ready)return no(er);if(er.type==='peer-unavailable'&&st.hostConn){const hc=st.hostConn;hc.emit?hc.emit('close'):0}});
+    });
+    setTimeout(()=>{if(!done){done=true;no(new Error('timeout'))}},15000);
+  })}
+  await connect();
+  const flush=()=>{st.timer=0;const patch=st.pending;st.pending={};if(st.host)bcast({t:'p',id:st.me,patch});else send(st.hostConn,{t:'p',patch})};
+  return{
+    presence(patch){for(const k in patch){if(patch[k]===null)delete st.pres[k];else st.pres[k]=patch[k];st.pending[k]=patch[k]}
+      if(!st.timer)st.timer=setTimeout(flush,66);return Promise.resolve()},
+    onPeers(h){st.hs.push(h);setTimeout(()=>h({peers:snap(),joined:snap(),left:[],updated:[]}),0);return()=>{st.hs=st.hs.filter(x=>x!==h)}},
+    peers:snap,connected:()=>true,
+    leave(){st.dead=true;try{st.peer.destroy()}catch(e){}return Promise.resolve()},
+  };
+}
 
 // ================= Estados y menús =================
 function freshPlayer(){
