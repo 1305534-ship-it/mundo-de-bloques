@@ -18,6 +18,7 @@ canvas#c{display:block;width:100vw;height:100vh}
 #lava{inset:0;background:rgba(230,90,10,.55);opacity:0}
 #hurt{inset:0;box-shadow:inset 0 0 160px 40px rgba(200,0,0,.75);opacity:0;transition:opacity .25s}
 #cross{left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;mix-blend-mode:difference}
+#bowB{left:50%;top:calc(50% + 16px);width:44px;height:5px;margin-left:-22px;background:rgba(0,0,0,.55);border:1px solid #000}#bowB b{display:block;height:100%;width:0;background:#fff}
 #cross:before,#cross:after{content:"";position:absolute;background:#fff}
 #cross:before{left:9px;top:0;width:2px;height:20px}#cross:after{top:9px;left:0;height:2px;width:20px}
 #info{left:10px;top:8px;font-size:14px;text-shadow:1px 1px #000;line-height:1.5}
@@ -98,7 +99,7 @@ input[type=radio]{width:20px;height:20px;accent-color:#7fbf3f}
 <canvas id="c"></canvas>
 <div id="hud">
   <div id="water"></div><div id="lava"></div><div id="hurt"></div>
-  <div id="vig"></div><div id="boss" hidden>Wyrm de Ceniza<i><b id="bossB"></b></i></div><div id="cross"></div><div id="info"></div><div id="players"></div><div id="name"></div>
+  <div id="vig"></div><div id="boss" hidden>Wyrm de Ceniza<i><b id="bossB"></b></i></div><div id="cross"></div><div id="bowB" hidden><b></b></div><div id="info"></div><div id="players"></div><div id="name"></div>
   <canvas id="stats" width="440" height="46"></canvas>
   <div id="bar"></div>
   <button id="bInv" title="Inventario (E)">Inventario (E)</button>
@@ -154,6 +155,7 @@ input[type=radio]{width:20px;height:20px;accent-color:#7fbf3f}
       <span><b>Shift</b></span><span>agacharse (no te caes de los bordes)</span>
       <span><b>E</b></span><span>inventario, armadura y fabricar</span>
       <span><b>F</b></span><span>volar (creativo, Shift baja)</span>
+      <span><b>Clic der. con arco</b></span><span>mantener para tensar, soltar para disparar</span>
       <span><b>V o F5</b></span><span>cambiar cámara (primera / tercera persona)</span>
       <span><b>Clic der. en mesa, horno, cofre o cama</b></span><span>usarlo</span>
       <span><b>Esc</b></span><span>pausa</span>
@@ -220,7 +222,7 @@ const AIR=0,GRASS=1,DIRT=2,STONE=3,COBBLE=4,LOG=5,PLANKS=6,LEAVES=7,SAND=8,GLASS
   TALLGRASS=29,FLOWER_R=30,FLOWER_Y=31,BIRCH_LOG=32,BIRCH_LEAVES=33,TORCH=34,FURN=39,CHEST=47,BED=51,PALE=59,OSCURA=60,END_PORTAL=61,MESA=62;
 const isChest=id=>id>=47&&id<=50,isBed=id=>id>=51&&id<=58,BED_D=[[1,0],[-1,0],[0,1],[0,-1]];
 const isFurn=id=>id>=39&&id<=46,furnOn=id=>id<43?id+4:id,furnOff=id=>id>=43?id-4:id;
-const COAL=100,IRON=101,GOLD=102,DIAMOND=103,INF=104,STICK=105,APPLE=106,RAW=107,COOKED=108,LEATHER=109,WOOL=115,STRING=116;
+const COAL=100,IRON=101,GOLD=102,DIAMOND=103,INF=104,STICK=105,APPLE=106,RAW=107,COOKED=108,LEATHER=109,WOOL=115,STRING=116,BOW=117,ARROW=118,FEATHER=119;
 const T={grassTop:0,grassSide:1,dirt:2,stone:3,cobble:4,logSide:5,logTop:6,planks:7,leaves:8,sand:9,glass:10,brick:11,water:12,bedrock:13,crack:16,
   coalOre:20,ironOre:21,goldOre:22,diamondOre:23,ironBlock:24,goldBlock:25,diamondBlock:26,ignea:27,lava:28,brasa:29,infOre:30,infBlock:31,portal:32,igneoBrick:33,ofrenda:34,egg:35,tallgrass:36,flowerR:37,flowerY:38,birchSide:39,birchTop:40,birchLeaves:41,torch:42,furnSide:43,furnFront:44,furnOn:45,furnTop:46,chestSide:47,chestFront:48,chestTop:49,bedHead:50,bedFoot:51,bedSide:52,bedItem:53,pale:54,oscura:55,endPortal:56,mesaTop:57,mesaSide:58};
 const BL=[
@@ -274,7 +276,7 @@ const MATS=['madera','piedra','hierro','diamante','infernita'],TOOLC=[[176,140,8
 const IT={
   [COAL]:{name:'Carbón'},[IRON]:{name:'Lingote de hierro'},[GOLD]:{name:'Lingote de oro'},[DIAMOND]:{name:'Diamante'},
   [INF]:{name:'Lingote de infernita'},[STICK]:{name:'Palo'},
-  [APPLE]:{name:'Manzana',food:4,sat:2.4},[RAW]:{name:'Carne cruda',food:3,sat:1.8},[COOKED]:{name:'Carne asada',food:8,sat:12.8},[LEATHER]:{name:'Cuero'},[WOOL]:{name:'Lana'},[STRING]:{name:'Hilo'},
+  [APPLE]:{name:'Manzana',food:4,sat:2.4},[RAW]:{name:'Carne cruda',food:3,sat:1.8},[COOKED]:{name:'Carne asada',food:8,sat:12.8},[LEATHER]:{name:'Cuero'},[WOOL]:{name:'Lana'},[STRING]:{name:'Hilo'},[BOW]:{name:'Arco',tool:1,bow:1},[ARROW]:{name:'Flecha'},[FEATHER]:{name:'Pluma'},
 };
 // armaduras: 4 materiales × casco, peto, grebas, botas
 const AMATS=['cuero','hierro','diamante','infernita'],APIECE=['Casco','Peto','Grebas','Botas'],APTS=[[1,3,2,1],[2,6,5,2],[3,8,6,3],[3,8,6,3]];
@@ -461,6 +463,11 @@ function drawItem(id){
   else if(id===RAW||id===COOKED){const raw=id===RAW;
     for(let y=3;y<12;y++)for(let a=3;a<14;a++){const d=Math.hypot(a-8.5,(y-7)*1.25);if(d<5.2)px(a,y,raw?(r()<.18?[250,220,210]:[214,96,96]):(r()<.15?[196,140,80]:d>4.2?[110,62,30]:[150,88,44]))}
     for(let k=0;k<4;k++){px(4-k,11+k,[236,230,214]);px(5-k,11+k,[200,192,176])}px(0,14,[236,230,214]);px(1,15,[236,230,214])}
+  else if(id===BOW){for(let k=0;k<=20;k++){const a=k/20*Math.PI/2,X=2+Math.sin(a)*11,Y=13-(1-Math.cos(a))*11;px(X,Y,[132,92,50]);px(X+.7,Y+.7,[96,64,34])}
+    for(let k=0;k<=11;k++)px(2+k,13-k,[230,230,230]);px(2,13,[96,64,34]);px(13,2,[96,64,34])}
+  else if(id===ARROW){for(let k=0;k<9;k++)px(4+k,11-k,[132,98,60]);[[12,2],[13,2],[13,3],[12,3],[11,2],[13,4]].forEach(([a,b])=>px(a,b,[170,170,176]));
+    [[2,11],[3,12],[2,12],[3,13],[4,13],[2,13]].forEach(([a,b])=>px(a,b,[240,240,240]))}
+  else if(id===FEATHER){for(let k=0;k<11;k++){px(3+k,13-k,[200,200,196]);if(k>2){px(3+k,12-k,[244,244,240]);px(4+k,13-k,[236,236,232])}}}
   else if(id===STRING){for(let k=0;k<12;k++){const t=k/11;px(3+t*10+Math.sin(t*9)*1.2,12-t*9+Math.cos(t*7),[236,236,236]);px(4+t*10+Math.sin(t*9)*1.2,12-t*9+Math.cos(t*7),[196,196,196])}}
   else if(id===WOOL){for(let y=3;y<14;y++)for(let a=2;a<14;a++){const d=Math.hypot(a-7.5,(y-8.5)*1.15);if(d<5.6-((a*7+y*3)%4===0?.8:0))px(a,y,d>4.6?[196,196,190]:vary(((a+y)%3?[240,240,234]:[222,222,216]),r,8))}}
   else if(id===LEATHER){for(let y=3;y<14;y++)for(let a=2;a<14;a++){const e=(a===2||a===13||y===3||y===13);if((a+y)%9===0&&e)continue;px(a,y,e?[110,64,34]:vary([150,92,52],r,22))}}
@@ -918,10 +925,10 @@ const p={x:WX/2+.5,y:30,z:WZ/2+.5,r:.3,h:1.8,vy:0,yaw:0,pitch:-.15,ground:false,
   food:20,sat:5,exh:0,sprint:false,armor:[0,0,0,0]};
 const NSLOT=30;
 let mode='survival',state='menu',inv=Array(NSLOT).fill(null),sel=0;
-const CREATIVE_BAR=[GRASS,STONE,PLANKS,LOG,GLASS,TORCH,MESA,FURN,CHEST,SWORD(4)];
+const CREATIVE_BAR=[GRASS,STONE,PLANKS,LOG,TORCH,MESA,FURN,CHEST,BOW,SWORD(4)];
 const keys={};
 const eye=new THREE.Vector3(),camDir=new THREE.Vector3();
-const fx={bob:0,bobA:0,dip:0,shake:0,swing:0,fov:72,hurtT:0,regen:0,drown:0,inv:0,burn:0,starve:0,eat:0};
+const fx={bob:0,bobA:0,dip:0,shake:0,swing:0,fov:72,hurtT:0,regen:0,drown:0,inv:0,burn:0,starve:0,eat:0,draw:0};
 const armorPts=()=>p.armor.reduce((a,id)=>a+(id&&IT[id]?IT[id].armor.pts:0),0);
 const liqAt=(x,y,z)=>{const b=get(Math.floor(x),Math.floor(y),Math.floor(z));return b===WATER||b===LAVA?b:0};
 let deadWhy='';
@@ -1001,7 +1008,7 @@ function updatePlayer(dt){
   fx.bobA=lerp(fx.bobA,moving?Math.min(1,hs/4.3):0,Math.min(1,dt*10));
   fx.bob+=hs*dt*2.1;
   fx.dip=Math.max(0,fx.dip-dt*.9);fx.shake=Math.max(0,fx.shake-dt*1.6);fx.inv-=dt;
-  fx.fov=lerp(fx.fov,opt.fov+(sprint&&hs>4?9:0)+(p.fly&&hs>4?5:0),Math.min(1,dt*6));
+  fx.fov=lerp(fx.fov,opt.fov+(sprint&&hs>4?9:0)+(p.fly&&hs>4?5:0)-(fx.draw>0?fx.draw*12:0),Math.min(1,dt*6));
 }
 // el jugador visto desde fuera (tercera persona): un explorador de bloques propio del juego
 let camMode=0;
@@ -1016,6 +1023,7 @@ function updateMe(dt){
   const sp=Math.min(8,Math.hypot(p.x-me.lx,p.z-me.lz)/Math.max(dt,1e-4));me.lx=p.x;me.lz=p.z;
   me.g.position.set(p.x,p.y-(p.crouch?.18:0),p.z);me.g.rotation.y=p.yaw;me.head.rotation.x=Math.max(-1,Math.min(1,p.pitch));
   me.swing=fx.swing;animate(me,p.ground||p.fly?sp:0,dt,false);
+  if(fx.draw>0){me.armR.rotation.x=me.armL.rotation.x=Math.PI/2+p.pitch;me.armL.rotation.y=.35}else me.armL.rotation.y=0;
   const h=heldId();if(h!==me.hid){me.hid=h;if(me.held){me.armR.remove(me.held);me.held=null}
     if(h){me.held=itemMesh(h,.28);me.held.position.set(0,-.68,-.16);if(!isBlock(h))me.held.rotation.set(0,Math.PI/2,-.6);me.armR.add(me.held)}}
 }
@@ -1035,6 +1043,7 @@ function placeCamera(dt0){
     if(camMode===2)camera.lookAt(eye);else camera.rotation.set(p.pitch,p.yaw,0)}
   const sw=Math.sin(fx.swing*Math.PI);
   if(fx.eat>0){const e=Math.min(1,fx.eat*5);hand.position.set(lerp(.56,.18,e),lerp(-.5,-.36,e)+Math.abs(Math.sin(fx.eat*14))*.05,lerp(-.95,-.7,e));hand.rotation.set(.3*e,.9*e,.2*e)}
+  else if(fx.draw>0){const d=fx.draw;hand.position.set(.42-d*.14,-.42+d*.04,-.8+d*.12);hand.rotation.set(.1,.25,-.25*d)}
   else{hand.position.set(.56+Math.sin(fx.bob)*.03*b-sw*.12,-.5-Math.abs(Math.cos(fx.bob))*.035*b-fx.dip*.4+sw*.08,-.95-sw*.18);
   hand.rotation.set(-sw*.9,sw*.4,0)}
 }
@@ -1060,6 +1069,7 @@ const RECIPES=[
   R('Herramientas',[[PLANKS,2],[STICK,1]],[SWORD(0),1]),R('Herramientas',[[COBBLE,2],[STICK,1]],[SWORD(1),1]),
   R('Herramientas',[[IRON,2],[STICK,1]],[SWORD(2),1]),R('Herramientas',[[DIAMOND,2],[STICK,1]],[SWORD(3),1]),
   R('Herramientas',[[SWORD(3),1],[INF,2]],[SWORD(4),1]),
+  R('Herramientas',[[STICK,3],[STRING,3]],[BOW,1]),R('Herramientas',[[COBBLE,1],[STICK,1],[FEATHER,1]],[ARROW,4]),
   R('Básico',[[PLANKS,4]],[MESA,1]),R('Básico',[[STRING,4]],[WOOL,1]),R('Básico',[[COBBLE,8]],[FURN,1]),R('Básico',[[PLANKS,8]],[CHEST,1]),R('Básico',[[WOOL,3],[PLANKS,3]],[BED,1]),R('Básico',[[COAL,1],[STICK,1]],[TORCH,4]),
   R('Bloques',[[COBBLE,2],[SAND,1]],[BRICK,2]),
   R('Bloques',[[IRON,4]],[IRON_BLOCK,1]),R('Bloques',[[GOLD,4]],[GOLD_BLOCK,1]),R('Bloques',[[DIAMOND,4]],[DIAMOND_BLOCK,1]),R('Bloques',[[INF,4]],[INF_BLOCK,1]),
@@ -1254,11 +1264,39 @@ function trySpawnMob(){
 function killMob(i,why){const m=mobs[i];burst(0,m.x-.5,m.y+.4,m.z-.5,why==='sun'?10:16,m.kind==='brasero'?T.lava:m.kind==='vigia'?T.oscura:m.kind==='esqueleto'?T.pale:T.bedrock);scene.remove(m.body.g);mobs.splice(i,1);
   if(why!=='hit'||mode!=='survival')return;const D=(id,n)=>{if(n>0)spawnDrop(id,m.x,m.y+.5,m.z,n)},R=k=>Math.floor(Math.random()*(k+1));
   if(m.kind==='sombra'&&Math.random()<.5)D(COAL,1);
-  if(m.kind==='esqueleto'){D(STICK,R(2));if(Math.random()<.2)D(IRON,1)}
+  if(m.kind==='esqueleto'){D(STICK,R(2));D(ARROW,R(2));if(Math.random()<.2)D(IRON,1)}
   if(m.kind==='arana')D(STRING,R(2));
   if(m.kind==='brasero'&&Math.random()<.5)D(GOLD,1);
   if(m.kind==='vigia'&&Math.random()<.2)D(DIAMOND,1)}
-function clearMobs(){mobs.forEach(m=>scene.remove(m.body.g));mobs.length=0;arrows.forEach(a=>scene.remove(a.m));arrows.length=0}
+function clearMobs(){mobs.forEach(m=>scene.remove(m.body.g));mobs.length=0;arrows.forEach(a=>scene.remove(a.m));arrows.length=0;pArrows.forEach(a=>scene.remove(a.m));pArrows.length=0}
+// ---- arco: mantén clic derecho para tensar y suelta para disparar; más tensado = más lejos y más daño (hasta 6, crítico 9) ----
+const pArrows=[];
+function shootBow(c){
+  if(mode==='survival'){if(!count(ARROW))return;take(ARROW,1)}
+  const sp=10+34*c,crit=c>=1&&Math.random()<.25;
+  const a={m:new THREE.Mesh(arrowGeo,arrowMat),x:eye.x+camDir.x*.5,y:eye.y+camDir.y*.5-.1,z:eye.z+camDir.z*.5,vx:camDir.x*sp,vy:camDir.y*sp,vz:camDir.z*sp,
+    dmg:Math.max(1,Math.round(1+5*c))*(crit?1.5:1),stuck:0,t:30,pick:mode==='survival'};
+  scene.add(a.m);pArrows.push(a);fx.swing=1;mpSwing();p.exh+=.1;
+}
+const inBox=(x,y,z,e,pad=.05)=>Math.abs(x-e.x)<e.r+pad&&Math.abs(z-e.z)<e.r+pad&&y>e.y&&y<e.y+e.h+pad;
+function updatePArrows(dt){
+  for(let i=pArrows.length-1;i>=0;i--){const a=pArrows[i];let gone=false;a.t-=dt;
+    if(a.stuck){if(a.pick&&state==='play'&&Math.hypot(a.x-p.x,a.y-p.y-.8,a.z-p.z)<1.4&&!addItem(ARROW,1))gone=true;if(a.t<=0)gone=true}
+    else{const n=Math.max(1,Math.ceil(Math.hypot(a.vx,a.vy,a.vz)*dt/.25));
+      for(let k=0;k<n&&!gone&&!a.stuck;k++){const st=dt/n;a.vy-=10*st;a.x+=a.vx*st;a.y+=a.vy*st;a.z+=a.vz*st;
+        const l=Math.hypot(a.vx,a.vz)||1,kb=(e,f)=>{e.kx=a.vx/l*f;e.kz=a.vz/l*f};
+        const m=mobs.find(e=>inBox(a.x,a.y,a.z,e));
+        if(m){m.hp-=a.dmg;m.flash=.2;m.angry=1;kb(m,5);if(m.hp<=0)killMob(mobs.indexOf(m),'hit');gone=true;break}
+        const an=animals.find(e=>inBox(a.x,a.y,a.z,e));
+        if(an){an.hp-=a.dmg;an.flash=.2;an.flee=5;kb(an,5);if(an.hp<=0)killAnimal(animals.indexOf(an));gone=true;break}
+        if(boss&&boss.pts.some((q,j)=>Math.hypot(q.x-a.x,q.y-a.y,q.z-a.z)<(j?.6:.9))){boss.hp-=a.dmg*(boss.sit>0?2:1);boss.flash=.2;if(boss.hp<=0)killBoss();gone=true;break}
+        if(BL[get(Math.floor(a.x),Math.floor(a.y),Math.floor(a.z))].solid){a.x-=a.vx*st*.6;a.y-=a.vy*st*.6;a.z-=a.vz*st*.6;a.stuck=1;a.t=20}
+      }
+      if(!gone){a.m.position.set(a.x,a.y,a.z);if(!a.stuck)a.m.lookAt(a.x+a.vx,a.y+a.vy,a.z+a.vz)}
+      if(a.t<=0||a.y<-30)gone=true}
+    if(gone){scene.remove(a.m);pArrows.splice(i,1)}
+  }
+}
 // ¿ve la criatura al jugador? (sin bloques opacos en medio)
 function sees(m){const ax=m.x,ay=m.y+m.h*.85,az=m.z,bx=p.x,by=p.y+1.5,bz=p.z,n=Math.ceil(Math.hypot(bx-ax,by-ay,bz-az)/.4);
   for(let k=1;k<n;k++){const t=k/n;if(BL[get(Math.floor(ax+(bx-ax)*t),Math.floor(ay+(by-ay)*t),Math.floor(az+(bz-az)*t))].opaque)return false}return true}
@@ -1276,7 +1314,7 @@ function updateArrows(dt){
     if(done){scene.remove(a.m);arrows.splice(i,1)}}
 }
 function updateMobs(dt){
-  updateArrows(dt);
+  updateArrows(dt);updatePArrows(dt);
   if(mode==='survival'&&(mobT-=dt)<=0){mobT=dim===0?1:2;for(let k=0;k<6;k++)trySpawnMob()}
   for(let i=mobs.length-1;i>=0;i--){const m=mobs[i],K=m.K;
     const sky=dim===0&&m.y>=topAt(Math.floor(m.x),Math.floor(m.z));
@@ -1362,7 +1400,7 @@ function killAnimal(i){const a=animals[i];burst(0,a.x-.5,a.y+.4,a.z-.5,14,T.dirt
   if(a.kind==='lanudo'){D(RAW,R(1,2));D(WOOL,R(1,2))}
   else if(a.kind==='cerdo')D(RAW,R(1,3));
   else if(a.kind==='vaca'){D(RAW,R(1,3));D(LEATHER,R(0,2))}
-  else D(RAW,1)}
+  else{D(RAW,1);D(FEATHER,R(0,2))}}
 function clearAnimals(){animals.forEach(a=>scene.remove(a.body.g));animals.length=0}
 function updateAnimals(dt){
   if(dim!==0){if(animals.length)clearAnimals();return}
@@ -1522,8 +1560,19 @@ function updateActions(dt){
       else{crack.visible=true;crack.position.set(h.x+.5,h.y+.5,h.z+.5);crack.geometry=crackGeos[Math.min(3,Math.floor(brk.p*4))]}
     }
   }else brk.p=0;
-  const food=heldIt().food;
-  if(mouseR&&state==='play'&&food&&mode==='survival'&&p.food<20){fx.eat+=dt;if(fx.eat>=1.4){fx.eat=0;eat()}}
+  const food=heldIt().food,bow=heldIt().bow;
+  if(bow&&state==='play'){
+    if(mouseR){
+      if(fx.draw===0){const t=ray(),tid=t?get(t.x,t.y,t.z):0;
+        if(t&&!p.crouch&&(isFurn(tid)||isChest(tid)||isBed(tid)||tid===MESA)){fx.draw=-1;place()}
+        else if(mode==='survival'&&!count(ARROW)){fx.draw=-1;toast('No tienes flechas.')}
+        else fx.draw=.001}
+      else if(fx.draw>0)fx.draw=Math.min(1,fx.draw+dt)}
+    else{if(fx.draw>.12)shootBow(fx.draw);fx.draw=0}
+    $('bowB').hidden=!(fx.draw>0);if(fx.draw>0)$('bowB').firstChild.style.width=fx.draw*100+'%';
+  }else{if(fx.draw){fx.draw=0;$('bowB').hidden=true}}
+  if(bow){}
+  else if(mouseR&&state==='play'&&food&&mode==='survival'&&p.food<20){fx.eat+=dt;if(fx.eat>=1.4){fx.eat=0;eat()}}
   else{fx.eat=0;if(mouseR&&state==='play'&&rep<=0&&!food){rep=.22;place()}}
   fx.swing=Math.max(0,fx.swing-dt*4);
 }

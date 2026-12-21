@@ -14,7 +14,7 @@ También puedes abrir `index.html` en un navegador.
 | Ratón | mirar |
 | Clic izquierdo | romper bloque / atacar |
 | Clic derecho | poner bloque / usar una mesa de trabajo, un horno, un cofre o una cama |
-| Clic derecho (mantener) | comer |
+| Clic derecho (mantener) | comer / tensar el arco (suelta para disparar) |
 | Clic derecho con armadura | ponértela |
 | 1–0 / rueda | elegir casilla |
 | Espacio | saltar / nadar (junto a la orilla sales del agua) |
@@ -31,6 +31,7 @@ También puedes abrir `index.html` en un navegador.
 - Mundo de más de un millón de bloques por lado: en la práctica no se acaba. Los chunks se generan y cargan poco a poco a tu alrededor mientras caminas. Tiene colinas, montañas, árboles, playas, océanos y cuevas.
 - Minerales: carbón, hierro, oro, diamante e infernita.
 - Picos y espadas de madera, piedra, hierro, diamante e infernita.
+- Arco (3 palos + 3 hilos) y flechas (1 piedra rota + 1 palo + 1 pluma = 4 flechas). Mantén clic derecho para tensar y suelta para disparar: cuanto más tensas, más lejos llega y más daño hace (hasta 6, o 9 en un golpe crítico). Las flechas caen con la gravedad, se clavan en los bloques y puedes recogerlas. Las plumas salen de las gallinas y los esqueletos también sueltan flechas.
 - Daño y vida con valores clásicos: puño 1, espadas 4 / 5 / 6 / 7 / 8, picos 2 a 6. La espada se recarga en 0,6 s y un golpe mientras caes hace ×1,5. Tú tienes 20 de vida y el Wyrm 200.
 - Antorchas (carbón + palo = 4): se ponen en el suelo o en paredes e iluminan de noche y en cuevas.
 - Horno (8 piedra rota): clic derecho para abrirlo. Funde minerales en lingotes, arena en vidrio, piedra rota en piedra y troncos en carbón, y asa la carne. Cada objeto tarda 10 s; el carbón dura 80 s y la madera 15 s. Brilla mientras funciona.
