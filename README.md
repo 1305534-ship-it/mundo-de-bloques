@@ -50,7 +50,9 @@ También puedes abrir `index.html` en un navegador.
 - El Inframundo, una dimensión de fuego. Al poner un Portal se construye un marco de ladrillo ígneo con el portal dentro; entra para viajar.
 - El Confín, una tercera dimensión: islas de piedra pálida flotando en el vacío, con torres de roca oscura. Se llega con un Portal del Confín (2 infernita + 4 cristal de brasa + 2 diamantes); al ponerlo se construye con un marco de roca oscura. Si te caes al vacío, mueres.
 - El Wyrm de Ceniza, un dragón jefe: te espera en el Confín y también se despierta con una Ofrenda de brasa en el Inframundo.
-- Tercera persona con un personaje propio (un explorador de bloques) que camina, mira y lleva lo que tienes en la mano.
+- Tercera persona con un personaje propio: un explorador con chaqueta de cuero, camisa mostaza, mochila y botas, pintado píxel a píxel. Los demás jugadores llevan la chaqueta de su color.
+- Animaciones del personaje: balanceo de brazos y piernas al caminar, inclinación al correr, respiración en reposo, agacharse, brazos abiertos al saltar o caer, brazadas al nadar, golpe con el brazo, comer, tensar el arco y destello rojo al recibir daño. El cuerpo sigue a la cabeza con un poco de retraso.
+- En primera persona, el brazo lleva la manga de la chaqueta y la mano se mueve al cambiar de objeto.
 - Ciclo de día y noche, nubes de bloques en 3D, agua y lava animadas, sin sombras proyectadas para que vaya más fluido.
 - Hierba alta, flores, robles y abedules con corteza y anillos detallados; el verde del pasto cambia según la zona y las cuevas son oscuras.
 - Menú principal con el mundo de fondo y opciones de gráficos, distancia de visión, campo de visión y sensibilidad.
