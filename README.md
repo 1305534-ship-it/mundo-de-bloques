@@ -13,7 +13,7 @@ También puedes abrir `index.html` en un navegador.
 | W A S D | moverse |
 | Ratón | mirar |
 | Clic izquierdo | romper bloque / atacar |
-| Clic derecho | poner bloque |
+| Clic derecho | poner bloque / abrir un horno |
 | Clic derecho (mantener) | comer |
 | Clic derecho con armadura | ponértela |
 | 1–0 / rueda | elegir casilla |
@@ -30,6 +30,9 @@ También puedes abrir `index.html` en un navegador.
 - Mundo de 100 × 100 chunks (1600 × 1600 bloques) con colinas, montañas, árboles, playas, océanos y cuevas. Se carga alrededor del jugador mientras caminas.
 - Minerales: carbón, hierro, oro, diamante e infernita.
 - Picos y espadas de madera, piedra, hierro, diamante e infernita.
+- Daño y vida con valores clásicos: puño 1, espadas 4 / 5 / 6 / 7 / 8, picos 2 a 6. La espada se recarga en 0,6 s y un golpe mientras caes hace ×1,5. Los lanudos tienen 10 de vida, las criaturas de noche 20, tú 20 y el Wyrm 200.
+- Antorchas (carbón + palo = 4): se ponen en el suelo o en paredes e iluminan de noche y en cuevas.
+- Horno (8 piedra rota): clic derecho para abrirlo. Funde minerales en lingotes, arena en vidrio, piedra rota en piedra y troncos en carbón, y asa la carne. Cada objeto tarda 10 s; el carbón dura 80 s y la madera 15 s. Brilla mientras funciona.
 - Barra de comida: correr, saltar y curarte gasta comida. Con hambre no puedes correr y no te curas.
 - Comida: manzanas (caen de las hojas) y carne de los lanudos, animales mansos que pasean de día. La carne se asa con carbón.
 - Armaduras de cuero, hierro, diamante e infernita: casco, peto, grebas y botas. Reducen el daño de golpes, fuego y explosiones.
@@ -37,7 +40,7 @@ También puedes abrir `index.html` en un navegador.
 - El Inframundo, una dimensión de fuego. Al poner un Portal se construye un marco de ladrillo ígneo con el portal dentro; entra para viajar.
 - El Wyrm de Ceniza, un dragón jefe que se despierta con una Ofrenda de brasa en el Inframundo.
 - Ciclo de día y noche, sombras, nubes de bloques en 3D, agua y lava animadas, y criaturas de noche.
-- Hierba alta, flores, robles y abedules; el verde del pasto cambia según la zona y las cuevas son oscuras.
+- Hierba alta, flores, robles y abedules con corteza y anillos detallados; el verde del pasto cambia según la zona y las cuevas son oscuras.
 - Menú principal con el mundo de fondo y opciones de gráficos, distancia de visión, campo de visión y sensibilidad.
 
 ## Multijugador
