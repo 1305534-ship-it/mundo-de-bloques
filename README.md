@@ -2,6 +2,8 @@
 
 Juego sandbox de bloques en 3D, en primera o tercera persona, hecho con HTML y three.js. Todo el juego está en un solo archivo: `index.html`.
 
+Es un juego original: nombre, texturas, criaturas, sonidos, logo e interfaz son propios y están hechos con código.
+
 ## Cómo jugar
 
 Juega en línea: https://1305534-ship-it.github.io/mundo-de-bloques/
@@ -13,22 +15,41 @@ También puedes abrir `index.html` en un navegador.
 | W A S D | moverse |
 | Ratón | mirar |
 | Clic izquierdo | romper bloque / atacar |
-| Clic derecho | poner bloque / usar una mesa de trabajo, un horno, un cofre o una cama |
+| Clic derecho | poner bloque / usar mesa, horno, cofre, cama, puerta o altar / hablar con un aldeano / dar de comer a un animal |
 | Clic derecho (mantener) | comer / tensar el arco (suelta para disparar) |
 | Clic derecho con armadura | ponértela |
 | 1–0 / rueda | elegir casilla |
 | Espacio | saltar / nadar (junto a la orilla sales del agua) |
 | Ctrl o doble W | correr (gasta comida) |
 | Shift | agacharse (no te caes de los bordes) |
-| E o botón «Inventario» | inventario, armadura y fabricar |
+| E o botón «Mochila» | mochila, armadura y fabricar |
+| M | mapa |
+| Q | tirar un objeto (Ctrl + Q, todos) |
+| T o Intro | chat y comandos (`/ayuda`) |
 | F | volar (modo creativo) |
 | V o F5 | cambiar la cámara: primera persona, tercera persona detrás, de frente |
 | Esc | pausa |
+
+En la mochila: clic para tomar o dejar un montón, clic derecho para la mitad o de uno en uno, Shift + clic para moverlo rápido.
+
+En el celular aparecen controles táctiles: palanca para andar, arrastrar para mirar, tocar para usar o poner y mantener para romper.
 
 ## Qué tiene
 
 - Modo supervivencia y modo creativo.
 - Mundo de más de un millón de bloques por lado: en la práctica no se acaba. Los chunks se generan y cargan poco a poco a tu alrededor mientras caminas. Tiene colinas, montañas, árboles, playas, océanos y cuevas.
+- Ocho biomas: llanura, bosque, abedular, sabana, desierto, taiga nevada, pantano y valle de ciruelos. Llueve a ratos, y en la taiga nieva.
+- Construcciones que salen siempre en el mismo sitio según la semilla:
+  - Aldeas con casas, pozo, huertos, faroles y aldeanos con oficio que cambian objetos por ámbar.
+  - Torres de saqueadores, vigiladas por arqueros y un capitán, con un cofre arriba.
+  - Minas abandonadas con escalera, soportes, rieles, telarañas y cofres.
+  - Ruinas con tesoro, algunas con un cuarto subterráneo.
+- Bloques con forma: puertas, cercas, losas, escalones, escaleras de mano, faroles y más.
+- Granja: ara con la azada, siembra, usa abono y cosecha trigo para hacer pan. Los animales se crían dándoles trigo (semillas para las gallinas) y los brotes se vuelven árboles.
+- Hachas, palas y azadas, además de picos y espadas. Las herramientas y armaduras se gastan con el uso.
+- Experiencia, niveles y un altar rúnico para reparar piezas o grabarles runas que las mejoran.
+- 22 logros, mapa, cubos de agua y lava, barriles explosivos y tomos antiguos.
+- Sonidos y música generados con código, con volumen propio en Opciones.
 - Minerales: carbón, hierro, oro, diamante e infernita.
 - Picos y espadas de madera, piedra, hierro, diamante e infernita.
 - Arco (3 palos + 3 hilos) y flechas (1 piedra rota + 1 palo + 1 pluma = 4 flechas). Mantén clic derecho para tensar y suelta para disparar: cuanto más tensas, más lejos llega y más daño hace (hasta 6, o 9 en un golpe crítico). Las flechas caen con la gravedad, se clavan en los bloques y puedes recogerlas. Las plumas salen de las gallinas y los esqueletos también sueltan flechas.
@@ -41,8 +62,9 @@ También puedes abrir `index.html` en un navegador.
 - Animales mansos (de día, sobre el pasto): lanudos (carne y lana), cerdos (carne), vacas (carne y cuero) y gallinas (carne). Tienen 10 de vida; las gallinas, 4.
 - Criaturas hostiles, de noche en la superficie y a cualquier hora en las cuevas oscuras (las antorchas las alejan):
   - Sombras: 20 de vida, 3 de daño; se queman al sol.
-  - Esqueletos: 20 de vida; disparan flechas de 3 de daño desde lejos y se queman al sol. Sueltan palos y a veces hierro.
+  - Esqueletos: 20 de vida; disparan flechas de 3 de daño desde lejos y se queman al sol. Sueltan huesos y flechas.
   - Arañas: 16 de vida, 2 de daño, rápidas y saltan. De día solo atacan si las golpeas. Sueltan hilo (4 hilos = 1 lana).
+  - Hinchones: hongos andantes que se inflan y revientan cerca de ti. Sueltan pólvora.
   - Braseros en el Inframundo (20 de vida, 4 de daño) y vigías en el Confín (40 de vida, 7 de daño; solo atacan si los golpeas).
 - Comida: manzanas (caen de las hojas) y carne de los animales. La carne se asa en el horno.
 - Armaduras de cuero, hierro, diamante e infernita: casco, peto, grebas y botas. Reducen el daño de golpes, fuego y explosiones.
@@ -59,7 +81,7 @@ También puedes abrir `index.html` en un navegador.
 
 ## Multijugador
 
-Pulsa **Multijugador**, escribe tu nombre y un código de mundo, y comparte ese código con tus amigos. Quien tenga el mismo código entra al mismo mundo.
+Pulsa **Jugar con amigos**, escribe tu nombre y un código de mundo, y comparte ese código con tus amigos. Quien tenga el mismo código entra al mismo mundo.
 
 - Fuera de claude.ai los navegadores se conectan directamente entre sí (WebRTC, con el servidor público de PeerJS para encontrarse).
 - El primero en entrar hace de anfitrión. Si se va, otro jugador toma su lugar.
@@ -68,8 +90,10 @@ Pulsa **Multijugador**, escribe tu nombre y un código de mundo, y comparte ese 
 ## Guardado
 
 - Cada mundo se guarda solo en tu navegador mientras juegas y al salir: terreno cambiado, inventario, cofres, hornos, cama, hora y posición.
-- En **Un jugador** puedes crear varios mundos con nombre, semilla, modo y dificultad, y luego editarlos, exportarlos o borrarlos.
+- En **Mis mundos** puedes crear varios mundos con nombre, semilla, modo y dificultad, y luego editarlos, exportarlos o borrarlos.
 - Los mundos multijugador también se guardan en el navegador de cada jugador. Al volver a entrar con el mismo código se juntan los cambios de todos, así que el mundo no se pierde aunque se vayan todos.
+- Los mundos creados antes de la versión 2 conservan su terreno; los biomas y las construcciones salen en mundos nuevos.
+- En multijugador se comparten los bloques, los cofres, la hora y el chat. Las criaturas, los aldeanos y los hornos son de cada jugador.
 - No hay cuentas ni contraseñas. Para seguir en otro aparato usa **Tu perfil → Guardar copia de todo** y carga ese archivo allí.
 - Si borras los datos del navegador o juegas en una ventana privada, los mundos se pierden: exporta antes una copia.
 
