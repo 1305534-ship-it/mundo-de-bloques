@@ -3115,7 +3115,10 @@ async function drawWorlds(){
 }
 function askBox(txt,yes,fn){$('askT').textContent=txt;$('askY').textContent=yes;$('ask').hidden=false;$('askY').onclick=()=>{$('ask').hidden=true;fn()};$('askN').onclick=()=>$('ask').hidden=true}
 const delSel=()=>{const w=WL.find(q=>q.id===selW);if(w)askBox(`¿Borrar «${w.name}» para siempre?${w.kind==='mp'?' Solo se borra tu copia; la de tus amigos sigue.':''}`,'Borrar',async()=>{await store.del(w.id);selW=null;if(W.id===w.id)W.id=null;drawWorlds()})};
-async function download(ids,name){const txt=await exportWorlds(ids),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name.replace(/[^\wáéíóúñ -]/gi,'').trim().replace(/\s+/g,'-')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+let dlApi=null;if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>dlApi=d,()=>{});
+async function download(ids,name){const txt=await exportWorlds(ids);
+  if(window.claude&&window.claude.use){if(!dlApi){note('Aquí no se pueden guardar archivos. Usa la página de GitHub.');return}try{await dlApi.save({filename:name.replace(/[^\wáéíóúñ -]/gi,'').trim().replace(/\s+/g,'-')+'.json',data:txt})}catch(e){note('No se guardó el archivo.')}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name.replace(/[^\wáéíóúñ -]/gi,'').trim().replace(/\s+/g,'-')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
 $('wPlay').onclick=()=>selW&&playWorld(selW);
 $('wNew').onclick=()=>{$('nName').value='Mundo '+(WL.filter(w=>w.kind==='sp').length+1);$('nSeed').value='';scr('scrNew')};
 $('wDel').onclick=$('mDel').onclick=delSel;
