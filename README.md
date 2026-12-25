@@ -65,10 +65,13 @@ Pulsa **Multijugador**, escribe tu nombre y un código de mundo, y comparte ese 
 - El primero en entrar hace de anfitrión. Si se va, otro jugador toma su lugar.
 - En algunas redes muy cerradas (empresas, colegios) la conexión directa puede fallar.
 
-## Limitaciones fuera de claude.ai
+## Guardado
 
-- La partida no se guarda entre visitas.
-- Las construcciones de un jugador desaparecen del mundo compartido cuando ese jugador se va.
+- Cada mundo se guarda solo en tu navegador mientras juegas y al salir: terreno cambiado, inventario, cofres, hornos, cama, hora y posición.
+- En **Un jugador** puedes crear varios mundos con nombre, semilla, modo y dificultad, y luego editarlos, exportarlos o borrarlos.
+- Los mundos multijugador también se guardan en el navegador de cada jugador. Al volver a entrar con el mismo código se juntan los cambios de todos, así que el mundo no se pierde aunque se vayan todos.
+- No hay cuentas ni contraseñas. Para seguir en otro aparato usa **Tu perfil → Guardar copia de todo** y carga ese archivo allí.
+- Si borras los datos del navegador o juegas en una ventana privada, los mundos se pierden: exporta antes una copia.
 
 ## Archivos
 
