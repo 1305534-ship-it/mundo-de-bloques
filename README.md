@@ -4,6 +4,8 @@ Juego sandbox de bloques en 3D, en primera o tercera persona, hecho con HTML y t
 
 Es un juego original: nombre, texturas, criaturas, sonidos, logo e interfaz son propios y están hechos con código.
 
+Desde la versión 2.1 todos los bloques tienen texturas nuevas de 32×32, con relieve, luz y sombra, y los iconos de los objetos se ven más finos.
+
 ## Cómo jugar
 
 Juega en línea: https://1305534-ship-it.github.io/mundo-de-bloques/
