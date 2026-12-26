@@ -4,7 +4,7 @@ Juego sandbox de bloques en 3D, en primera o tercera persona, hecho con HTML y t
 
 Es un juego original: nombre, texturas, criaturas, sonidos, logo e interfaz son propios y están hechos con código.
 
-La versión 2.3 trae coordenadas fáciles de leer, agua y lava que corren, caen por los bordes y se secan, más objetos con física, texturas más nítidas en la superficie y herramientas dibujadas de nuevo. Las texturas son de 32×32, con relieve, luz y sombra.
+La versión 2.4 le pone sonido a todo (animales, criaturas, golpes, comer, pasos, bloques, puertas, agua, lluvia, cuevas) y hace que el agua y la lava corran más despacio. Las texturas son de 32×32, con relieve, luz y sombra.
 
 ## Cómo jugar
 
@@ -72,7 +72,13 @@ Son los mismos números en la pantalla, en el mapa, al morir (para volver por tu
 - Hachas, palas y azadas, además de picos y espadas. Las herramientas y armaduras se gastan con el uso.
 - Experiencia, niveles y un altar rúnico para reparar piezas o grabarles runas que las mejoran.
 - 31 logros, mapa de los tres mundos (los lugares sin visitar salen con un signo de pregunta), cubos de agua y lava, barriles explosivos y tomos antiguos.
-- Sonidos y música generados con código, con volumen propio en Opciones.
+- Sonidos originales para todo, hechos con código y sin archivos de audio:
+  - Cada animal y cada criatura tiene su voz: una para cuando está tranquilo, otra para cuando le duele y otra para cuando cae. Los aldeanos hablan en un idioma inventado.
+  - Los pasos, los golpes y los bloques suenan según de qué están hechos: piedra, madera, tierra, pasto, hojas, grava, arena, nieve, vidrio, metal, lana y más.
+  - Comer suena distinto con algo crujiente, algo blando o una sopa.
+  - El sonido viene del lado donde pasa, se apaga con la distancia y se oye ahogado detrás de una pared o bajo el agua. En las cuevas hay eco.
+  - De fondo se oyen pájaros, grillos, ranas, viento, lluvia, truenos, agua que corre, lava, fuego y el ambiente de cada mundo.
+  - En Opciones hay un volumen para los sonidos, otro para el ambiente y otro para la música.
 - Minerales: carbón, hierro, oro, diamante e infernita.
 - Picos y espadas de madera, piedra, hierro, diamante e infernita.
 - Arco (3 palos + 3 hilos) y flechas (1 piedra rota + 1 palo + 1 pluma = 4 flechas). Mantén clic derecho para tensar y suelta para disparar: cuanto más tensas, más lejos llega y más daño hace (hasta 6, o 9 en un golpe crítico). Las flechas caen con la gravedad, se clavan en los bloques y puedes recogerlas. Las plumas salen de las gallinas y los esqueletos también sueltan flechas.
