@@ -4,7 +4,7 @@ Juego sandbox de bloques en 3D, en primera o tercera persona, hecho con HTML y t
 
 Es un juego original: nombre, texturas, criaturas, sonidos, logo e interfaz son propios y están hechos con código.
 
-Desde la versión 2.1 todos los bloques tienen texturas nuevas de 32×32, con relieve, luz y sombra, y los iconos de los objetos se ven más finos.
+La versión 2.2 trae corazones para la vida y muslos para la comida, criaturas rehechas por completo, 19 construcciones nuevas en los tres mundos y un botón para guardar el mundo cuando quieras, también en multijugador. Las texturas son de 32×32, con relieve, luz y sombra.
 
 ## Cómo jugar
 
@@ -46,11 +46,16 @@ En el celular aparecen controles táctiles: palanca para andar, arrastrar para m
   - Torres de saqueadores, vigiladas por arqueros y un capitán, con un cofre arriba.
   - Minas abandonadas con escalera, soportes, rieles, telarañas y cofres.
   - Ruinas con tesoro, algunas con un cuarto subterráneo.
+  - Zigurats, oasis, faros con muelle, molinos con aspas que giran, criptas, posadas abandonadas, refugios de montaña, santuarios, barcos varados, hongos gigantes y campamentos con un mercader viajero.
+  - En el Inframundo: acueductos de lava, forjas abandonadas, costillares gigantes y ruinas de ceniza.
+  - En el Confín: observatorios, jardines colgantes, esqueletos de wyrm y balizas.
+- Nidos de criaturas en los lugares peligrosos: sacan criaturas cuando te acercas y dan experiencia si los rompes.
+- Arcos lunares en el Confín: vencido el Wyrm, llevan de la isla central a las islas lejanas.
 - Bloques con forma: puertas, cercas, losas, escalones, escaleras de mano, faroles y más.
 - Granja: ara con la azada, siembra, usa abono y cosecha trigo para hacer pan. Los animales se crían dándoles trigo (semillas para las gallinas) y los brotes se vuelven árboles.
 - Hachas, palas y azadas, además de picos y espadas. Las herramientas y armaduras se gastan con el uso.
 - Experiencia, niveles y un altar rúnico para reparar piezas o grabarles runas que las mejoran.
-- 22 logros, mapa, cubos de agua y lava, barriles explosivos y tomos antiguos.
+- 31 logros, mapa de los tres mundos (los lugares sin visitar salen con un signo de pregunta), cubos de agua y lava, barriles explosivos y tomos antiguos.
 - Sonidos y música generados con código, con volumen propio en Opciones.
 - Minerales: carbón, hierro, oro, diamante e infernita.
 - Picos y espadas de madera, piedra, hierro, diamante e infernita.
@@ -58,16 +63,17 @@ En el celular aparecen controles táctiles: palanca para andar, arrastrar para m
 - Daño y vida con valores clásicos: puño 1, espadas 4 / 5 / 6 / 7 / 8, picos 2 a 6. La espada se recarga en 0,6 s y un golpe mientras caes hace ×1,5. Tú tienes 20 de vida y el Wyrm 200.
 - Antorchas (carbón + palo = 4): se ponen en el suelo o en paredes e iluminan de noche y en cuevas.
 - Horno (8 piedra rota): clic derecho para abrirlo. Funde minerales en lingotes, arena en vidrio, piedra rota en piedra y troncos en carbón, y asa la carne. Cada objeto tarda 10 s; el carbón dura 80 s y la madera 15 s. Brilla mientras funciona.
-- Barra de comida: correr, saltar y curarte gasta comida. Con hambre no puedes correr y no te curas.
+- Vida en corazones, comida en muslos, armadura en escudos y aire en burbujas. Correr, saltar y curarte gasta comida. Con hambre no puedes correr y no te curas.
 - Cofres (8 tablones): 27 casillas para guardar cosas. Si rompes el cofre, suelta todo lo que tenía.
 - Camas (3 lana + 3 tablones): miden dos bloques. Al usarla guardas tu punto de reaparición; de noche duermes hasta la mañana, si no hay criaturas cerca. En el Inframundo no se puede dormir.
-- Animales mansos (de día, sobre el pasto): lanudos (carne y lana), cerdos (carne), vacas (carne y cuero) y gallinas (carne). Tienen 10 de vida; las gallinas, 4.
+- Animales mansos: lanudos, cerdos, vacas y gallinas, además de conejos, ciervos, patos y otros según el bioma. En el Inframundo hay salamandras y en el Confín, polillas lunares.
 - Criaturas hostiles, de noche en la superficie y a cualquier hora en las cuevas oscuras (las antorchas las alejan):
   - Sombras: 20 de vida, 3 de daño; se queman al sol.
   - Esqueletos: 20 de vida; disparan flechas de 3 de daño desde lejos y se queman al sol. Sueltan huesos y flechas.
   - Arañas: 16 de vida, 2 de daño, rápidas y saltan. De día solo atacan si las golpeas. Sueltan hilo (4 hilos = 1 lana).
   - Hinchones: hongos andantes que se inflan y revientan cerca de ti. Sueltan pólvora.
-  - Braseros en el Inframundo (20 de vida, 4 de daño) y vigías en el Confín (40 de vida, 7 de daño; solo atacan si los golpeas).
+  - Braseros y candiles en el Inframundo, y vigías en el Confín (40 de vida, 7 de daño; solo atacan si los golpeas).
+  - Escarabajos que cuidan los zigurats.
 - Comida: manzanas (caen de las hojas) y carne de los animales. La carne se asa en el horno.
 - Armaduras de cuero, hierro, diamante e infernita: casco, peto, grebas y botas. Reducen el daño de golpes, fuego y explosiones.
 - Inventario de 30 casillas y 4 de armadura. En el inventario solo se hacen las recetas pequeñas (tablones, palos, antorchas, lana y la mesa de trabajo). Para herramientas, armaduras, hornos, cofres, camas y bloques, pon una **Mesa de trabajo** (4 tablones) y haz clic derecho en ella.
@@ -93,8 +99,11 @@ Pulsa **Jugar con amigos**, escribe tu nombre y un código de mundo, y comparte 
 
 - Cada mundo se guarda solo en tu navegador mientras juegas y al salir: terreno cambiado, inventario, cofres, hornos, cama, hora y posición.
 - En **Mis mundos** puedes crear varios mundos con nombre, semilla, modo y dificultad, y luego editarlos, exportarlos o borrarlos.
-- Los mundos multijugador también se guardan en el navegador de cada jugador. Al volver a entrar con el mismo código se juntan los cambios de todos, así que el mundo no se pierde aunque se vayan todos.
-- Los mundos creados antes de la versión 2 conservan su terreno; los biomas y las construcciones salen en mundos nuevos.
+- En la pausa, **Guardar mundo** guarda al momento y te lo confirma, y **Descargar copia** baja el mundo entero en un archivo.
+- Los mundos multijugador también se guardan en el navegador de cada jugador, con su mochila y los cofres. Al volver a entrar con el mismo código se juntan los cambios de todos, así que el mundo no se pierde aunque se vayan todos.
+- **Continuar** abre el último mundo que jugaste, también si era con amigos. Con **Abrir sin amigos** entras a tu copia de un mundo compartido sin conexión, y lo que cambies se junta después.
+- Los mundos de un jugador creados con la 2.0 o la 2.1 reciben las construcciones nuevas en las zonas que no tocaste. Los creados antes de la versión 2 conservan su terreno tal cual.
+- Los mundos compartidos de versiones anteriores se quedan como estaban, para que todos vean lo mismo. Las construcciones nuevas salen al usar un código nuevo.
 - En multijugador se comparten los bloques, los cofres, la hora y el chat. Las criaturas, los aldeanos y los hornos son de cada jugador.
 - No hay cuentas ni contraseñas. Para seguir en otro aparato usa **Tu perfil → Guardar copia de todo** y carga ese archivo allí.
 - Si borras los datos del navegador o juegas en una ventana privada, los mundos se pierden: exporta antes una copia.
