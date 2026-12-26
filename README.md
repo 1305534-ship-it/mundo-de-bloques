@@ -4,7 +4,7 @@ Juego sandbox de bloques en 3D, en primera o tercera persona, hecho con HTML y t
 
 Es un juego original: nombre, texturas, criaturas, sonidos, logo e interfaz son propios y están hechos con código.
 
-La versión 2.2 trae corazones para la vida y muslos para la comida, criaturas rehechas por completo, 19 construcciones nuevas en los tres mundos y un botón para guardar el mundo cuando quieras, también en multijugador. Las texturas son de 32×32, con relieve, luz y sombra.
+La versión 2.3 trae coordenadas fáciles de leer, agua y lava que corren, caen por los bordes y se secan, más objetos con física, texturas más nítidas en la superficie y herramientas dibujadas de nuevo. Las texturas son de 32×32, con relieve, luz y sombra.
 
 ## Cómo jugar
 
@@ -25,7 +25,8 @@ También puedes abrir `index.html` en un navegador.
 | Ctrl o doble W | correr (gasta comida) |
 | Shift | agacharse (no te caes de los bordes) |
 | E o botón «Mochila» | mochila, armadura y fabricar |
-| M | mapa |
+| M | mapa (señala un punto para ver sus coordenadas) |
+| F3 | mostrar la posición, la posición y los fps, o nada |
 | Q | tirar un objeto (Ctrl + Q, todos) |
 | T o Intro | chat y comandos (`/ayuda`) |
 | F | volar (modo creativo) |
@@ -35,6 +36,19 @@ También puedes abrir `index.html` en un navegador.
 En la mochila: clic para tomar o dejar un montón, clic derecho para la mitad o de uno en uno, Shift + clic para moverlo rápido.
 
 En el celular aparecen controles táctiles: palanca para andar, arrastrar para mirar, tocar para usar o poner y mantener para romper.
+
+## Coordenadas
+
+Arriba a la izquierda sale tu posición con tres números: cuánto estás al este, a qué altura y cuánto al sur. El 0, 0 es el centro del mundo, y la primera vez apareces ahí o cerca. Hacia el oeste y hacia el norte los números son negativos. Debajo dice hacia dónde miras, en qué zona estás y qué día es.
+
+Son los mismos números en la pantalla, en el mapa, al morir (para volver por tus cosas) y en los comandos del chat:
+
+| Comando | Qué hace |
+|---|---|
+| `/posicion` | dice dónde estás y dónde caíste la última vez |
+| `/ir 120 -40` | te lleva a ese punto, sobre el suelo |
+| `/ir 120 30 -40` | igual, a la altura 30 |
+| `/ir ~10 ~` | 10 bloques al este de donde estás |
 
 ## Qué tiene
 
@@ -52,6 +66,8 @@ En el celular aparecen controles táctiles: palanca para andar, arrastrar para m
 - Nidos de criaturas en los lugares peligrosos: sacan criaturas cuando te acercas y dan experiencia si los rompes.
 - Arcos lunares en el Confín: vencido el Wyrm, llevan de la isla central a las islas lejanas.
 - Bloques con forma: puertas, cercas, losas, escalones, escaleras de mano, faroles y más.
+- Agua y lava que corren: el agua avanza hasta 7 bloques por el piso, busca los bordes, cae y se seca si quitas el bloque donde nace. La lava hace lo mismo más despacio y llega a 3 bloques (7 en el Inframundo). Donde se tocan se forma piedra. La corriente arrastra al jugador, a las criaturas y a los objetos tirados, y se lleva flores y antorchas.
+- Objetos con física: la arena y la grava caen; flores, antorchas, rieles, cactus y puertas se sueltan si les quitas el apoyo; las hojas se caen al cortar el árbol; los objetos tirados flotan, se juntan y se queman en la lava; las explosiones empujan lo que tengan cerca y bajo el agua no rompen bloques.
 - Granja: ara con la azada, siembra, usa abono y cosecha trigo para hacer pan. Los animales se crían dándoles trigo (semillas para las gallinas) y los brotes se vuelven árboles.
 - Hachas, palas y azadas, además de picos y espadas. Las herramientas y armaduras se gastan con el uso.
 - Experiencia, niveles y un altar rúnico para reparar piezas o grabarles runas que las mejoran.
@@ -102,6 +118,7 @@ Pulsa **Jugar con amigos**, escribe tu nombre y un código de mundo, y comparte 
 - En la pausa, **Guardar mundo** guarda al momento y te lo confirma, y **Descargar copia** baja el mundo entero en un archivo.
 - Los mundos multijugador también se guardan en el navegador de cada jugador, con su mochila y los cofres. Al volver a entrar con el mismo código se juntan los cambios de todos, así que el mundo no se pierde aunque se vayan todos.
 - **Continuar** abre el último mundo que jugaste, también si era con amigos. Con **Abrir sin amigos** entras a tu copia de un mundo compartido sin conexión, y lo que cambies se junta después.
+- El agua y la lava que ya habías puesto en un mundo empiezan a correr cuando te acercas a ellas.
 - Los mundos de un jugador creados con la 2.0 o la 2.1 reciben las construcciones nuevas en las zonas que no tocaste. Los creados antes de la versión 2 conservan su terreno tal cual.
 - Los mundos compartidos de versiones anteriores se quedan como estaban, para que todos vean lo mismo. Las construcciones nuevas salen al usar un código nuevo.
 - En multijugador se comparten los bloques, los cofres, la hora y el chat. Las criaturas, los aldeanos y los hornos son de cada jugador.
