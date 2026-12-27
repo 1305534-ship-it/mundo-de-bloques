@@ -256,7 +256,7 @@ input[type=radio]{width:20px;height:20px;accent-color:var(--am)}
     <button class="sec" data-back>Volver</button>
   </div>
 </div>
-<div id="ver">Mundo de bloques 2.4</div><div id="cred">Juego original · three.js</div>
+<div id="ver">Mundo de bloques 2.5</div><div id="cred">Juego original · three.js</div>
 </div>
 
 <div id="mNote" hidden></div>
@@ -370,7 +370,7 @@ const COAL=300,IRON=301,GOLD=302,DIAMOND=303,INF=304,STICK=305,APPLE=306,RAW=307
 const T={grassTop:0,grassSide:1,dirt:2,stone:3,cobble:4,logSide:5,logTop:6,planks:7,leaves:8,sand:9,glass:10,brick:11,water:12,bedrock:13,crack:16,
   coalOre:20,ironOre:21,goldOre:22,diamondOre:23,ironBlock:24,goldBlock:25,diamondBlock:26,ignea:27,lava:28,brasa:29,infOre:30,infBlock:31,portal:32,igneoBrick:33,ofrenda:34,egg:35,tallgrass:36,flowerR:37,flowerY:38,birchSide:39,birchTop:40,birchLeaves:41,torch:42,furnSide:43,furnFront:44,furnOn:45,furnTop:46,chestSide:47,chestFront:48,chestTop:49,bedHead:50,bedFoot:51,bedSide:52,bedItem:53,pale:54,oscura:55,endPortal:56,mesaTop:57,mesaSide:58,sstone:59,sstoneTop:60,cactus:61,cactusTop:62,deadbush:63,snow:64,snowSide:65,ice:66,pineSide:67,pineTop:68,pineLeaves:69,plumSide:70,plumTop:71,plumLeaves:72,mossy:73,path:74,pathSide:75,farm:76,hay:77,hayTop:78,ladder:79,doorTop:80,doorBot:81,doorItem:82,shelf:83,lamp:84,web:85,sbrick:86,pump:87,pumpTop:88,gravel:89,barrel:90,barrelTop:91,altar:92,altarTop:93,mush:94,teja:95,sapling:96,rail:97,wheat0:98,
   nido:14,tesela:15,cstone:102,sbrickC:103,sbrickM:104,lily:105,reed:106,capT:107,stemT:108,boneS:109,boneT:110,lona:111,lonaR:112,flame:113,flowerB:114,flowerP:115,hongoB:116,candente:117,ladC:118,basS:119,basT:120,ceniza:121,reja:122,palB:123,palC:124,farolL:125,florL:126,musgoL:127,
-  grassB:128,grassC:129,grassFr:130,dirtB:131,stoneB:132,sandB:133,leavesB:134,waterF:135,lavaF:136,waterB:137,waterC:138,waterD:139,lavaB:140,lavaC:141,lavaD:142};
+  grassB:128,grassC:129,grassFr:130,dirtB:131,stoneB:132,sandB:133,leavesB:134,waterF:135,lavaF:136,waterB:137,waterC:138,waterD:139,lavaB:140,lavaC:141,lavaD:142,deep:143,deepCoal:144,deepIron:145,deepGold:146,deepDiam:147};
 const BL=[
   {name:'Aire'},
   {name:'Pasto',top:T.grassTop,side:T.grassSide,bot:T.dirt,solid:1,opaque:1,hard:.9,drop:DIRT},
@@ -497,6 +497,13 @@ for(const [nm,t,hard,drop] of[['Escalones de tejas',T.teja,1.8,STAIR_T],['Escalo
 const WFLOW=169,WFALL=177,LFLOW=177,LFALL=185; // la corriente de agua de nivel n es 169+n; la de lava, 177+n
 for(const [L,nm,tf] of[[WATER,'Agua',T.waterF],[LAVA,'Lava',T.lavaF]]){Object.assign(BL[L],{liq:L,lv:8,src:1});
   for(let l=1;l<=8;l++)BL.push({...BL[L],name:nm+(l<8?' que corre':' que cae'),run:tf,lv:l,src:0,falls:l>7?1:0,hide:1,drop:AIR})}
+// ---- lo hondo: roca profunda y los minerales que se forman en ella (186–190) ----
+const DEEPR=186,DCOAL=187,DIRON=188,DGOLD=189,DDIAM=190;
+BL.push({name:'Roca profunda',all:T.deep,solid:1,opaque:1,hard:3.6,tier:1},
+  {name:'Carbón en roca profunda',all:T.deepCoal,solid:1,opaque:1,hard:4.2,tier:1,drop:COAL},
+  {name:'Hierro en roca profunda',all:T.deepIron,solid:1,opaque:1,hard:4.8,tier:2,drop:IRON_ORE},
+  {name:'Oro en roca profunda',all:T.deepGold,solid:1,opaque:1,hard:4.8,tier:3,drop:GOLD_ORE},
+  {name:'Diamante en roca profunda',all:T.deepDiam,solid:1,opaque:1,hard:5.2,tier:3,drop:DIAMOND});
 // tablas rápidas: qué líquido es, su nivel, si es fuente y si una corriente se lo lleva
 const LIQ=new Uint8Array(256),LVL=new Uint8Array(256),SRCB=new Uint8Array(256),WASH=new Uint8Array(256);
 BL.forEach((b,i)=>{LIQ[i]=b.liq||0;LVL[i]=b.lv||0;SRCB[i]=b.src||0;WASH[i]=!i||b.plant||b.torch||i===RAIL?1:0});
@@ -566,7 +573,7 @@ function brush(seed){
 function fewTones(D,k){const P=[];for(let i=0;i<D.length;i+=4)if(D[i+3])P.push(i);if(P.length<k)return;const lu=i=>D[i]*.3+D[i+1]*.59+D[i+2]*.11,o=P.slice().sort((a,b)=>lu(a)-lu(b)),M=Array.from({length:k},(_,j)=>{const i=o[Math.floor((j+.5)/k*o.length)];return[D[i],D[i+1],D[i+2]]}),A=new Uint8Array(P.length);
   for(let t=0;t<7;t++){const S=M.map(()=>[0,0,0,0]);P.forEach((i,n)=>{let b=0,bd=1e9;for(let j=0;j<k;j++){const m=M[j],r=D[i]-m[0],g=D[i+1]-m[1],l=D[i+2]-m[2],d=r*r*.6+g*g+l*l*.5;if(d<bd){bd=d;b=j}}A[n]=b;const s=S[b];s[0]+=D[i];s[1]+=D[i+1];s[2]+=D[i+2];s[3]++});S.forEach((s,j)=>{if(s[3])M[j]=[s[0]/s[3],s[1]/s[3],s[2]/s[3]]})}
   P.forEach((i,n)=>{const m=M[A[n]];D[i]=m[0];D[i+1]=m[1];D[i+2]=m[2]})}
-const TONES={shelf:20,mesaTop:12,mesaSide:14,chestTop:12,chestSide:12,chestFront:14,furnFront:12,furnOn:16,barrel:14,altar:14,altarTop:14,infBlock:14,ofrenda:16,lamp:14,farolL:14,bedHead:12,bedFoot:10,bedSide:10,coalOre:10,ironOre:12,goldOre:12,diamondOre:13,infOre:13,tesela:14};
+const TONES={shelf:20,mesaTop:12,mesaSide:14,chestTop:12,chestSide:12,chestFront:14,furnFront:12,furnOn:16,barrel:14,altar:14,altarTop:14,infBlock:14,ofrenda:16,lamp:14,farolL:14,bedHead:12,bedFoot:10,bedSide:10,coalOre:10,ironOre:12,goldOre:12,diamondOre:13,infOre:13,tesela:14,deepCoal:10,deepIron:12,deepGold:12,deepDiam:13};
 function tile(t,seed,make,o={}){
   const S=brush(seed),f=make(S),n=TS*TS,C=Array(n),H=new Float32Array(n),img=actx.createImageData(TS,TS),D=img.data,K=o.k||.17,W=TS-1;
   for(let y=0,i=0;y<TS;y++)for(let x=0;x<TS;x++,i++){const c=f(x,y)||NO;C[i]=c;H[i]=c[3]||0}
@@ -792,6 +799,16 @@ const doorT=top=>S=>{const g=S.noise(16,3);return(x,y)=>{const col=[...mixC(WOOD
   if(top){const d=Math.hypot(x-15.5,y-13);if(d<7){if(Math.abs(x-15.5)<1||Math.abs(y-13)<1)return[110,74,46,3];const a=x+y;return a>20&&a<24?[236,250,252,.4]:[150,206,222,.4]}if(d<8.8)return[...mixC([104,68,42],[146,102,62],g(y,x)),4.4-Math.abs(d-7.9)];if(y>=27&&y<=30)return[...ironC(.4),4]}
   else{if(y>=1&&y<=5&&x>=22&&x<=26)return[...mixC([188,132,46],[252,214,112],(26-x)/4),5-Math.hypot(x-24,y-3)*.6];if(y>=20&&y<=23)return[...ironC(x===5||x===26?.9:.4),4];if(Math.abs(y-8.5)<1)return[104,68,42,.2]}return col}};
 TX.doorTop=doorT(1);TX.doorBot=doorT(0);
+const DP={k:[36,39,50],d:[50,54,66],m:[60,65,78],l:[71,77,91],h:[86,93,108],f:[112,156,158],g:[148,190,186]};
+const mDeep=S=>{const w=S.noise(4,2),n=S.noise(8,8),M=S.map((x,y)=>{const b=y/32*3+(w(x,y)-.5)*1.5+n(x,y)*.45;return(b%1+1)%1},[24,40,26,10]),s=S.sheet(1);
+  S.dots(4,11,3).forEach(([x,y],i)=>stamp(s,x,y,[['kkk..','..kkk'],['kk..','.kkk'],['.kkkk','kk...'],['kkk']][i%4],DP,i&1));
+  S.dots(9,6).forEach(([x,y],i)=>stamp(s,x,y,i%3?['f']:['fg'],DP,i&1));
+  const G=[DP.d,DP.m,DP.l,DP.h];return(x,y)=>lis(s.at(x,y)||G[M(x,y)],3)};
+TX.deep=mDeep;
+TX.deepCoal=oreT(mDeep,(S,s)=>spots(S,5,(x,y)=>{for(let k=0;k<3;k++)s.ell(x+(S.r()-.5)*5,y+(S.r()-.5)*4,1.8+S.r()*1.3,1.5+S.r(),S.r()*3,(u,v,d)=>mixC([30,30,36],[8,8,12],d),1)}));
+TX.deepIron=oreT(mDeep,(S,s)=>spots(S,5,(x,y)=>{for(let k=0;k<2;k++)s.ell(x+(S.r()-.5)*3,y+k*2.8-1.4,3.6,1.25,-.35+(S.r()-.5)*.3,(u,v)=>mixC([232,180,140],[176,108,76],v*.5+.5),1)}));
+TX.deepGold=oreT(mDeep,(S,s)=>spots(S,6,(x,y)=>{for(let k=0;k<3;k++)s.ell(x+(S.r()-.5)*6,y+(S.r()-.5)*5,1.3+S.r()*.9,1.2+S.r()*.7,S.r()*3,(u,v,d)=>mixC([255,232,120],[206,142,28],d),1)}));
+TX.deepDiam=oreT(mDeep,(S,s)=>spots(S,5,(x,y)=>{const a=(S.r()-.5)*1;gem(s,x-1.6,y+.6,1.5,3,a-.5,[96,214,214]);gem(s,x+1,y,1.9,4,a+.25,[122,236,232])}));
 const FLATT={grassFr:1,torch:1,ladder:1,rail:1,web:1,tallgrass:1,deadbush:1,lily:1,reed:1,flame:1,flowerB:1,flowerP:1,hongoB:1,florL:1};
 Object.keys(TX).forEach((k,i)=>tile(T[k],T[k]+20,TX[k],{edge:FLATT[k]||TX[k].edge,n:FLATT[k]||k==='portal'?0:TONES[k]||8}));
 for(let g=0;g<4;g++)tile(T.wheat0+g,90+g,sprite((S,s)=>{const H=[7,14,21,24][g],N=g?7:9;for(let i=0;i<N;i++){const x=(2+i*(g?4.4:3.4)+S.r()*1.2)|0,h=(H*(.82+S.r()*.26))|0,k=S.r(),lo=g===3?[170,128,50]:[66,124,48],hi=g===3?[222,180,78]:g===2?[150,176,80]:[124,186,78],b=S.r()<.5?-1:1;
@@ -934,14 +951,25 @@ Object.keys(IT).forEach(k=>drawItem(+k));
 // El mundo mide 65 536 × 65 536 chunks (más de un millón de bloques por lado): en la práctica no se acaba.
 // Cada chunk se genera la primera vez que se necesita y se borra de la memoria cuando queda lejos;
 // los cambios del jugador se guardan aparte.
-const CS=16,NC=65536,WX=NC*CS,WZ=NC*CS,WH=64,SEA=20,SIZE=WX*WZ*WH,LAVA_Y=12,CV=CS*CS*WH;
-const I=(x,y,z)=>(y*WZ+z)*WX+x;
-const LI=(x,y,z)=>(y*CS+(z&15))*CS+(x&15);
-const unI=i=>[i%WX,Math.floor(i/(WX*WZ)),Math.floor(i/WX)%WZ];
+const CS=16,NC=65536,WX=NC*CS,WZ=NC*CS,WH=64,SEA=20,SIZE=WX*WZ*WH,LAVA_Y=12,CV=CS*CS*WH,YMIN=-64,YMAX=320,EK=384*256;
+// alto del mundo abierto: YB es la capa más baja (piedra madre) e YT la primera que ya no se usa.
+// En la superficie de los mundos nuevos va de -64 a 320; el Inframundo sigue de 0 a 64
+let YB=0,YT=WH;
+const I=(x,y,z)=>((y-YMIN)*WZ+z)*WX+x;
+const unI=i=>[i%WX,Math.floor(i/(WX*WZ))+YMIN,Math.floor(i/WX)%WZ];
+const unIold=i=>[i%WX,Math.floor(i/(WX*WZ)),Math.floor(i/WX)%WZ];
+// clave de un bloque dentro de su chunk para guardar los cambios: de 0 a 319 igual que antes; bajo cero va de 320 a 383
+const LI=(x,y,z)=>((y<0?y+384:y)<<8)|((z&15)<<4)|(x&15);
+const LY=li=>{const y=li>>8;return y>=320?y-384:y};
+// cada chunk guarda sus bloques en capas de 256 desde YB, solo hasta donde hay algo; crece de 16 en 16 capas si construyes más arriba
+const BI=(x,y,z)=>((y-YB)<<8)|((z&15)<<4)|(x&15);
+function cGrow(c,y){const n=Math.min(((y-YB+16)>>4)<<12,(YT-YB)<<8);if(n>c.b.length){const b=new Uint8Array(n);b.set(c.b);c.b=b}}
+// tablas rápidas: bloques que tapan la vista y los que hay que anotar (luces, cultivos, brotes y nidos)
+const OPQ=new Uint8Array(256),SPC=new Uint8Array(256);BL.forEach((q,i)=>{OPQ[i]=q.opaque?1:0;SPC[i]=q.light||q.crop<3||q.sapling||q.nest?1:0});
 let dim=0;
 const cdata=new Map();let lastK=-1,lastC=null;
 function chunkAt(cx,cz){const k=cz*NC+cx;if(k===lastK)return lastC;let c=cdata.get(k);if(!c){c=genChunk(cx,cz);cdata.set(k,c)}lastK=k;lastC=c;return c}
-const get=(x,y,z)=>{if(y<0)return dim===2?AIR:BEDROCK;if(x<0||z<0||x>=WX||z>=WZ||y>=WH)return dim===1?BEDROCK:AIR;return chunkAt(x>>4,z>>4).b[LI(x,y,z)]};
+const get=(x,y,z)=>{if(y<YB)return dim===2?AIR:BEDROCK;if(x<0||z<0||x>=WX||z>=WZ||y>=YT)return dim===1?BEDROCK:AIR;const b=chunkAt(x>>4,z>>4).b,i=((y-YB)<<8)|((z&15)<<4)|(x&15);return i<b.length?b[i]:AIR};
 const topAt=(x,z)=>x<0||z<0||x>=WX||z>=WZ?-1:chunkAt(x>>4,z>>4).top[((z&15)<<4)|(x&15)];
 // cambios hechos a mano: por dimensión, por chunk, por posición dentro del chunk
 let W=null,GEN=2; // el mundo abierto (ver «Mundos guardados»)
@@ -975,33 +1003,38 @@ const GROW={[COAL_ORE]:.6,[IRON_ORE]:.45,[GOLD_ORE]:.45,[DIAMOND_ORE]:.3};
 function oreAt(x,y,z){const o=oreSeed(x,y,z);if(o)return o;
   for(let k=0;k<6;k++){const d=DIRS6[k],t=oreSeed(x+d[0],y+d[1],z+d[2]);if(t&&hash3(x,y,z,30+k)<GROW[t])return t}return 0}
 function genChunk(cx,cz){
-  const c={b:new Uint8Array(CV),top:new Int16Array(256)},X0=cx*CS,Z0=cz*CS;
-  dim===1?genNetherChunk(c.b,X0,Z0):dim===2?genEndChunk(c.b,X0,Z0):genOverChunk(c.b,X0,Z0);
-  const E=W.ed[dim].get(cz*NC+cx);if(E)E.forEach((id,li)=>{c.b[li]=id;if(LIQ[id])wakeL(LIQ[id],X0+(li&15),li>>8,Z0+((li>>4)&15))});
-  for(let z=0;z<16;z++)for(let x=0;x<16;x++){let y=WH-1;for(;y>=0;y--)if(BL[c.b[(y*16+z)*16+x]].opaque)break;c.top[z*16+x]=y}
+  const c={b:null,top:new Int16Array(256),sl:null},X0=cx*CS,Z0=cz*CS;
+  if(dim===0)genOverChunk(c,X0,Z0);else{c.b=new Uint8Array(CV);dim===1?genNetherChunk(c.b,X0,Z0):genEndChunk(c.b,X0,Z0)}
+  const E=W.ed[dim].get(cz*NC+cx);if(E)E.forEach((id,li)=>{const y=LY(li);if(y<YB||y>=YT)return;cGrow(c,y);c.b[((y-YB)<<8)|(li&255)]=id;if(LIQ[id])wakeL(LIQ[id],X0+(li&15),y,Z0+((li>>4)&15))});
+  const b=c.b;let lo=1e9;
+  for(let j=0;j<256;j++){let i=b.length-256+j;while(i>=0&&!OPQ[b[i]])i-=256;const y=i<0?YB-1:(i>>8)+YB;c.top[j]=y;if(y<lo)lo=y}
+  // pisos de la malla: lo hondo se dibuja aparte y solo cerca de ti
+  // el piso de arriba baja hasta 8 capas bajo lo más hondo que se ve desde fuera (también el suelo de los vecinos, por los barrancos);
+  // mo: hay una boca de cueva o un hoyo, y lo hondo de aquí y de los vecinos se dibuja también de lejos
+  const cut=Math.max(YB,(Math.min(lo,c.hr===undefined?lo:c.hr)-8)>>4<<4);c.sl=dim||cut<=YB?[YB]:cut<=-16||YB>=-16?[YB,cut]:[YB,-16,cut];c.mo=c.hm!==undefined&&lo<c.hm-3?1:0;
   scanLights(c,cx,cz);
   return c;
 }
-function scanLights(c,cx,cz){c.lights=[];c.grow=[];c.nests=[];const b=c.b;for(let i=0;i<CV;i++){const q=BL[b[i]],l=q.light;if(q.crop<3||q.sapling)c.grow.push(i);if(q.nest)c.nests.push(i);if(l&&dim!==1)c.lights.push(cx*CS+(i&15),i>>8,cz*CS+((i>>4)&15),l)}}
+function scanLights(c,cx,cz){c.lights=[];c.grow=[];c.nests=[];const b=c.b,n=b.length;for(let i=0;i<n;i++){if(!SPC[b[i]])continue;const q=BL[b[i]],l=q.light;if(q.crop<3||q.sapling)c.grow.push(i);if(q.nest)c.nests.push(i);if(l&&dim!==1&&!(LIQ[b[i]]===LAVA&&i+256<n&&LIQ[b[i+256]]===LAVA))c.lights.push(cx*CS+(i&15),(i>>8)+YB,cz*CS+((i>>4)&15),l)}}
 // luz de bloques (0–15) alrededor de un chunk: se reparte desde cada fuente y baja 1 por bloque
-const LB=15,LW=CS+2*LB,LBUF=new Uint8Array(LW*WH*LW),LQ=[];
+const LB=15,LW=CS+2*LB,LQ=[];let LBUF=new Uint8Array(LW*LW*96),LY0=0,LH=0;
 const LCURVE=Array.from({length:16},(_,l)=>l?Math.pow(.83,15-l):0);
-function lightChunk(cx,cz){
-  if(dim===1)return false;let any=false;
-  for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){const X=cx+dx,Z=cz+dz;if(X>=0&&Z>=0&&X<NC&&Z<NC&&chunkAt(X,Z).lights.length)any=true}
+function lightChunk(cx,cz,lo,hi){
+  LH=0;if(dim===1)return false;let any=false;const y0=lo-LB,y1=hi+LB;
+  for(let dz=-1;dz<=1&&!any;dz++)for(let dx=-1;dx<=1;dx++){const X=cx+dx,Z=cz+dz;if(X<0||Z<0||X>=NC||Z>=NC)continue;const L=chunkAt(X,Z).lights;for(let k=1;k<L.length;k+=4)if(L[k]>=y0&&L[k]<y1){any=true;break}if(any)break}
   if(!any)return false;
-  LBUF.fill(0);LQ.length=0;const X0=cx*CS-LB,Z0=cz*CS-LB;
+  LY0=Math.max(YB,y0);LH=Math.min(YT,y1)-LY0;const n=LW*LW*LH;if(LBUF.length<n)LBUF=new Uint8Array(n);else LBUF.fill(0,0,n);LQ.length=0;const X0=cx*CS-LB,Z0=cz*CS-LB;
   for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){const X=cx+dx,Z=cz+dz;if(X<0||Z<0||X>=NC||Z>=NC)continue;const L=chunkAt(X,Z).lights;
-    for(let k=0;k<L.length;k+=4){const lx=L[k]-X0,lz=L[k+2]-Z0;if(lx<0||lz<0||lx>=LW||lz>=LW)continue;const i=(L[k+1]*LW+lz)*LW+lx;if(LBUF[i]<L[k+3]){LBUF[i]=L[k+3];LQ.push(i)}}}
+    for(let k=0;k<L.length;k+=4){const lx=L[k]-X0,lz=L[k+2]-Z0,ly=L[k+1]-LY0;if(lx<0||lz<0||lx>=LW||lz>=LW||ly<0||ly>=LH)continue;const i=(ly*LW+lz)*LW+lx;if(LBUF[i]<L[k+3]){LBUF[i]=L[k+3];LQ.push(i)}}}
   for(let q=0;q<LQ.length;q++){const i=LQ[q],l=LBUF[i];if(l<=1)continue;const lx=i%LW,lz=Math.floor(i/LW)%LW,y=Math.floor(i/(LW*LW));
-    for(const d of DIRS6){const nx=lx+d[0],ny=y+d[1],nz=lz+d[2];if(nx<0||nz<0||ny<0||nx>=LW||nz>=LW||ny>=WH)continue;
-      const ni=(ny*LW+nz)*LW+nx;if(LBUF[ni]>=l-1||BL[get(X0+nx,ny,Z0+nz)].opaque)continue;LBUF[ni]=l-1;LQ.push(ni)}}
+    for(const d of DIRS6){const nx=lx+d[0],ny=y+d[1],nz=lz+d[2];if(nx<0||nz<0||ny<0||nx>=LW||nz>=LW||ny>=LH)continue;
+      const ni=(ny*LW+nz)*LW+nx;if(LBUF[ni]>=l-1||OPQ[get(X0+nx,ny+LY0,Z0+nz)])continue;LBUF[ni]=l-1;LQ.push(ni)}}
   return true}
-const blAt=(x,y,z,X0,Z0)=>{const lx=x-X0,lz=z-Z0;if(lx<0||lz<0||lx>=LW||lz>=LW||y<0||y>=WH)return 0;return LCURVE[LBUF[(y*LW+lz)*LW+lx]]};
+const blAt=(x,y,z,X0,Z0)=>{const lx=x-X0,lz=z-Z0,ly=y-LY0;if(lx<0||lz<0||lx>=LW||lz>=LW||ly<0||ly>=LH)return 0;return LCURVE[LBUF[(ly*LW+lz)*LW+lx]]};
 // radio afectado al cambiar un bloque cerca de una luz
-function lightReach(x,z){let r=0;const cx=x>>4,cz=z>>4;
+function lightReach(x,z,y){let r=0;const cx=x>>4,cz=z>>4;
   for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){const c=cdata.get((cz+dz)*NC+cx+dx);if(!c||cx+dx<0||cx+dx>=NC)continue;const L=c.lights;
-    for(let k=0;k<L.length;k+=4){const d=Math.abs(L[k]-x)+Math.abs(L[k+2]-z),left=L[k+3]-d;if(left>r)r=left}}
+    for(let k=0;k<L.length;k+=4){const d=Math.abs(L[k]-x)+Math.abs(L[k+2]-z)+(y===undefined?0:Math.abs(L[k+1]-y)),left=L[k+3]-d;if(left>r)r=left}}
   return Math.min(LB,r)}
 // árboles: lista de bloques [dx,dy,dz,id,soloAire] contados desde el suelo
 function treeOf(kind,X,Z,out){
@@ -1020,9 +1053,13 @@ function treeKind(X,Z,bio){ // qué árbol crece en esta columna (o ninguno)
   const d=[.0016,.026,.026,.0035,0,.017,.011,.012][bio]*(bio===0||bio===3?1:.35+vn(X/34,Z/34,12)*1.3);if(!d||hash(X,Z,77)>d)return'';
   const q=hash(X,Z,6);return bio===1?q<.12?'abedul':'roble':bio===2?q<.92?'abedul':'roble':bio===3?'sabana':bio===5?'pino':bio===7?q<.8?'ciruelo':'roble':'roble'}
 const treeBuf=[];
-function genOverChunk(b,X0,Z0){
-  const M=3,N=16+2*M,H=new Int16Array(N*N),B=new Uint8Array(N*N),hi=(dx,dz)=>(dz+M)*N+dx+M;
-  for(let dz=-M;dz<16+M;dz++)for(let dx=-M;dx<16+M;dx++){const i=hi(dx,dz);H[i]=heightAt(X0+dx,Z0+dz);B[i]=biomeCU()}
+function genOverChunk(c,X0,Z0){
+  const M=3,N=16+2*M,H=new Int16Array(N*N),B=new Uint8Array(N*N),hi=(dx,dz)=>(dz+M)*N+dx+M,G5=GEN>=5;let mx=SEA;
+  for(let dz=-M;dz<16+M;dz++)for(let dx=-M;dx<16+M;dx++){const i=hi(dx,dz);H[i]=heightAt(X0+dx,Z0+dz);B[i]=biomeCU();if(H[i]>mx)mx=H[i]}
+  // lo más bajo del suelo dentro del chunk y en su borde: hasta ahí se ve desde fuera
+  {let r=999,m=999;for(let dz=-1;dz<=16;dz++)for(let dx=-1;dx<=16;dx++){const h=H[hi(dx,dz)];if(dx<0||dz<0||dx>15||dz>15){if(h<r)r=h}else if(h<m)m=h}c.hm=m;c.hr=Math.min(r,m)}
+  // la lista de bloques llega 40 capas sobre lo más alto; b la mira desde y=0 para que lo de siempre no cambie
+  c.b=new Uint8Array(YB<0?Math.min(YT-YB,(mx+40-YB+15)>>4<<4)<<8:CV);const b=YB<0?c.b.subarray(-YB<<8):c.b,S=GEN>1?structsAt(X0,Z0):NOSTR;
   for(let z=0;z<16;z++)for(let x=0;x<16;x++){
     const X=X0+x,Z=Z0+z,i=hi(x,z),h=H[i],bio=B[i],beach=h<=SEA+(bio===6?-1:1);
     let top=GRASS,sub=DIRT,deep=3;
@@ -1030,10 +1067,10 @@ function genOverChunk(b,X0,Z0){
     else if(beach)top=sub=SAND;
     for(let y=0;y<=Math.max(h,SEA);y++){
       let v;
-      if(y===0)v=BEDROCK;else if(y<h-3){v=bio===4&&y>h-9?SANDSTONE:oreAt(X,y,Z)||STONE;if(y>3&&y<h-5&&vn3(X/13,y/7,Z/13,40)>.7)v=AIR}
+      if(y===0&&YB===0)v=BEDROCK;else if(y<h-3){v=bio===4&&y>h-9?SANDSTONE:G5?STONE:oreAt(X,y,Z)||STONE;if(!G5&&y>3&&y<h-5&&vn3(X/13,y/7,Z/13,40)>.7)v=AIR}
       else if(y<h)v=sub;else if(y===h)v=top;else v=y===SEA&&bio===5&&GEN>1?ICE:WATER;
       b[(y*16+z)*16+x]=v}}
-  const S=GEN>1?structsAt(X0,Z0):NOSTR;
+  if(YB<0)deepGen(c.b,X0,Z0,H,B,hi,S);
   // árboles (también los de las columnas vecinas, para que las copas crucen el borde del chunk)
   for(let dz=-M;dz<16+M;dz++)for(let dx=-M;dx<16+M;dx++){
     const X=X0+dx,Z=Z0+dz,i=hi(dx,dz),h=H[i],bio=B[i];
@@ -1043,8 +1080,8 @@ function genOverChunk(b,X0,Z0){
   }
   // rocas, arbustos y tocones
   const fr=fresh(X0,Z0,X0+15,Z0+15,8);
-  if(fr)for(let dz=-2;dz<18;dz++)for(let dx=-2;dx<18;dx++){const X=X0+dx,Z=Z0+dz,q=hash(X,Z,41);if(q>.012)continue;const i=hi(dx,dz),h=H[i],bio=B[i];if(h<=SEA+1||h>42||S.length&&occupied(S,X,Z))continue;
-    const put=(a,y,c,v)=>{const x=dx+a,z=dz+c;if(x<0||z<0||x>15||z>15)return;const j=((h+y)*16+z)*16+x;if(!b[j])b[j]=v},rock=[.0007,.0008,.0005,.001,.0005,.0016,.0003,.0004][bio],bush=[.0016,.0042,.0032,.0034,0,.0022,.003,.0032][bio];
+  if(fr)for(let dz=-2;dz<18;dz++)for(let dx=-2;dx<18;dx++){const X=X0+dx,Z=Z0+dz,q=hash(X,Z,41);if(q>.012)continue;const i=hi(dx,dz),h=H[i],bio=B[i];if(h<=SEA+1||h>42||S.length&&occupied(S,X,Z)||G5&&mouthZ(X,Z,h))continue;
+    const put=(a,y,c,v)=>{const x=dx+a,z=dz+c;if(x<0||z<0||x>15||z>15)return;const j=((h+y)*16+z)*16+x;if(!b[j])b[j]=v},rock=[.0007,.0008,.0005,.001,.0005,.0016,.0003,.0004][bio],bush=[.0008,.0021,.0016,.0017,0,.0011,.0015,.0016][bio];
     if(q<rock){const R=1+hash(X,Z,42)*1.1;for(let a=-2;a<=2;a++)for(let c=-2;c<=2;c++)for(let y=0;y<=2;y++)if(a*a+c*c+y*y*1.5<=R*R+hash3(X+a,y,Z+c,42)*.9)put(a,y,c,bio===4?SANDSTONE:hash3(X+a,y,Z+c,43)<.45?MOSSY:hash3(X+a,y,Z+c,44)<.5?COBBLE:STONE)}
     else if(q<rock+bush){const L=bio===2?BIRCH_LEAVES:bio===5?PINE_LEAVES:bio===7?PLUM_LEAVES:LEAVES;put(0,1,0,L);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,c],k)=>{if(hash(X,Z,43+k)<.5&&H[hi(dx+a,dz+c)]===h)put(a,1,c,L)});if(hash(X,Z,48)<.35)put(0,2,0,L)}
     else if(q<rock+bush+.0011&&(bio===1||bio===2||bio===6)){put(0,1,0,bio===2?BIRCH_LOG:LOG);if(hash(X,Z,49)<.6)put(0,2,0,MUSH)}}
@@ -1055,13 +1092,56 @@ function genOverChunk(b,X0,Z0){
       if(h===SEA&&bio!==5&&!b[j]&&vn(X/9,Z/9,15)>.55&&hash(X,Z,47)<.5&&(H[i-1]<SEA||H[i+1]<SEA||H[i-N]<SEA||H[i+N]<SEA)&&!(S.length&&occupied(S,X,Z))){b[j]=REED;continue}}
     if(h<=SEA+(bio===6?-1:1)||h+4>=WH||b[j])continue;
     const q=hash(X,Z,91),g0=b[(h*16+z)*16+x];if(S.length&&occupied(S,X,Z))continue;
-    if(bio===4){if(q<.006&&g0===SAND){const n=2+(hash(X,Z,93)*2|0);if(x&&z&&x<15&&z<15&&!b[j-1]&&!b[j+1]&&!b[j-16]&&!b[j+16])for(let k=0;k<n;k++)b[j+k*256]=CACTUS}else if(q<.017)b[j]=DEADBUSH;continue}
+    if(bio===4){if(q<.006&&g0===SAND){const n=2+(hash(X,Z,93)*2|0);if(x&&z&&x<15&&z<15&&!b[j-1]&&!b[j+1]&&!b[j-16]&&!b[j+16])for(let k=0;k<n;k++)b[j+k*256]=CACTUS}else if(q<.017&&g0)b[j]=DEADBUSH;continue}
     if(!isGrass(g0))continue;
-    if(fr&&bio!==5){const n=vn(X/13,Z/13,16);if((bio===0||bio===3||bio===7)&&n>.74&&hash(X,Z,45)<(n-.72)*3){b[j]=LAVANDA;continue}if((bio===1||bio===2)&&n>.73&&hash(X,Z,45)<(n-.71)*2.6){b[j]=BELL;continue}}
-    if(bio===5){if(q<.02)b[j]=TALLGRASS;continue}
-    const g=(bio===3?.2:.06)+.22*vn(X/20,Z/20,14),fl=bio===0?.014:bio===7?.03:.006;
+    if(fr&&bio!==5){const n=vn(X/13,Z/13,16);if((bio===0||bio===3||bio===7)&&n>.79&&hash(X,Z,45)<(n-.78)*2.2){b[j]=LAVANDA;continue}if((bio===1||bio===2)&&n>.78&&hash(X,Z,45)<(n-.77)*2){b[j]=BELL;continue}}
+    if(bio===5){if(q<.008)b[j]=TALLGRASS;continue}
+    const v=vn(X/20,Z/20,14),g=bio===3?.05+.16*ss(.38,.8,v):.016+.13*ss(.42,.82,v),fl=bio===0?.007:bio===7?.015:.003;
     if(q<g)b[j]=TALLGRASS;else if(q<g+fl)b[j]=hash(X,Z,92)<.5?FLOWER_R:FLOWER_Y;else if(bio===6&&q<g+.03)b[j]=MUSH;else if(bio===0&&q>.9993)b[j]=PUMPKIN}
-  if(S.length)drawStructs(S,b,X0,Z0,H,hi);
+  if(S.length)drawStructs(S,c.b,X0,Z0,H,hi);
+}
+// ================= Lo hondo: de -64 a 0 =================
+// Roca profunda, cuevas, vetas de mineral, lagos de lava y la piedra madre dispareja.
+// En los mundos de antes (generación 4) solo cambia lo que hay bajo cero; en los nuevos (5) las cuevas llegan hasta la superficie.
+const CARV=new Uint8Array(256);[STONE,DEEPR,DIRT,GRAVEL,SANDSTONE,GRASS,SNOWGRASS,SAND,COAL_ORE,IRON_ORE,GOLD_ORE,DIAMOND_ORE].forEach(i=>CARV[i]=1);
+// bocas: zonas donde los túneles pueden salir al aire
+const mouthZ=(X,Z,h)=>h>SEA+2&&vn(X/64,Z/64,105)>.7;
+// vetas: mineral, el mismo en roca profunda, intentos por chunk, alturas, tamaño, reparto en altura (0 parejo, 1 al medio, 2 abajo) y cuánto se abre
+const OREV=[[COAL_ORE,DCOAL,17,-8,50,6,12,0,4],[IRON_ORE,DIRON,11,-40,46,4,9,1,3.4],[GOLD_ORE,DGOLD,3,-64,14,4,8,1,3],[DIAMOND_ORE,DDIAM,1.4,-64,6,2,5,2,2.6]];
+let cvA=null,cvP=null,cvQ=null;
+function deepGen(b,X0,Z0,H,B,hi,S){ // b cuenta desde y=-64
+  const G5=GEN>=5,cx=X0>>4,cz=Z0>>4;
+  // roca: la piedra se va volviendo roca profunda entre 0 y -8
+  for(let y=-64;y<0;y++){const L=(y+64)<<8;if(y<-8)b.fill(DEEPR,L,L+256);else for(let j=0;j<256;j++)b[L|j]=hash3(X0+(j&15),y,Z0+(j>>4),12)*8<-y?DEEPR:STONE}
+  // techo de las cuevas en cada columna: lejos del agua y de la superficie, salvo en las bocas
+  const roof=new Int16Array(256),mo=new Uint8Array(256);let rmax=-61;
+  for(let z=0;z<16;z++)for(let x=0;x<16;x++){const j=z<<4|x;let r=-2;
+    if(G5){r=999;for(let c=-2;c<=2;c++)for(let a=-2;a<=2;a++){const h=H[hi(x+a,z+c)],q=h<=SEA+1?h-9:h-5;if(q<r)r=q}
+      const X=X0+x,Z=Z0+z,i=hi(x,z),h=H[i];if(mouthZ(X,Z,h)&&!treeKind(X,Z,B[i])&&!(S.length&&occupied(S,X,Z))){mo[j]=1;if(h>rmax)rmax=h}}
+    roof[j]=r;if(r>rmax)rmax=r}
+  // cuevas: salones (un ruido que pasa de cierto valor) y túneles (donde dos ruidos cruzan la mitad a la vez);
+  // los ruidos se miden cada 4 bloques y se mezclan en medio
+  const y0=-60;if(rmax>=y0){const NY=((rmax-y0)>>2)+2,n=25*NY;
+    if(!cvA||cvA.length<n){cvA=new Float32Array(n);cvP=new Float32Array(n);cvQ=new Float32Array(n)}
+    for(let g=0;g<NY;g++){const Y=y0+g*4;for(let gz=0;gz<5;gz++)for(let gx=0;gx<5;gx++){const X=X0+gx*4,Z=Z0+gz*4,i=(g*5+gz)*5+gx;
+      cvA[i]=vn3(X/44,Y/22,Z/44,101)*.72+vn3(X/15,Y/11,Z/15,102)*.28;cvP[i]=vn3(X/34,Y/19,Z/34,103);cvQ[i]=vn3(X/34,Y/19,Z/34,104)}}
+    for(let z=0;z<16;z++)for(let x=0;x<16;x++){const j=z<<4|x,R=roof[j],m=mo[j],yT=m?H[hi(x,z)]:R;if(yT<y0)continue;
+      const fx=(x&3)/4,fz=(z&3)/4,w00=(1-fx)*(1-fz),w10=fx*(1-fz),w01=(1-fx)*fz,w11=fx*fz,gb=(z>>2)*5+(x>>2);
+      for(let g=0;g<NY-1;g++){const Yb=y0+g*4;if(Yb>yT)break;const i0=g*25+gb,i1=i0+25;
+        const a0=cvA[i0]*w00+cvA[i0+1]*w10+cvA[i0+5]*w01+cvA[i0+6]*w11,a1=cvA[i1]*w00+cvA[i1+1]*w10+cvA[i1+5]*w01+cvA[i1+6]*w11,
+          p0=cvP[i0]*w00+cvP[i0+1]*w10+cvP[i0+5]*w01+cvP[i0+6]*w11,p1=cvP[i1]*w00+cvP[i1+1]*w10+cvP[i1+5]*w01+cvP[i1+6]*w11,
+          q0=cvQ[i0]*w00+cvQ[i0+1]*w10+cvQ[i0+5]*w01+cvQ[i0+6]*w11,q1=cvQ[i1]*w00+cvQ[i1+1]*w10+cvQ[i1+5]*w01+cvQ[i1+6]*w11;
+        for(let k=0;k<4;k++){const y=Yb+k;if(y>yT)break;const t=k*.25,dr=R-y;let cv=false;
+          if(dr>=0)cv=a0+(a1-a0)*t>(y<-24?.685:.715)+(dr<6?(6-dr)*.04:0);
+          if(!cv){const w=dr>=5||m?.04:.04-(5-dr)*.0085,pp=p0+(p1-p0)*t-.5,qq=q0+(q1-q0)*t-.5;cv=w>0&&pp<w&&pp>-w&&qq<w&&qq>-w}
+          if(cv){const i=((y+64)<<8)|j;if(CARV[b[i]])b[i]=y<=-54?LAVA:AIR}}}}}
+  // vetas: cada chunk siembra las suyas y aquí se dibuja la parte que cae dentro
+  for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++)for(let o=0;o<4;o++){const [ore,dore,cnt,ya,yb,sa,sb,sh,sw]=OREV[o],r=rng(hash(cx+dx,cz+dz,200+o)*4294967296|0),nv=(cnt|0)+(r()<cnt%1?1:0);
+    for(let k=0;k<nv;k++){const vx=(cx+dx)*16+(r()*16|0),vz=(cz+dz)*16+(r()*16|0),u=sh===0?r():sh===1?(r()+r())/2:Math.min(r(),r()),vy=Math.floor(ya+(yb-ya)*u),n=sa+(r()*(sb-sa+1)|0);
+      for(let e=0;e<n;e++){const x=vx+Math.round((r()-.5)*sw)-X0,y=vy+Math.round((r()-.5)*sw*.7),z=vz+Math.round((r()-.5)*sw)-Z0;
+        if(x<0||x>15||z<0||z>15||y<-63||!G5&&y>-1)continue;const i=((y+64)<<8)|(z<<4)|x;if(i>=b.length)continue;const v=b[i];if(v===STONE)b[i]=ore;else if(v===DEEPR)b[i]=dore}}}
+  // piedra madre: la capa de abajo entera y las cuatro de encima cada vez más salteadas
+  b.fill(BEDROCK,0,256);for(let y=-63;y<=-60;y++){const L=(y+64)<<8,p=(-59-y)*.2;for(let j=0;j<256;j++)if(hash3(X0+(j&15),y,Z0+(j>>4),14)<p)b[L|j]=BEDROCK}
 }
 // ================= Aldeas, torres, minas y otras construcciones =================
 // Cada mundo se divide en regiones; cada región decide con su semilla si tiene una construcción y dónde. Así siempre salen
@@ -1070,9 +1150,10 @@ function genOverChunk(b,X0,Z0){
 const STR={v:{s:240,k:61,d:0},o:{s:304,k:62,d:0},m:{s:208,k:63,d:0},r:{s:160,k:64,d:0},
   zig:{s:360,k:81,d:0,g:3},far:{s:380,k:82,d:0,g:3},cri:{s:400,k:83,d:0,g:3},san:{s:340,k:84,d:0,g:3},ref:{s:380,k:85,d:0,g:3},hon:{s:430,k:86,d:0,g:3},mol:{s:380,k:87,d:0,g:3},oas:{s:320,k:88,d:0,g:3},bar:{s:430,k:89,d:0,g:3},pos:{s:460,k:90,d:0,g:3},cam:{s:340,k:91,d:0,g:3},
   acu:{s:380,k:81,d:1,g:3},forja:{s:360,k:82,d:1,g:3},cos:{s:370,k:83,d:1,g:3},ruin:{s:230,k:84,d:1,g:3},
+  md:{s:288,k:92,d:0,g:4},
   obs:{s:320,k:81,d:2,g:3},hue:{s:340,k:82,d:2,g:3},jar:{s:280,k:83,d:2,g:3},bal:{s:230,k:84,d:2,g:3}};
 const STD=[0,1,2].map(d=>Object.keys(STR).filter(t=>STR[t].d===d)),NOSTR=[],plans=new Map();
-const SNAME={v:'Aldea',o:'Torre de saqueadores',m:'Mina abandonada',r:'Ruinas',zig:'Zigurat del desierto',far:'Faro',cri:'Cripta',san:'Santuario de los ciruelos',ref:'Refugio de montaña',hon:'Hongos gigantes',mol:'Molino',oas:'Oasis',bar:'Barco varado',pos:'Posada abandonada',cam:'Campamento de viajeros',
+const SNAME={v:'Aldea',o:'Torre de saqueadores',m:'Mina abandonada',md:'Mina profunda',r:'Ruinas',zig:'Zigurat del desierto',far:'Faro',cri:'Cripta',san:'Santuario de los ciruelos',ref:'Refugio de montaña',hon:'Hongos gigantes',mol:'Molino',oas:'Oasis',bar:'Barco varado',pos:'Posada abandonada',cam:'Campamento de viajeros',
   acu:'Acueducto de lava',forja:'Forja abandonada',cos:'Costillar gigante',ruin:'Ruinas de ceniza',obs:'Observatorio',hue:'Wyrm antiguo',jar:'Jardín colgante',bal:'Baliza del vacío'};
 // los mundos empezados en una versión anterior guardan qué chunks ya habías tocado: ahí no aparece nada nuevo
 let keepS=null;
@@ -1086,8 +1167,8 @@ function structsAt(X0,Z0){const out=[],add=q=>{if(q.x1>=X0-4&&q.x0<=X0+19&&q.z1>
   if(dim===2)gateList().forEach(g=>g.parts.forEach(add));return out}
 const occupied=(S,x,z)=>S.some(q=>!q.deep&&x>=q.x0-2&&x<=q.x1+2&&z>=q.z0-2&&z<=q.z1+2);
 let sB=null,sX=0,sZ=0;
-const sp=(x,y,z,v)=>{x-=sX;z-=sZ;if(x<0||z<0||x>15||z>15||y<1||y>=WH)return;sB[(y*16+z)*16+x]=v};
-const sg=(x,y,z)=>{x-=sX;z-=sZ;return x<0||z<0||x>15||z>15||y<1||y>=WH?-1:sB[(y*16+z)*16+x]};
+const sp=(x,y,z,v)=>{x-=sX;z-=sZ;if(x<0||z<0||x>15||z>15||y<=YB)return;const i=((y-YB)<<8)|(z<<4)|x;if(i<sB.length)sB[i]=v};
+const sg=(x,y,z)=>{x-=sX;z-=sZ;if(x<0||z<0||x>15||z>15||y<=YB)return-1;const i=((y-YB)<<8)|(z<<4)|x;return i<sB.length?sB[i]:-1};
 function drawStructs(S,b,X0,Z0){sB=b;sX=X0;sZ=Z0;for(const q of S)if(q.x1>=X0&&q.x0<=X0+15&&q.z1>=Z0&&q.z0<=Z0+15)q.draw(q)}
 // v puede ser un bloque o una función (x,y,z) que lo elige; -1 deja lo que había
 const box=(x0,y0,z0,x1,y1,z1,v)=>{const fn=typeof v==='function';for(let y=y0;y<=y1;y++)for(let z=Math.max(z0,sZ);z<=Math.min(z1,sZ+15);z++)for(let x=Math.max(x0,sX);x<=Math.min(x1,sX+15);x++){const q=fn?v(x,y,z):v;if(q>=0)sp(x,y,z,q)}};
@@ -1194,6 +1275,21 @@ const PLANS={
       for(let a=-4;a<=4;a++)for(let b=-4;b<=4;b++){const k=q(),h=q(),e=Math.abs(a)===4||Math.abs(b)===4;if(k<.75){sp(cx+a,cy,cz+b,k<.35?MOSSY:SBRICK);for(let j=1;j<=4;j++)sp(cx+a,cy-j,cz+b,COBBLE)}
         if(sg(cx+a,cy+1,cz+b)>0)sp(cx+a,cy+1,cz+b,AIR);if(e&&k<.5){const n=(a%4===0&&b%4===0?3:1)+(h*2|0);for(let j=1;j<=n;j++)sp(cx+a,cy+j,cz+b,(j+a+b)%3?SBRICK:MOSSY)}}
       const y=under?cy-4:cy;if(under){box(cx-2,cy-4,cz-2,cx+2,cy-1,cz+2,AIR);box(cx-2,cy-5,cz-2,cx+2,cy-5,cz+2,MOSSY);for(let j=0;j<5;j++)sp(cx-2,cy-j,cz,LADDER);sp(cx+1,cy-1,cz,WEB)}sp(cx+(under?2:0),y+(under?0:1),cz,CHEST+1)})]),t:'r',cx,cz,cy}},
+  // mina profunda: tres pisos de pasillos bajo cero unidos por un pozo con escalera; abajo hay una sala con un nido
+  md(X0,Z0,r,s){
+    if(r()>.72||X0<300||Z0<300||X0>WX-600||Z0>WZ-600)return null;const cx=X0+56+Math.floor(r()*(s-112)),cz=Z0+56+Math.floor(r()*(s-112)),L=[-12,-30,-48],cors=[];
+    const grow=(x,z,Y,d,lvl)=>{if(cors.length>34)return;const n=9+Math.floor(r()*15),dx=[1,-1,0,0][d],dz=[0,0,1,-1][d],ex=x+dx*n,ez=z+dz*n;if(Math.abs(ex-cx)>52||Math.abs(ez-cz)>52)return;
+      cors.push(part(Math.min(x,ex)-1,Math.min(z,ez)-1,Math.max(x,ex)+1,Math.max(z,ez)+1,drawCorridor,{x,z,y:Y,d,L:n,deep:1,loot:lvl>1&&r()<.45,sd:r()*1e6|0}));
+      if(lvl<4){const alt=d<2?[2,3]:[0,1];if(r()<.75)grow(ex,ez,Y,d,lvl+1);if(r()<.55)grow(ex,ez,Y,alt[0],lvl+1);if(r()<.55)grow(ex,ez,Y,alt[1],lvl+1)}};
+    L.forEach(Y=>{for(let d=0;d<4;d++)if(d<2||r()<.7)grow(cx,cz,Y,d,1)});if(cors.length<9)return null;
+    const parts=[...cors,part(cx-2,cz-2,cx+2,cz+2,()=>{
+      for(const Y of L){box(cx-2,Y-1,cz-2,cx+2,Y-1,cz+2,PLANKS);box(cx-2,Y,cz-2,cx+2,Y+3,cz+2,AIR);for(const a of[-2,2])for(const b of[-2,2])box(cx+a,Y,cz+b,cx+a,Y+2,cz+b,LOG);sp(cx-1,Y+1,cz-2,TORCH+1)}
+      box(cx,L[2],cz,cx,L[0]+3,cz,AIR);for(let Y=L[2];Y<=L[0]+3;Y++){sp(cx+1,Y,cz,LOG);sp(cx,Y,cz,LADDER+1)}},{x:cx,z:cz,deep:1})];
+    const nd=cors.filter(q=>q.y===L[2]).pop();
+    if(nd){const dx=[1,-1,0,0][nd.d],dz=[0,0,1,-1][nd.d],X=nd.x+dx*(nd.L+4),Z=nd.z+dz*(nd.L+4),Y=nd.y;parts.push(part(X-3,Z-3,X+3,Z+3,()=>{
+      box(X-3,Y-1,Z-3,X+3,Y-1,Z+3,COBBLE);box(X-3,Y,Z-3,X+3,Y+3,Z+3,AIR);for(const a of[-3,3])for(const b of[-3,3])box(X+a,Y,Z+b,X+a,Y+3,Z+b,COBBLE);
+      box(X-dx*3,Y,Z-dz*3,X-dx*3,Y+2,Z-dz*3,AIR);sp(X,Y,Z,NEST);sp(X+2,Y+3,Z+2,WEB);sp(X-2,Y+3,Z-2,WEB);sp(X+dz*2,Y,Z+dx*2,CHEST+1)},{deep:1}))}
+    return{...bounds(parts),t:'md',cx,cz,cy:L[0]+5,y:L[2]}},
 };
 function drawCorridor(q){
   const {x,z,y,d,L}=q,dx=[1,-1,0,0][d],dz=[0,0,1,-1][d],ux=dz?1:0,uz=dx?1:0;
@@ -1475,7 +1571,7 @@ function endExtras(b,X0,Z0){const S=structsAt(X0,Z0),fr=fresh(X0,Z0,X0+15,Z0+15,
     const m=vn(X/9,Z/9,75);if(m>(far?.5:.7)){b[i]=MOONM;if(!(S.length&&occupied(S,X,Z))&&hash(X,Z,97)<(far?.085:.06))b[i+256]=MOONF}}
   if(S.length)drawStructs(S,b,X0,Z0)}
 // ---- descubrir lugares: avisa la primera vez que llegas a cada uno ----
-let discT=0;const discS=new Set(),DGOAL={v:'aldea',m:'mina',zig:'zigurat',cri:'cripta',far:'faro',forja:'forja',cos:'gigante',hue:'gigante',obs:'observatorio',jar:'jardin'};
+let discT=0;const discS=new Set(),DGOAL={v:'aldea',m:'mina',md:'mina',zig:'zigurat',cri:'cripta',far:'faro',forja:'forja',cos:'gigante',hue:'gigante',obs:'observatorio',jar:'jardin'};
 function updateDiscover(dt){if((discT-=dt)>0||GEN<2)return;discT=1.1;const h=planIn(Math.floor(p.x),Math.floor(p.z),(q,P,t)=>t==='m'?p.y<P.cy-5:q.deep?p.y<P.cy-4:dim!==0||p.y>P.cy-6);if(!h)return;const k=h.t+h.P.cx+','+h.P.cz;if(discS.has(k))return;discS.add(k);
   p.found=p.found||[];const pk=placeKey(h.t,h.P);if(!p.found.includes(pk)){p.found.push(pk);if(p.found.length>600)p.found.shift()}else{discS.add(k);if(p.seen&&p.seen[h.t])return}
   p.seen=p.seen||{};const nw=!p.seen[h.t];p.seen[h.t]=(p.seen[h.t]||0)+1;const el=$('place');el.textContent=SNAME[h.t];el.classList.add('in');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('in'),3400);if(nw&&mode==='survival'){addXP(4);snd('campanada',.4,0)}if(DGOAL[h.t])goal(DGOAL[h.t]);if(Object.keys(p.seen).length>=8)goal('explorador');save()}
@@ -1493,6 +1589,7 @@ const LOOT={
   v:[[BREAD,1,4,.7],[APPLE,1,4,.6],[AMBER,1,5,.6],[SEEDS,2,6,.5],[IRON,1,3,.35],[SAPLING,1,3,.4],[WHEAT_I,3,9,.5],[LEATHER,1,3,.3],[PICK(2),1,1,.12]],
   o:[[ARROW,6,18,.9],[BOW,1,1,.35],[AMBER,3,9,.8],[IRON,2,6,.7],[COOKED,1,4,.5],[SWORD(2),1,1,.3],[POWDER,2,6,.6],[ARMOR(1,1),1,1,.15],[GAPPLE,1,1,.15]],
   m:[[COAL,3,10,.9],[IRON,2,6,.75],[GOLD,1,4,.5],[DIAMOND,1,3,.28],[TORCH,4,14,.7],[RAIL,4,12,.5],[BREAD,1,3,.5],[PICK(2),1,1,.2],[TOME,1,2,.35],[GAPPLE,1,1,.1],[POWDER,1,4,.35]],
+  md:[[COAL,4,12,.9],[IRON,3,8,.8],[GOLD,2,6,.6],[DIAMOND,1,3,.4],[TORCH,4,14,.7],[RAIL,4,12,.5],[BREAD,1,3,.5],[PICK(3),1,1,.12],[TOME,1,2,.4],[GAPPLE,1,1,.15],[POWDER,2,5,.4]],
   r:[[AMBER,1,4,.6],[BONE,1,5,.6],[GOLD,1,3,.45],[STRING,1,4,.5],[TOME,1,1,.4],[DIAMOND,1,1,.12],[SWORD(1),1,1,.25],[COAL,2,6,.5]],
   zig:[[AMBER,2,7,.8],[GOLD,2,6,.7],[TESELA,2,8,.5],[TOME,1,2,.45],[DIAMOND,1,3,.3],[GAPPLE,1,1,.2],[BONE,1,5,.4],[SWORD(2),1,1,.18],[ARMOR(1,0),1,1,.15]],
   far:[[COAL,4,12,.8],[LAMP,1,3,.6],[GLASS,2,8,.6],[FISHC,2,5,.7],[BOW,1,1,.3],[ARROW,6,18,.6],[TOME,1,1,.35],[AMBER,1,5,.5],[BUCKET,1,1,.3]],
@@ -1555,10 +1652,12 @@ function findSpawn(){
     else{const y=standY(x,z,WH-8,LAVA_Y+1);if(y>0){spawnPt.x=x+.5;spawnPt.z=z+.5;spawnPt.y=y;return}}}
   spawnPt.x=WX/2+.5;spawnPt.z=WZ/2+.5;spawnPt.y=dim?31:heightAt(WX/2,WZ/2)+1;
 }
-function standY(x,z,y0,minY=1){x=Math.floor(x);z=Math.floor(z);
-  for(let y=Math.min(y0,WH-2);y>=minY;y--){const b=get(x,y-1,z);if(BL[b].solid&&!BL[get(x,y,z)].solid&&!BL[get(x,y+1,z)].solid&&!BL[get(x,y,z)].liquid)return y}
-  return -1}
-function setWorld(seed,d){SEED=seed+d*7777;dim=d;cdata.clear();plans.clear();gateM=null;lastK=-1;lastC=null;tintM.x=null;findSpawn()}
+// dónde pararse en una columna, de y0 hacia abajo; NOY si no hay sitio
+const NOY=-999;
+function standY(x,z,y0,minY=YB+1){x=Math.floor(x);z=Math.floor(z);const c=x>=0&&z>=0&&x<WX&&z<WZ?chunkAt(x>>4,z>>4):null;
+  for(let y=Math.min(y0,YT-2,c?YB+(c.b.length>>8)+1:YB);y>=minY;y--){const b=get(x,y-1,z);if(BL[b].solid&&!BL[get(x,y,z)].solid&&!BL[get(x,y+1,z)].solid&&!BL[get(x,y,z)].liquid)return y}
+  return NOY}
+function setWorld(seed,d){SEED=seed+d*7777;dim=d;YB=d===0&&GEN>=4?YMIN:0;YT=d===1?WH:YMAX;cdata.clear();plans.clear();gateM=null;lastK=-1;lastC=null;tintM.x=null;findSpawn()}
 
 // ================= Mallas =================
 const FACES=[
@@ -1573,10 +1672,10 @@ const SHADE=[.9,.9,.7,1,.95,.95],AO=[.5,.68,.84,1];
 FACES.forEach(F=>{F.ao=F.c.map(k=>{const s=[0,1,2].map(i=>F.d[i]?0:(k[i]?1:-1)),ax=[0,1,2].filter(i=>!F.d[i]),off=i=>[0,1,2].map(j=>j===i?s[i]:0);return[off(ax[0]),off(ax[1]),s]})});
 const aoSolid=id=>id&&!BL[id].liquid&&!BL[id].plant&&!BL[id].torch&&!BL[id].bed&&!BL[id].boxes&&id!==GLASS&&id!==PORTAL;
 // altura del bloque opaco más alto de cada columna: lo que queda debajo está a la sombra del cielo
-function calcTop(x,z){const c=chunkAt(x>>4,z>>4),j=((z&15)<<4)|(x&15);let y=WH-1;for(;y>=0;y--)if(BL[c.b[(y*16+(z&15))*16+(x&15)]].opaque)break;const o=c.top[j];c.top[j]=y;return o!==y}
+function calcTop(x,z){const c=chunkAt(x>>4,z>>4),j=((z&15)<<4)|(x&15),b=c.b;let i=b.length-256+j;while(i>=0&&!OPQ[b[i]])i-=256;const y=i<0?YB-1:(i>>8)+YB,o=c.top[j];c.top[j]=y;if(!c.mo&&c.hm!==undefined&&y<c.hm-3)c.mo=1;return o!==y}
 function skyL(x,y,z){
   if(dim!==0||y>topAt(x,z))return 1;
-  let b=.34;
+  let b=y>=SEA-6?.34:y<=SEA-30?0:.34*(y-SEA+30)/24;
   for(let dz=-2;dz<=2;dz++)for(let dx=-2;dx<=2;dx++){if(y<=topAt(x+dx,z+dz))continue;
     const v=1-.19*(Math.abs(dx)+Math.abs(dz));if(v>b)b=v}
   return b}
@@ -1601,7 +1700,7 @@ const matWater=new THREE.MeshLambertMaterial({map:tex,vertexColors:true,transpar
   sh.vertexShader=sh.vertexShader.replace('void main() {','attribute vec2 lt;\nvarying vec2 vLt;\nvoid main() {').replace('#include <color_vertex>','#include <color_vertex>\n\tvLt = lt;');
   sh.fragmentShader=sh.fragmentShader.replace('void main() {','varying vec2 vLt;\nvoid main() {').replace(
     'vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;',
-    'vec3 outgoingLight = max((reflectedLight.directDiffuse + reflectedLight.indirectDiffuse) * vLt.x, diffuseColor.rgb * vLt.y * vec3(1.0, 0.86, 0.62)) + totalEmissiveRadiance;')}});
+    'vec3 outgoingLight = max(max((reflectedLight.directDiffuse + reflectedLight.indirectDiffuse) * vLt.x, diffuseColor.rgb * vLt.y * vec3(1.0, 0.86, 0.62)), diffuseColor.rgb * 0.06) + totalEmissiveRadiance;')}});
 // ed = distancia a cada borde libre de la cara (en las fichas oscuras va a la mitad de escala, y así se distinguen);
 // el canto mide 2 píxeles de textura y de lejos al menos 1 de pantalla
 {const lit0=matSolid.onBeforeCompile;matSolid.onBeforeCompile=sh=>{lit0(sh);const gl2=renderer.capabilities.isWebGL2;
@@ -1687,16 +1786,18 @@ function liqQuads(G,x,y,z,id,lit,X0,Z0){
 }
 
 // dibujos alternos de cada ficha y cuáles se pueden girar (arriba) o reflejar (a los lados)
-const VARI=[],SPIN=new Set([T.grassTop,T.dirt,T.sand,T.snow,T.path].map(Number)),FLIP=new Set([T.dirt,T.stone,T.sand,T.gravel,T.snow,T.leaves,T.birchLeaves,T.plumLeaves,T.pineLeaves]);
+const VARI=[],SPIN=new Set([T.grassTop,T.dirt,T.sand,T.snow,T.path].map(Number)),FLIP=new Set([T.deep,T.dirt,T.stone,T.sand,T.gravel,T.snow,T.leaves,T.birchLeaves,T.plumLeaves,T.pineLeaves]);
 VARI[T.grassTop]=[T.grassTop,T.grassTop,T.grassB,T.grassB,T.grassB,T.grassC];VARI[T.dirt]=[T.dirt,T.dirtB];VARI[T.stone]=[T.stone,T.stoneB];VARI[T.sand]=[T.sand,T.sand,T.sand,T.sand,T.sandB];VARI[T.leaves]=[T.leaves,T.leavesB];
 const mix3=(x,y,z)=>{let h=Math.imul(x,73856093)^Math.imul(y,19349663)^Math.imul(z,83492791);h=Math.imul(h^h>>>15,2246822519);return(h^h>>>13)>>>0};
 // con «w» solo se rehace el agua del chunk, que es lo más frecuente cuando corre
-function buildChunk(cx,cz,w){
+// capas que abarca cada piso del chunk: del borde de abajo al de arriba (el último llega hasta donde hay bloques)
+const slabY=(c,si)=>[c.sl[si],si+1<c.sl.length?c.sl[si+1]:YB+(c.b.length>>8)];
+function buildChunk(cx,cz,si,w){
   const G={s:{P:[],U:[],C:[],N:[],X:[]},w:{P:[],U:[],C:[],N:[],X:[]},l:{P:[],U:[],C:[],N:[],X:[]}};
-  const CB=chunkAt(cx,cz).b,lit=lightChunk(cx,cz),LX0=cx*CS-LB,LZ0=cz*CS-LB;
+  const C0=chunkAt(cx,cz),CB=C0.b,NB=CB.length,[lo,hi]=slabY(C0,si),lit=lightChunk(cx,cz,lo,hi),LX0=cx*CS-LB,LZ0=cz*CS-LB;
   for(const k in G)G[k].T=[];G.s.E=[];
-  for(let y=0;y<WH;y++)for(let z=cz*CS;z<cz*CS+CS;z++)for(let x=cx*CS;x<cx*CS+CS;x++){
-    const id=CB[(y*16+(z&15))*16+(x&15)];if(!id||w&&LIQ[id]!==WATER)continue;const b=BL[id];
+  for(let y=lo;y<hi;y++)for(let z=cz*CS;z<cz*CS+CS;z++)for(let x=cx*CS;x<cx*CS+CS;x++){
+    const ci=((y-YB)<<8)|((z&15)<<4)|(x&15),id=CB[ci];if(!id||w&&LIQ[id]!==WATER)continue;const b=BL[id];
     if(b.liquid){liqQuads(G,x,y,z,id,lit,LX0,LZ0);continue}
     if(b.torch){torchQuads(G.l,x,y,z,b.wall===undefined?-1:b.wall);continue}
     if(b.boxes){const L=b.bright?1:skyL(x,y,z);boxQuads(b.bright?G.l:G.s,x,y,z,id,boxesOf(id,x,y,z),L,lit&&!b.bright?blAt(x,y,z,LX0,LZ0):0,b.bright);if(b.fire)cross(G.l,x,y+.12,z,T.flame,ONE,1,0,.12,1);continue}
@@ -1704,6 +1805,8 @@ function buildChunk(cx,cz,w){
     if(b.plant){const br=b.bright,o=br?G.l:G.s,L=br?1:skyL(x,y,z),tn=b.tint?tint(x,z):ONE,bl=lit&&!br?blAt(x,y,z,LX0,LZ0):0;
       if(b.lily)padQuad(o,x,y,z,b.all,tint(x,z),L,bl);else{const free=b.crop===undefined&&!b.web;cross(o,x+(free?(hash(x,z,44)-.5)*.34:0),y,z+(free?(hash(x,z,45)-.5)*.34:0),b.all,tn,L,bl,.15,br)}
       continue}
+    // rodeado de bloques opacos: no tiene caras a la vista
+    if(ci>=256&&ci+256<NB&&(x&15)&&(x&15)<15&&(z&15)&&(z&15)<15&&OPQ[CB[ci-1]]&&OPQ[CB[ci+1]]&&OPQ[CB[ci-16]]&&OPQ[CB[ci+16]]&&OPQ[CB[ci-256]]&&OPQ[CB[ci+256]])continue;
     for(let f=0;f<6;f++){
       const F=FACES[f],n=get(x+F.d[0],y+F.d[1],z+F.d[2]);
       if(BL[n].opaque||(n===id&&!b.leaf))continue;
@@ -1727,7 +1830,7 @@ function buildChunk(cx,cz,w){
       if(id===GRASS&&f!==2&&f!==3){const c=tint(x,z),B=o.P.length/3;for(let i=0;i<4;i++){const j=(base+i)*3,k=F.c[i];o.P.push(o.P[j],o.P[j+1],o.P[j+2]);o.N.push(F.d[0],F.d[1],F.d[2]);o.C.push(o.C[j]*c[0],o.C[j+1]*c[1],o.C[j+2]*c[2]);o.U.push(...uvAt(T.grassFr,k[3]?.999:.001,k[4]?.001:.999));o.T.push(L,bl)}for(const k of X0)o.X.push(B+k)}
     }
   }
-  let ch=meshes.get(cz*NC+cx);if(!ch)meshes.set(cz*NC+cx,ch={});
+  let cm=meshes.get(cz*NC+cx);if(!cm)meshes.set(cz*NC+cx,cm={sl:[]});const ch=cm.sl[si]||(cm.sl[si]={});
   for(const [key,m] of [['s',matSolid],['w',matWater],['l',matBright]]){
     if(w&&key!=='w')continue;const o=G[key];
     if(ch[key]){scene.remove(ch[key]);ch[key].geometry.dispose();ch[key]=null}
@@ -1747,26 +1850,39 @@ function buildChunk(cx,cz,w){
     scene.add(mesh);ch[key]=mesh;
   }
 }
-// chunks por redibujar: enteros y ya (dirty), solo el agua (dirtyW) y los que pueden esperar unos cuadros (lazy: la luz de la lava)
+// pisos por redibujar (chunk*4 + piso): enteros y ya (dirty), solo el agua (dirtyW) y los que pueden esperar unos cuadros (lazy: la luz de la lava)
 const dirty=new Set(),dirtyW=new Set(),lazy=new Set();
-function markSet(S,x,z,r){for(let X=Math.floor((x-r)/CS);X<=Math.floor((x+r)/CS);X++)for(let Z=Math.floor((z-r)/CS);Z<=Math.floor((z+r)/CS);Z++)
-    if(X>=0&&Z>=0&&X<NC&&Z<NC&&meshes.has(Z*NC+X))S.add(Z*NC+X)}
-function markAround(x,z,r=1){markSet(dirty,x,z,r);shadowDirty=true}
-const markW=(x,z)=>markSet(dirtyW,x,z,1),markLazy=(x,z,r)=>markSet(lazy,x,z,r);
-function flushDirty(){dirty.forEach(k=>{buildChunk(k%NC,Math.floor(k/NC));lazy.delete(k);dirtyW.delete(k)});dirty.clear()}
-function flushSoft(ms){if(dirty.size)flushDirty();const t0=performance.now();for(const S of[dirtyW,lazy])for(const k of S){S.delete(k);if(meshes.has(k))buildChunk(k%NC,Math.floor(k/NC),S===dirtyW);if(performance.now()-t0>ms)return}}
-function dropMesh(k){const ch=meshes.get(k);if(!ch)return;for(const key of['s','w','l'])if(ch[key]){scene.remove(ch[key]);ch[key].geometry.dispose()}meshes.delete(k)}
+// marca los pisos ya dibujados que tocan la caja: r bloques alrededor y, si se da, de y0 a y1
+function markSet(S,x,z,r,y0,y1){for(let X=Math.floor((x-r)/CS);X<=Math.floor((x+r)/CS);X++)for(let Z=Math.floor((z-r)/CS);Z<=Math.floor((z+r)/CS);Z++){
+    if(X<0||Z<0||X>=NC||Z>=NC)continue;const k=Z*NC+X,cm=meshes.get(k),c=cm&&cdata.get(k);if(!c)continue;
+    for(let si=0;si<cm.sl.length;si++){if(!cm.sl[si])continue;if(y0!==undefined){const [lo,hi]=slabY(c,si);if(y1<lo||y0>=hi)continue}S.add(k*4+si)}}}
+function markAround(x,z,r=1,y,ry=1,y2=y){if(y===undefined)markSet(dirty,x,z,r);else markSet(dirty,x,z,r,Math.min(y,y2)-ry,Math.max(y,y2)+ry);shadowDirty=true}
+const markW=(x,z,y)=>y===undefined?markSet(dirtyW,x,z,1):markSet(dirtyW,x,z,1,y-1,y+1),markLazy=(x,z,r,y)=>y===undefined?markSet(lazy,x,z,r):markSet(lazy,x,z,r,y-r,y+r);
+const slabOf=q=>{const k=Math.floor(q/4),cm=meshes.get(k);return cm&&cm.sl[q%4]?k:-1};
+function flushDirty(){dirty.forEach(q=>{const k=slabOf(q);if(k>=0)buildChunk(k%NC,Math.floor(k/NC),q%4);lazy.delete(q);dirtyW.delete(q)});dirty.clear()}
+function flushSoft(ms){if(dirty.size)flushDirty();const t0=performance.now();for(const S of[dirtyW,lazy])for(const q of S){S.delete(q);const k=slabOf(q);if(k>=0)buildChunk(k%NC,Math.floor(k/NC),q%4,S===dirtyW);if(performance.now()-t0>ms)return}}
+function dropSlab(cm,si){const ch=cm.sl[si];if(!ch)return;for(const key of['s','w','l'])if(ch[key]){scene.remove(ch[key]);ch[key].geometry.dispose()}cm.sl[si]=null;cm.full=false}
+// lo hondo de este chunk se ve desde lejos si aquí o al lado hay una boca de cueva
+const farLow=(cx,cz)=>{for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){const c=cdata.get((cz+dz)*NC+cx+dx);if(c&&c.mo)return true}return false};
+function dropMesh(k){const cm=meshes.get(k);if(!cm)return;for(let si=0;si<cm.sl.length;si++)dropSlab(cm,si);meshes.delete(k)}
 function clearMeshes(){[...meshes.keys()].forEach(dropMesh);dirty.clear();dirtyW.clear();lazy.clear()}
 // carga por anillos: primero los chunks más cercanos; quita los que quedan fuera de la vista
-let autoR=0; // en equipos lentos se acerca la vista sola
+let autoR=0,under=false; // en equipos lentos se acerca la vista sola; under: estás bajo tierra
 const viewR=()=>Math.max(3,opt.dist-autoR);
 let ringR=-1,ring=[];
 function streamChunks(budget){
   const R=viewR();if(R!==ringR){ringR=R;ring=[];for(let dz=-R;dz<=R;dz++)for(let dx=-R;dx<=R;dx++)if(dx*dx+dz*dz<=R*R+1)ring.push([dx,dz]);ring.sort((a,b)=>a[0]*a[0]+a[1]*a[1]-b[0]*b[0]-b[1]*b[1])}
-  const pcx=Math.floor(p.x/CS),pcz=Math.floor(p.z/CS),t0=performance.now();
-  for(const k of meshes.keys()){const dx=k%NC-pcx,dz=Math.floor(k/NC)-pcz;if(dx*dx+dz*dz>(R+1.5)*(R+1.5))dropMesh(k)}
-  for(const [dx,dz] of ring){const cx=pcx+dx,cz=pcz+dz;if(cx<0||cz<0||cx>=NC||cz>=NC||meshes.has(cz*NC+cx))continue;
-    buildChunk(cx,cz);if(performance.now()-t0>budget)break}
+  const pcx=Math.floor(p.x/CS),pcz=Math.floor(p.z/CS),t0=performance.now(),ex=Math.floor(p.x),ez=Math.floor(p.z),ey=p.y+1.6;
+  // bajo tierra se dibuja lo hondo más lejos; en la superficie, solo cerca (las bocas de cueva y lo que cavas)
+  if(dim===0&&cdata.has((ez>>4)*NC+(ex>>4))){const t=topAt(ex,ez);under=under?ey<t-2:ey<t-4}else under=false;
+  const RL=dim?R:under?Math.min(R,5):Math.min(R,3),RL2=(RL+2)*(RL+2);
+  for(const [k,cm] of meshes){const dx=k%NC-pcx,dz=Math.floor(k/NC)-pcz,d2=dx*dx+dz*dz;if(d2>(R+1.5)*(R+1.5)){dropMesh(k);continue}
+    if(d2>RL2&&cm.low&&!farLow(k%NC,Math.floor(k/NC))){for(let si=0;si<cm.sl.length-1;si++)if(cm.sl[si])dropSlab(cm,si);cm.low=0}}
+  for(const [dx,dz] of ring){const cx=pcx+dx,cz=pcz+dz;if(cx<0||cz<0||cx>=NC||cz>=NC)continue;const k=cz*NC+cx,cm=meshes.get(k),near=dx*dx+dz*dz<=RL*RL+1;
+    if(cm&&cm.full)continue;if(cm&&!near&&!farLow(cx,cz))continue;const c=chunkAt(cx,cz),top=c.sl.length-1;
+    if(!cm||!cm.sl[top])buildChunk(cx,cz,top);
+    if(near||farLow(cx,cz)){const m=meshes.get(k);let si=top-1;while(si>=0&&m.sl[si])si--;if(si>=0){buildChunk(cx,cz,si);m.low=1;si--;while(si>=0&&m.sl[si])si--}m.full=si<0}
+    if(performance.now()-t0>budget)break}
   if(cdata.size>(2*R+8)*(2*R+8)){for(const k of cdata.keys()){const dx=k%NC-pcx,dz=Math.floor(k/NC)-pcz;if(dx*dx+dz*dz>(R+4)*(R+4)&&!meshes.has(k))cdata.delete(k)}lastK=-1}
 }
 
@@ -1875,7 +1991,7 @@ const sunGlowC=document.createElement('canvas');sunGlowC.width=sunGlowC.height=1
 {const g=sunGlowC.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,240,200,.85)');gr.addColorStop(.25,'rgba(255,220,150,.35)');gr.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)}
 const sunGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(sunGlowC),blending:THREE.AdditiveBlending,depthWrite:false,fog:false,transparent:true}));
 sunGlow.scale.set(150,150,1);sunGlow.renderOrder=-1;scene.add(sunGlow);
-let tod=.06,dayF=1;const DAY=600;
+let tod=.06,dayF=1,undT=0;const DAY=1200; // un día de 10 minutos y una noche de 10
 function updateSky(dt,eye){
   tod+=dt/DAY;if(tod>=1){tod%=1;W.day=(W.day||0)+1;folk.forEach(v=>v.used={})}
   sky.position.copy(eye);ash.visible=dim===1;
@@ -1904,10 +2020,14 @@ function updateSky(dt,eye){
   if(sh>-.04){lightDir.copy(sunDir);sun.intensity=.64*smooth(-.04,.18,sh);sun.color.setHex(0xfff1d6).lerp(tmpC.setHex(0xffa860),sset*.7)}
   else{lightDir.copy(sunDir).negate();sun.intensity=.2*smooth(.04,.3,-sh);sun.color.setHex(0x9fb4ff)}
   if(wet>.02){tmpC.setRGB(.4,.44,.5).multiplyScalar(.12+.88*dayF);skyMat.uniforms.top.value.lerp(tmpC,wet*.75);hor.lerp(tmpC,wet*.7);scene.fog.color.copy(hor);sun.intensity*=1-wet*.6;hemi.intensity*=1-wet*.18}
-  stars.position.copy(eye);stars.material.opacity=(1-dayF)*(1-wet);
-  sunMesh.position.copy(eye).addScaledVector(sunDir,250);sunMesh.lookAt(eye);sunGlow.position.copy(sunMesh.position);sunGlow.material.opacity=smooth(-.1,.1,sh)*(1-wet);sunMesh.visible=moonMesh.visible=wet<.6;
+  // bajo tierra: niebla oscura y corta, igual de día que de noche
+  {const ex=Math.floor(eye.x),ez=Math.floor(eye.z),dep=cdata.has((ez>>4)*NC+(ex>>4))?topAt(ex,ez)-eye.y:0;undT=lerp(undT,smooth(4,16,dep)*smooth(SEA-2,SEA-16,eye.y),Math.min(1,dt*2));
+    if(undT>.01){scene.fog.color.lerp(tmpC.setHex(0x0b0d12),undT);scene.fog.far=lerp(scene.fog.far,58,undT);scene.fog.near=lerp(scene.fog.near,6,undT);hemi.intensity*=1-undT*.75;sun.intensity*=1-undT;hHemi.intensity*=1-undT*.6;hDir.intensity*=1-undT*.6;
+      skyMat.uniforms.top.value.lerp(tmpC,undT);skyMat.uniforms.hor.value.lerp(tmpC,undT)}}
+  stars.position.copy(eye);stars.material.opacity=(1-dayF)*(1-wet)*(1-undT);
+  sunMesh.position.copy(eye).addScaledVector(sunDir,250);sunMesh.lookAt(eye);sunGlow.position.copy(sunMesh.position);sunGlow.material.opacity=smooth(-.1,.1,sh)*(1-wet)*(1-undT);sunMesh.visible=moonMesh.visible=wet<.6&&undT<.6;
   moonMesh.position.copy(eye).addScaledVector(sunDir,-250);moonMesh.lookAt(eye);moonMesh.material.opacity=1-dayF*.8;
-  clouds.material.emissive.setScalar(.03+.33*dayF);
+  clouds.material.emissive.setScalar(.03+.33*dayF);if(undT>.6)clouds.visible=false;
   const CP=CN*CSZ;cloudOff=(cloudOff+dt*1.2)%CP;
   clouds.position.set(Math.floor((eye.x-cloudOff)/CP)*CP+cloudOff-CP/2,WH+26,Math.floor(eye.z/CP)*CP-CP/2);
 }
@@ -2008,7 +2128,7 @@ function updatePlayer(dt){
     if(fall>3.5&&!liq&&!liqAt(p.x,p.y+.2,p.z))hurt(Math.floor(fall-3),'Te caíste desde muy alto.',1);if(vy<-12)fx.shake=Math.max(fx.shake,.2)}
   if(p.ground||liq||p.fly)p.airY=p.y;else p.airY=Math.max(p.airY,p.y);
   p.x=Math.min(WX-.31,Math.max(.31,p.x));p.z=Math.min(WZ-.31,Math.max(.31,p.z));
-  if(p.y<-20){if(dim===2&&mode==='survival'){fx.inv=0;hurt(1000,'Caíste al vacío del Confín.',1)}else{respawnPos();hurt(6,'Caíste al vacío.',1)}}
+  if(p.y<YB-20){if(dim===2&&mode==='survival'){fx.inv=0;hurt(1000,'Caíste al vacío del Confín.',1)}else{respawnPos();hurt(6,'Caíste al vacío.',1)}}
   if(boss&&Math.hypot(p.x-boss.pos.x,p.y+1-boss.pos.y,p.z-boss.pos.z)<1.8&&boss.cd<=0){boss.cd=1;hurt(5,'El Wyrm de Ceniza te embistió.');p.kx=(p.x-boss.pos.x)*4;p.kz=(p.z-boss.pos.z)*4;p.vy=6}
   // portales
   portalCd-=dt;const inP=touches(p,PORTAL),inE=touches(p,END_PORTAL);
@@ -2360,7 +2480,7 @@ function placeCamera(dt0){
   camDir.set(-Math.sin(p.yaw)*Math.cos(p.pitch),Math.sin(p.pitch),-Math.cos(p.yaw)*Math.cos(p.pitch));
   updateMe(dt0);
   if(camMode>0){ // tercera persona: la cámara se aleja detrás (o delante) sin atravesar paredes
-    const sg=camMode===1?-1:1;let d=camMode===1?4:3.5;
+    const sg=camMode===1?-1:1;let d=camMode===1?6:5;
     for(let t=.3;t<=d;t+=.1){const q=BL[get(Math.floor(eye.x+camDir.x*t*sg),Math.floor(eye.y+camDir.y*t*sg),Math.floor(eye.z+camDir.z*t*sg))];if(q.opaque||q.leaf||q===BL[GLASS]){d=Math.max(.4,t-.3);break}}
     camera.position.set(eye.x+camDir.x*d*sg,eye.y+camDir.y*d*sg,eye.z+camDir.z*d*sg);
     if(camMode===2)camera.lookAt(eye);else camera.rotation.set(p.pitch,p.yaw,0)}
@@ -2684,11 +2804,11 @@ function trySpawnMob(){
   if(dim===1){y=standY(x,z,Math.min(WH-3,Math.floor(p.y)+8),LAVA_Y+1);kind=r<.62?'brasero':'candil';if(kind==='candil'&&y>0)y+=2}
   else if(dim===2){y=standY(x,z,WH-2);kind='vigia';if(mobs.filter(m=>m.kind==='vigia').length>4)return}
   else if(under){ // en las cuevas, lejos de las antorchas
-    y=standY(x,z,Math.floor(p.y)+6,Math.max(1,Math.floor(p.y)-10));if(y<0||y>=topAt(X,Z)-1||lightReach(X,Z)>3)return;
+    y=standY(x,z,Math.floor(p.y)+6,Math.max(YB+1,Math.floor(p.y)-10));if(y===NOY||y>=topAt(X,Z)-1||lightReach(X,Z,y)>3)return;
     kind=r<.34?'esqueleto':r<.62?'sombra':r<.84?'arana':'hinchon'}
-  else{if(dayF>=.25)return;y=standY(x,z,WH-2);if(y>0&&BL[get(X,y-1,Z)].leaf)return;if(y>0&&lightReach(X,Z)>6)return;
+  else{if(dayF>=.25)return;y=standY(x,z,WH-2,Math.max(YB+1,topAt(X,Z)-1));if(y!==NOY&&BL[get(X,y-1,Z)].leaf)return;if(y!==NOY&&lightReach(X,Z,y)>6)return;
     kind=r<.38?'sombra':r<.62?'esqueleto':r<.82?'arana':'hinchon'}
-  if(y<0||BL[get(X,Math.floor(y),Z)].liquid||hitsBox(x,y,z,MOBK[kind].r,MOBK[kind].h))return;
+  if(y===NOY||BL[get(X,Math.floor(y),Z)].liquid||hitsBox(x,y,z,MOBK[kind].r,MOBK[kind].h))return;
   spawnMob(kind,x,y,z);
 }
 function killMob(i,why){const m=mobs[i],K=m.K;mobs.splice(i,1);callar(m.hs);if(why)vozDe(m,'M',.9);if(why==='hit')fell(m.body,m.x,m.y,m.z,K.tile);else{burst(0,m.x-.5,m.y+.4,m.z-.5,10,K.tile);scene.remove(m.body.g)}
@@ -2729,7 +2849,7 @@ function updatePArrows(dt){
         if(solidPt(a.x,a.y,a.z)){snd('flechaP',.7,a,1,30);a.x-=a.vx*st*.6;a.y-=a.vy*st*.6;a.z-=a.vz*st*.6;a.stuck=1;a.t=20}
       }
       if(!gone){a.m.position.set(a.x,a.y,a.z);if(!a.stuck)a.m.lookAt(a.x+a.vx,a.y+a.vy,a.z+a.vz)}
-      if(a.t<=0||a.y<-30)gone=true}
+      if(a.t<=0||a.y<YB-30)gone=true}
     if(gone){scene.remove(a.m);pArrows.splice(i,1)}
   }
 }
@@ -2758,10 +2878,10 @@ let nestT=0;
 function updateNests(dt){
   if(mode!=='survival'||!W.diff||(nestT-=dt)>0)return;nestT=1.2;const cx=Math.floor(p.x)>>4,cz=Math.floor(p.z)>>4;
   for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){const c=cdata.get((cz+dz)*NC+cx+dx);if(!c||!c.nests||!c.nests.length)continue;
-    for(const li of c.nests){const x=(cx+dx)*CS+(li&15),z=(cz+dz)*CS+((li>>4)&15),y=li>>8,k=x+','+y+','+z,d=Math.hypot(x+.5-p.x,y-p.y,z+.5-p.z);if(d>15)continue;
+    for(const li of c.nests){const x=(cx+dx)*CS+(li&15),z=(cz+dz)*CS+((li>>4)&15),y=(li>>8)+YB,k=x+','+y+','+z,d=Math.hypot(x+.5-p.x,y-p.y,z+.5-p.z);if(d>15)continue;
       burst(0,x,y+.5,z,2,T.lava);if(Math.random()>.5||mobs.filter(m=>m.nest===k).length>=3)continue;
       for(let t=0;t<6;t++){const X=x+.5+(Math.random()*2-1)*3.4,Z=z+.5+(Math.random()*2-1)*3.4,Y=standY(X,Z,y+2,y-2),kind=nestKind(x,y,z),K=MOBK[kind];
-        if(Y<0||BL[get(Math.floor(X),Y,Math.floor(Z))].liquid||hitsBox(X,Y,Z,K.r,K.h)||Math.hypot(X-p.x,Z-p.z)<2.5)continue;
+        if(Y===NOY||BL[get(Math.floor(X),Y,Math.floor(Z))].liquid||hitsBox(X,Y,Z,K.r,K.h)||Math.hypot(X-p.x,Z-p.z)<2.5)continue;
         const m=spawnMob(kind,X,Y,Z,{nest:k,home:[x,z]});m.mem=6;snd('fuego',.6,en(x,y,z));vozDe(m,'',.8);burst(0,X-.5,Y,Z-.5,8,T.nido);break}}}}
 const drops3=(x,y,z)=>{for(let k=1;k<=4;k++)if(BL[get(x,y-k,z)].solid||BL[get(x,y-k,z)].liquid)return false;return true};
 function updateMobs(dt){
@@ -2795,9 +2915,9 @@ function updateMobs(dt){
     const cu=K.fly?NOV:drift(m);splash(m);if(scald(m,dt)){killMob(i,'hit');continue}
     const bx=moveE(m,'x',(mx+m.kx+cu[0])*dt),bz=moveE(m,'z',(mz+m.kz+cu[1])*dt),k=Math.exp(-6*dt);m.kx*=k;m.kz*=k;
     m.ground=false;if(moveE(m,'y',m.vy*dt)){if(m.vy<0)m.ground=true;m.vy=0}
-    if(bx||bz){if(K.fly)m.fy=Math.min(WH-6,m.y+1.5);else if(m.ground)m.vy=8.2}
+    if(bx||bz){if(K.fly)m.fy=Math.min(YT-6,m.y+1.5);else if(m.ground)m.vy=8.2}
     if(!K.fly&&liqAt(m.x,m.y+.5,m.z))m.vy=Math.max(m.vy,2);
-    if(m.y<-10){killMob(i);continue}
+    if(m.y<YB-10){killMob(i);continue}
     m.cd-=dt;
     if(chase&&K.dmg&&dist<.95+m.r&&Math.abs(p.y-m.y)<1.6&&m.cd<=0&&state==='play'){m.cd=1;snd('golpe',.55,m);hurt(K.dmg,K.why);p.kx=tx*7;p.kz=tz*7;p.vy=Math.max(p.vy,4.5);m.body.swing=1}
     m.flash-=dt;const fz=m.fuse/1.5,on=fz>.1&&Math.sin(m.fuse*22)>0;
@@ -2824,7 +2944,7 @@ function skinOf(kind,bio){const r=Math.random();if(kind==='lanudo')return r<.68?
 function spawnAnimal(near){
   const a=Math.random()*6.283,d=near?8+Math.random()*15:26+Math.random()*22,x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d,X=Math.floor(x),Z=Math.floor(z);
   if(x<6||z<6||x>WX-6||z>WZ-6)return;
-  const y=dim===1?standY(x,z,Math.min(WH-4,Math.floor(p.y)+8),LAVA_Y+1):standY(x,z,WH-2);let kind,bio=0;
+  const y=dim===1?standY(x,z,Math.min(WH-4,Math.floor(p.y)+8),LAVA_Y+1):standY(x,z,WH-2,dim?1:Math.max(YB+1,topAt(X,Z)-1));let kind,bio=0;
   if(dim===1){if(y<0)return;kind='salamandra'}else if(dim===2){if(y<0)return;kind='polilla'}
   else{bio=GEN>1?biomeAt(X,Z):0;if(y<0)return;const g=get(X,y-1,Z);if(!isGrass(g)&&!(bio===4&&g===SAND)||GEN<2&&Math.random()<.01)return;const L=WILD[bio];kind=L[Math.random()*L.length|0]}
   const K=ANK[kind],n=1+(Math.random()*K.n|0);
@@ -2844,7 +2964,7 @@ function updateAnimals(dt){
   if(nl<cap&&(aniT-=dt)<=0){aniT=dim?4:nl<4?.2:2.4;spawnAnimal(!dim&&nl<4)}
   if(!dim&&nf<7&&(fishT-=dt)<=0){fishT=nf?3:.8;spawnFish()}
   for(let i=animals.length-1;i>=0;i--){const a=animals[i],K=a.K,q=a.body;
-    const dx=p.x-a.x,dz=p.z-a.z,dist=Math.hypot(dx,dz);if(dist>90||a.y<-10||a.dry>7){scene.remove(q.g);animals.splice(i,1);continue}
+    const dx=p.x-a.x,dz=p.z-a.z,dist=Math.hypot(dx,dz);if(dist>90||a.y<YB-10||a.dry>7){scene.remove(q.g);animals.splice(i,1);continue}
     a.tgt-=dt;a.flee-=dt;if(a.love>0)a.love-=dt;if(a.rest>0)a.rest-=dt;if(a.baby>0&&(a.baby-=dt)<=0&&q.b.head)q.b.head.scale.setScalar(1);
     if(Math.random()<dt*.06)vozDe(a,'',K.fish||K.fly?.35:.6,18);
     let sp=0,mx=0,mz=0,wet=0,st={};
@@ -2909,7 +3029,7 @@ function updateFolk(dt){
     near.forEach(q=>{if(q&&q.homes&&Math.hypot(q.cx-p.x,q.cz-p.z)<64)spawnFolk(q)})}
   const night=dayF<.35;
   for(let i=folk.length-1;i>=0;i--){const v=folk[i],dx=p.x-v.x,dz=p.z-v.z,dist=Math.hypot(dx,dz);
-    if(dist>110||v.y<-5){scene.remove(v.body.g);folk.splice(i,1);if(!folk.some(q=>q.key===v.key))folkDone.delete(v.key);continue}
+    if(dist>110||v.y<YB-5){scene.remove(v.body.g);folk.splice(i,1);if(!folk.some(q=>q.key===v.key))folkDone.delete(v.key);continue}
     v.t-=dt;v.flash-=dt;let sp=0;if(dist<3.4&&!v.hola){v.hola=1;vozDe(v,'',.65)}else if(dist>9)v.hola=0;if((v.charla-=dt)<=0){v.charla=8+Math.random()*(night?40:14);vozDe(v,'',.5,16)}
     const foe=mobs.find(m=>!m.K.neutral&&Math.hypot(m.x-v.x,m.z-v.z)<8);
     if(foe){v.yaw=Math.atan2(foe.x-v.x,foe.z-v.z);sp=3.4}
@@ -2944,7 +3064,7 @@ function updateCamps(){
 // Cada casilla decide mirando a sus vecinas, y solo se revisan las que están junto a un cambio. Sin una fuente que la alimente, la corriente se seca.
 const flowQ={[WATER]:new Set(),[LAVA]:new Set()},flowT={[WATER]:0,[LAVA]:0},maskM=new Map(),fmM=new Uint8Array(121),fmD=new Uint8Array(121),flowOwn=new Map();
 const lossOf=L=>L===LAVA&&dim!==1?2:1,idOf=(L,l)=>(L===LAVA?LFLOW:WFLOW)+Math.min(8,l),passL=(L,q)=>WASH[q]||LIQ[q]===L&&!SRCB[q];
-function wakeL(L,x,y,z){const Q=flowQ[L];if(y>=0&&y<WH)Q.add(I(x,y,z));for(const d of DIRS6){const X=x+d[0],Y=y+d[1],Z=z+d[2];if(Y>=0&&Y<WH&&X>=0&&Z>=0&&X<WX&&Z<WZ)Q.add(I(X,Y,Z))}}
+function wakeL(L,x,y,z){const Q=flowQ[L];if(y>=YB&&y<YT)Q.add(I(x,y,z));for(const d of DIRS6){const X=x+d[0],Y=y+d[1],Z=z+d[2];if(Y>=YB&&Y<YT&&X>=0&&Z>=0&&X<WX&&Z<WZ)Q.add(I(X,Y,Z))}}
 // un cambio junto a un líquido lo pone en marcha; si alguien cavó o tapó algo cerca, las corrientes de alrededor buscan otro camino
 function wake(x,y,z,old,id,wide){
   let w=LIQ[old]===WATER||LIQ[id]===WATER,l=LIQ[old]===LAVA||LIQ[id]===LAVA;for(const d of DIRS6){const q=LIQ[get(x+d[0],y+d[1],z+d[2])];if(q===WATER)w=true;else if(q===LAVA)l=true}
@@ -2982,12 +3102,12 @@ function tickFlow(L){
   const lit=new Set();for(const [x,y,z,cur,v] of out)putFlow(x,y,z,cur,v,lit);
   lit.forEach(k=>scanLights(cdata.get(k),k%NC,Math.floor(k/NC)))}
 function putFlow(x,y,z,old,id,lit){
-  const cx=x>>4,cz=z>>4,k=cz*NC+cx,li=LI(x,y,z),a=LIQ[old],b=LIQ[id];chunkAt(cx,cz).b[li]=id;
+  const cx=x>>4,cz=z>>4,k=cz*NC+cx,li=LI(x,y,z),a=LIQ[old],b=LIQ[id],ck=chunkAt(cx,cz);cGrow(ck,y);ck.b[BI(x,y,z)]=id;
   if(mp){mpEdit(x,y,z,id);flowOwn.set(k,performance.now())}else edPut(dim,k,li,id,W.cl?++W.clock:0);
   if(old&&!a){burst(old,x,y,z,5);if(mode==='survival')dropsOf(old).forEach(([d,n])=>spawnDrop(d,x+.5,y+.3,z+.5,n))} // la corriente arrastra plantas y antorchas
-  if(BL[old].light||BL[id].light){lit.add(k);markLazy(x,z,dim===1?1:15)}
-  if(id&&!b){calcTop(x,z);markAround(x,z,2);snd('apaga',.7,en(x,y,z));burst(0,x,y+.7,z,8,T.snow)}else if(old&&!a)markAround(x,z,1);
-  if(a===WATER||b===WATER)markW(x,z);
+  if(BL[old].light||BL[id].light){lit.add(k);markLazy(x,z,dim===1?1:15,y)}
+  if(id&&!b){const t0=topAt(x,z);calcTop(x,z);markAround(x,z,2,y,2,Math.max(t0,topAt(x,z)));snd('apaga',.7,en(x,y,z));burst(0,x,y+.7,z,8,T.snow)}else if(old&&!a)markAround(x,z,1,y);
+  if(a===WATER||b===WATER)markW(x,z,y);
   if(a===WATER&&b!==WATER&&BL[get(x,y+1,z)].lily)popOff(x,y+1,z);
   wake(x,y,z,old,id)}
 function updateFlow(dt){for(const L of[WATER,LAVA])if((flowT[L]-=dt)<=0){flowT[L]=L===WATER?.5:dim===1?.9:1.6;tickFlow(L)}}
@@ -3002,7 +3122,7 @@ function unhold(x,y,z){
 // si cortas el tronco, las hojas que ya no tocan madera se van soltando
 const decay=new Map();let decT=0;
 const edited=(x,y,z)=>{const m=W.ed[dim].get((z>>4)*NC+(x>>4));return!!m&&m.has(LI(x,y,z))};
-function loosen(x,y,z){for(let b=-1;b<=4;b++)for(let a=-4;a<=4;a++)for(let c=-4;c<=4;c++){const X=x+a,Y=y+b,Z=z+c;if(Y>=0&&Y<WH&&BL[get(X,Y,Z)].leaf&&!edited(X,Y,Z)&&!decay.has(I(X,Y,Z)))decay.set(I(X,Y,Z),1+Math.random()*8)}}
+function loosen(x,y,z){for(let b=-1;b<=4;b++)for(let a=-4;a<=4;a++)for(let c=-4;c<=4;c++){const X=x+a,Y=y+b,Z=z+c;if(Y>=YB&&Y<YT&&BL[get(X,Y,Z)].leaf&&!edited(X,Y,Z)&&!decay.has(I(X,Y,Z)))decay.set(I(X,Y,Z),1+Math.random()*8)}}
 function woodNear(x,y,z){let F=[[x,y,z]];const S=new Set([I(x,y,z)]);
   for(let d=0;d<5;d++){const N=[];for(const [a,b,c] of F)for(const q of DIRS6){const X=a+q[0],Y=b+q[1],Z=c+q[2],k=I(X,Y,Z);if(S.has(k))continue;S.add(k);const v=get(X,Y,Z);if(isLog(v))return true;if(BL[v].leaf)N.push([X,Y,Z])}F=N}return false}
 function updateDecay(dt){if(!decay.size||(decT-=dt)>0)return;decT=.3;let n=0;
@@ -3036,12 +3156,12 @@ function ray(max=6){
   return null;
 }
 function setBlock(x,y,z,id,later){
-  if(BL[id].crop<3||BL[id].sapling)chunkAt(x>>4,z>>4).grow.push(LI(x,y,z));
-  if(x<0||z<0||x>=WX||z>=WZ||y<0||y>=WH)return;
-  const ch=chunkAt(x>>4,z>>4),old=ch.b[LI(x,y,z)];ch.b[LI(x,y,z)]=id;
+  if(x<0||z<0||x>=WX||z>=WZ||y<YB||y>=YT)return;
+  const ch=chunkAt(x>>4,z>>4);if(id)cGrow(ch,y);const bi=BI(x,y,z),old=bi<ch.b.length?ch.b[bi]:AIR;if(bi<ch.b.length)ch.b[bi]=id;
+  if(BL[id].crop<3||BL[id].sapling)ch.grow.push(bi);
   if(mp)mpEdit(x,y,z,id);else edPut(dim,(z>>4)*NC+(x>>4),LI(x,y,z),id,W.cl?++W.clock:0);
   if(BL[old].light||BL[id].light||BL[old].nest||BL[id].nest)scanLights(ch,x>>4,z>>4);
-  markAround(x,z,Math.max(calcTop(x,z)?2:1,lightReach(x,z)));
+  const t0=topAt(x,z),tc=calcTop(x,z),r=lightReach(x,z,y);markAround(x,z,Math.max(tc?2:1,r),y,Math.max(1,r));if(tc){const t1=topAt(x,z);markAround(x,z,2,Math.min(t0,t1),1,Math.max(t0,t1))}
   wake(x,y,z,old,id,1);
   if(BL[old].solid&&!BL[id].solid)unhold(x,y,z);else if(LIQ[old]===WATER&&LIQ[id]!==WATER&&BL[get(x,y+1,z)].lily)popOff(x,y+1,z);
   if(isLog(old)&&!isLog(id))loosen(x,y,z);
@@ -3049,7 +3169,7 @@ function setBlock(x,y,z,id,later){
 }
 const falling=[];
 function checkFall(x,y,z){
-  const fid=get(x,y,z);if(!BL[fid].fall)return;const b=get(x,y-1,z);if(BL[b].solid||y<=0)return;
+  const fid=get(x,y,z);if(!BL[fid].fall)return;const b=get(x,y-1,z);if(BL[b].solid||y<=YB)return;
   setBlock(x,y,z,AIR);const m=new THREE.Mesh(blockGeo(fid,1),itemMat);m.castShadow=true;scene.add(m);
   falling.push({x,y,z,fy:y,vy:0,m,id:fid});
   checkFall(x,y+1,z);
@@ -3057,7 +3177,7 @@ function checkFall(x,y,z){
 function updateFalling(dt){
   for(let i=falling.length-1;i>=0;i--){const f=falling[i];const w=LIQ[get(f.x,Math.floor(f.fy+.4),f.z)];if(w&&!f.w){f.w=1;if(f.vy<-4){burst(0,f.x,f.fy,f.z,6,w===LAVA?T.lava:T.water);snd('chapuzon',.55,en(f.x,f.fy,f.z))}}f.vy=Math.max(f.vy-(w?10:28)*dt,w?-3.5:-40);f.fy+=f.vy*dt;
     const by=Math.floor(f.fy);
-    if(by<0||BL[get(f.x,by,f.z)].solid){const ly=by+1;scene.remove(f.m);falling.splice(i,1);sBloque('pone',f.id,.6,f.x,ly,f.z);
+    if(by<YB||BL[get(f.x,by,f.z)].solid){const ly=by+1;scene.remove(f.m);falling.splice(i,1);sBloque('pone',f.id,.6,f.x,ly,f.z);
       const c=get(f.x,ly,f.z);if(c===AIR||BL[c].liquid||BL[c].plant)setBlock(f.x,ly,f.z,f.id);else if(mode==='survival')spawnDrop(f.id,f.x+.5,ly+.5,f.z+.5);continue}
     f.m.position.set(f.x+.5,f.fy+.5,f.z+.5)}
 }
@@ -3067,7 +3187,7 @@ function breakBlock(h){
   if(isChest(id)){chestAt(h.x,h.y,h.z)}
   const und=get(h.x,h.y-1,h.z);burst(id,h.x,h.y,h.z);sBloque('rompe',id,.8,h.x,h.y,h.z);setBlock(h.x,h.y,h.z,id===ICE&&dim!==1&&(BL[und].solid||LIQ[und])?WATER:AIR);if(BL[id].hard>0)wear(); // el hielo roto se vuelve agua
   if(mode==='survival'&&canHarvest(id)){dropsOf(id).forEach(([d,n])=>spawnDrop(d,h.x+.5,h.y+.3,h.z+.5,n));p.exh+=.005;
-    const ox={[COAL_ORE]:1,[DIAMOND_ORE]:5,[INF_ORE]:6,[GOLD_ORE]:2,[IRON_ORE]:1,[NEST]:12}[id];if(ox)addXP(ox);if(id===NEST)goal('nido');if(BL[id].crop===3){addXP(1);goal('cosecha')}}
+    const ox={[COAL_ORE]:1,[DIAMOND_ORE]:5,[INF_ORE]:6,[GOLD_ORE]:2,[IRON_ORE]:1,[NEST]:12,[DCOAL]:1,[DDIAM]:5,[DGOLD]:2,[DIRON]:1}[id];if(ox)addXP(ox);if(id===NEST)goal('nido');if(BL[id].crop===3){addXP(1);goal('cosecha')}}
   if(isDoor(id)){const o=h.y+(BL[id].half?-1:1);if(isDoor(get(h.x,o,h.z)))setBlock(h.x,o,h.z,AIR)}
   if(isBed(id)){const b=BL[id],[dx,dz]=BED_D[b.dir],ox=b.head?h.x-dx:h.x+dx,oz=b.head?h.z-dz:h.z+dz;if(isBed(get(ox,h.y,oz)))setBlock(ox,h.y,oz,AIR)}
   if(isChest(id)){const k=fKey(h.x,h.y,h.z),c=chests.get(k);if(c){c.s.forEach(q=>{if(q)spawnDrop(q.id,h.x+.5,h.y+.5,h.z+.5,q.n,q)});chests.delete(k);if(curC===c)enterPlay()}}
@@ -3119,20 +3239,20 @@ function place(){
     if(!free(x,z)||!free(hx,hz)||!floor(x,z)||!floor(hx,hz)){toast('La cama necesita dos bloques libres sobre suelo firme.');return}
     const over=(a,b)=>a<p.x+.3&&a+1>p.x-.3&&b<p.z+.3&&b+1>p.z-.3&&y<p.y+p.h&&y+1>p.y;
     if(over(x,z)||over(hx,hz)){toast('Aléjate un paso para poner la cama.');return}
-    if(y>=WH)return;if(mode==='survival')take(BED,1);
+    if(y>=YT)return;if(mode==='survival')take(BED,1);
     setBlock(x,y,z,BED+d);setBlock(hx,y,hz,BED+4+d);sBloque('pone',BED,.7,x,y,z);fx.swing=1;mpSwing();return}
   if(c!==AIR&&!BL[c].liquid&&!BL[c].plant)return;const dirL=()=>Math.abs(camDir.x)>Math.abs(camDir.z)?(camDir.x>0?0:1):(camDir.z>0?2:3),und=get(x,y-1,z);
   if(id===LADDER){if(h.n[1]||!BL[get(h.x,h.y,h.z)].solid||BL[get(h.x,h.y,h.z)].boxes)return;id+=h.n[0]===1?0:h.n[0]===-1?1:h.n[2]===1?2:3}
   if(BL[id].stair)id+=dirL();
   if(id===CACTUS&&und!==SAND&&und!==CACTUS){toast('El cactus solo crece en la arena.');return}
-  if(id===DOOR){const d=dirL();if(!BL[und].solid||y+1>=WH||(get(x,y+1,z)!==AIR&&!BL[get(x,y+1,z)].plant)){toast('La puerta necesita dos bloques libres sobre suelo firme.');return}
+  if(id===DOOR){const d=dirL();if(!BL[und].solid||y+1>=YT||(get(x,y+1,z)!==AIR&&!BL[get(x,y+1,z)].plant)){toast('La puerta necesita dos bloques libres sobre suelo firme.');return}
     if(mode==='survival')take(DOOR,1);setBlock(x,y,z,DOOR+d);setBlock(x,y+1,z,DOOR+8+d);sBloque('pone',PLANKS,.75,x,y,z);fx.swing=1;mpSwing();return}
   if(BL[id].plant&&!BL[id].web&&!rootOk(id,x,y,z)){if(id===LILY)toast('El nenúfar flota: ponlo sobre el agua.');else if(id===REED)toast('Los juncos crecen en la orilla del agua.');return}
   if(BL[id].solid){
     if(x<p.x+.3&&x+1>p.x-.3&&z<p.z+.3&&z+1>p.z-.3&&y<p.y+p.h&&y+1>p.y)return;
     if(mobs.some(m=>x<m.x+m.r&&x+1>m.x-m.r&&z<m.z+m.r&&z+1>m.z-m.r&&y<m.y+m.h&&y+1>m.y))return;
   }
-  if(y>=WH)return;
+  if(y>=YT){toast(`Más arriba ya no se puede construir: el límite es ${YT}.`);return}
   if(id===END_PORTAL&&dim===1){toast('El portal del Confín no funciona en el Inframundo.');return}
   if(mode==='survival'&&id!==PORTAL&&id!==END_PORTAL)take(heldId(),1);
   if(id===PORTAL||id===END_PORTAL){
@@ -3302,7 +3422,7 @@ function buildPortal(x,y,z,alongZ,end){
 }
 function respawnPos(){
   if(dim!==0){p.x=spawnPt.x;p.z=spawnPt.z;p.y=spawnPt.y}
-  else{p.x=spawnPt.x;p.z=spawnPt.z;const y=standY(p.x,p.z,WH-1);p.y=y>0?y:spawnPt.y}
+  else{p.x=spawnPt.x;p.z=spawnPt.z;const y=standY(p.x,p.z,YT-1,1);p.y=y>0?y:spawnPt.y}
   p.vy=0;p.vx=p.vz=0;p.airY=p.y;
 }
 
@@ -3770,14 +3890,14 @@ const fullName=q=>nameOf(q.id)+(q.e?' +'+q.e:'');
 let growT=1;
 function growCrop(x,y,z){const id=get(x,y,z),b=BL[id];if(b.crop!==undefined&&b.crop<3){setBlock(x,y,z,id+1);return true}if(b.sapling)return growTree(x,y,z);return false}
 function growTree(x,y,z){const bio=biomeAt(x,z),kind=['roble','roble','abedul','sabana','sabana','pino','roble','ciruelo'][bio],L=treeOf(kind,x+(Math.random()*999|0),z,[]);
-  if(L.some(([a,b,c,,only])=>!only&&!(a===0&&b===1&&c===0)&&BL[get(x+a,y-1+b,z+c)].solid)||y+12>WH)return false;
+  if(L.some(([a,b,c,,only])=>!only&&!(a===0&&b===1&&c===0)&&BL[get(x+a,y-1+b,z+c)].solid)||y+12>YT)return false;
   L.forEach(([a,b,c,v,only])=>{const X=x+a,Y=y-1+b,Z=z+c,o=get(X,Y,Z);if(only?o===AIR||BL[o].plant:true)setBlock(X,Y,Z,v,1)});flushDirty();return true}
 function updateGrow(dt){if((growT-=dt)>0)return;growT=1;const cx=Math.floor(p.x)>>4,cz=Math.floor(p.z)>>4;let left=6;
   for(let dz=-3;dz<=3;dz++)for(let dx=-3;dx<=3;dx++){const k=(cz+dz)*NC+cx+dx,c=cdata.get(k);if(!c||!c.grow||!c.grow.length)continue;
     c.grow=c.grow.filter(li=>{const b=BL[c.b[li]];return b.crop<3||b.sapling});
-    if(mp&&!isLeader())continue;for(const li of c.grow.slice()){if(left<=0)return;const s=BL[c.b[li]].sapling;if(Math.random()<(s?1/80:1/45)){const x=(cx+dx)*CS+(li&15),z=(cz+dz)*CS+((li>>4)&15);growCrop(x,li>>8,z);left--}}}}
+    if(mp&&!isLeader())continue;for(const li of c.grow.slice()){if(left<=0)return;const s=BL[c.b[li]].sapling;if(Math.random()<(s?1/80:1/45)){const x=(cx+dx)*CS+(li&15),z=(cz+dz)*CS+((li>>4)&15);growCrop(x,(li>>8)+YB,z);left--}}}}
 function useAbono(h){const id=get(h.x,h.y,h.z);if(BL[id].crop<3||BL[id].sapling){let ok=false;if(BL[id].sapling)ok=Math.random()<.5?growTree(h.x,h.y,h.z):true;else ok=growCrop(h.x,h.y,h.z);if(ok){take(ABONO,1);burst(0,h.x,h.y,h.z,8,T.grassTop);snd('brota',.6,en(h.x,h.y,h.z))}return true}
-  if(isGrass(id)){take(ABONO,1);for(let k=0;k<10;k++){const x=h.x+(Math.random()*5|0)-2,z=h.z+(Math.random()*5|0)-2,y=standY(x,z,h.y+3,h.y-1);if(y>0&&isGrass(get(x,y-1,z))&&get(x,y,z)===AIR)setBlock(x,y,z,Math.random()<.6?TALLGRASS:Math.random()<.5?FLOWER_R:FLOWER_Y,1)}flushDirty();snd('brota',.6,en(h.x,h.y,h.z));return true}
+  if(isGrass(id)){take(ABONO,1);for(let k=0;k<10;k++){const x=h.x+(Math.random()*5|0)-2,z=h.z+(Math.random()*5|0)-2,y=standY(x,z,h.y+3,h.y-1);if(y!==NOY&&isGrass(get(x,y-1,z))&&get(x,y,z)===AIR)setBlock(x,y,z,Math.random()<.6?TALLGRASS:Math.random()<.5?FLOWER_R:FLOWER_Y,1)}flushDirty();snd('brota',.6,en(h.x,h.y,h.z));return true}
   return false}
 function feedAnimal(a){const eats=a.K.eat;if(!eats||heldId()!==eats)return false;if(a.baby>0||a.love>0||a.rest>0)return true;if(mode==='survival')take(eats,1);a.love=20;snd(comeDe(eats),.6,a);snd('amor',.4,a);burst(0,a.x-.5,a.y+.8,a.z-.5,6,T.flowerR);
   const b=animals.find(o=>o!==a&&o.kind===a.kind&&o.love>0&&Math.hypot(o.x-a.x,o.z-a.z)<9);if(b){a.love=b.love=0;a.rest=b.rest=120;spawnAnimalAt(a.kind,(a.x+b.x)/2,a.y+.2,(a.z+b.z)/2,150,Math.random()<.5?a.v:b.v);vozDe(animals[animals.length-1],'',.8);goal('cria');addXP(3)}return true}
@@ -3796,7 +3916,7 @@ function clearPrimed(){primed.forEach(q=>{callar(q.hs);scene.remove(q.m)});prime
 function explodeAt(x,y,z,R,why){
   snd('boom',2.2,{x,y,z},1,70);mpSon(2,{x,y,z});fx.shake=Math.max(fx.shake,Math.max(0,1-Math.hypot(p.x-x,p.z-z)/30));
   const X0=Math.floor(x-R),Y0=Math.floor(y-R),Z0=Math.floor(z-R),n=Math.ceil(R*2)+1,chain=[];
-  if(!LIQ[get(Math.floor(x),Math.floor(y),Math.floor(z))])for(let a=0;a<n;a++)for(let b=0;b<n;b++)for(let c=0;c<n;c++){const X=X0+a,Y=Y0+b,Z=Z0+c,id=get(X,Y,Z);if(!id||BL[id].liquid)continue;const d=Math.hypot(X+.5-x,Y+.5-y,Z+.5-z);if(d>R*(.75+Math.random()*.3)||!(BL[id].hard<8)||Y<1)continue;
+  if(!LIQ[get(Math.floor(x),Math.floor(y),Math.floor(z))])for(let a=0;a<n;a++)for(let b=0;b<n;b++)for(let c=0;c<n;c++){const X=X0+a,Y=Y0+b,Z=Z0+c,id=get(X,Y,Z);if(!id||BL[id].liquid)continue;const d=Math.hypot(X+.5-x,Y+.5-y,Z+.5-z);if(d>R*(.75+Math.random()*.3)||!(BL[id].hard<8)||Y<=YB)continue;
     if(id===BARREL){chain.push([X,Y,Z]);continue}if(isChest(id))spillChest(X,Y,Z);setBlock(X,Y,Z,AIR,1);if(mode==='survival'&&Math.random()<.22)dropsOf(id).forEach(([i,k])=>spawnDrop(i,X+.5,Y+.4,Z+.5,k))}
   flushDirty();chain.forEach(q=>prime(...q,.3+Math.random()*.6));
   for(let k=0;k<4;k++)burst(0,x-.5+(Math.random()-.5)*2,y-.5+Math.random(),z-.5+(Math.random()-.5)*2,12,k%2?T.gravel:T.lava);
@@ -3834,7 +3954,7 @@ function updateRain(dt){
 // se dibuja con la misma receta con la que se genera cada mundo; los lugares que aún no visitas salen con un signo de pregunta
 let mapZ=3;
 const MAPC=[[112,170,72],[74,138,56],[130,176,96],[176,172,84],[222,206,150],[232,240,248],[88,112,66],[214,150,186]];
-const MICON={v:DOOR,o:SWORD(2),m:RAIL,r:MOSSY,zig:TESELA,far:LAMP,cri:BONE,san:ALTAR,ref:BED,hon:CAP,mol:WHEAT_I,oas:WATERB,bar:LONA_R,pos:STEW,cam:FIRE,acu:LAVAB,forja:HOTROCK,cos:BONEB,ruin:ASHB,obs:TOME,hue:EGG,jar:MOONF,bal:MOONLAMP};
+const MICON={v:DOOR,o:SWORD(2),m:RAIL,md:LADDER,r:MOSSY,zig:TESELA,far:LAMP,cri:BONE,san:ALTAR,ref:BED,hon:CAP,mol:WHEAT_I,oas:WATERB,bar:LONA_R,pos:STEW,cam:FIRE,acu:LAVAB,forja:HOTROCK,cos:BONEB,ruin:ASHB,obs:TOME,hue:EGG,jar:MOONF,bal:MOONLAMP};
 const placeKey=(t,P)=>t+(P.cx-WX/2)+','+(P.cz-WZ/2);
 function openMap(){$('mapS').textContent=mapHint;state='map';ui('papel',.6);clearKeys();show('map');if(document.pointerLockElement)document.exitPointerLock();drawMap()}
 // color de una columna del mapa: [r,g,b,altura]
@@ -3885,16 +4005,17 @@ function applyEds(s){
   for(const seg of s.split(';')){const [h,body]=seg.split(':');if(!body)continue;const [ds,ks]=h.split('.'),d=+ds,k=parseInt(ks,36);
     if(!(d===0||d===1||d===2)||!(k>=0&&k<NC*NC))continue;const X0=(k%NC)*CS,Z0=Math.floor(k/NC)*CS,ck=d===dim?cdata.get(k):null;
     for(const q of body.split(',')){const [li,id,c]=q.split('.').map(v=>parseInt(v,36));
-      if(!(li>=0&&li<CV)||!(id===0||isBlock(id))||!(c>0&&c<1e12))continue;
+      if(!(li>=0&&li<EK)||!(id===0||isBlock(id))||!(c>0&&c<1e12))continue;
       if(c>mp.clock)mp.clock=c;
       const cm=W.cl[d].get(k),old=cm&&cm.get(li)||0;
       if(old>c||(old===c&&(W.ed[d].get(k).get(li)>=id)))continue;
-      edPut(d,k,li,id,c);const x=X0+(li&15),y=li>>8,z=Z0+((li>>4)&15);
+      edPut(d,k,li,id,c);const x=X0+(li&15),y=LY(li),z=Z0+((li>>4)&15);
       if(!isChest(id))chests.delete(d+':'+x+','+y+','+z);
-      if(ck&&ck.b[li]!==id){const was=ck.b[li],la=LIQ[was],lb=LIQ[id];ck.b[li]=id;if(suelto)cambio(was,id,x,y,z);
+      if(!ck||y<YB||y>=YT)continue;if(id)cGrow(ck,y);const bi=BI(x,y,z),was=bi<ck.b.length?ck.b[bi]:AIR;
+      if(was!==id){const la=LIQ[was],lb=LIQ[id];ck.b[bi]=id;if(suelto)cambio(was,id,x,y,z);
         if((la||lb)&&now-(flowOwn.get(k)||-1e9)<4000)wakeL(la||lb,x,y,z); // si yo también muevo agua aquí, reviso el borde
-        if((!was||la)&&(!id||lb)){if(la===LAVA||lb===LAVA){soft.add(k);markLazy(x,z,dim===1?1:15)}if(la===WATER||lb===WATER)markW(x,z)}
-        else{if(BL[was].light||BL[id].light||BL[was].nest||BL[id].nest)touched.add(k);markAround(x,z,Math.max(calcTop(x,z)?2:1,lightReach(x,z)))}}}
+        if((!was||la)&&(!id||lb)){if(la===LAVA||lb===LAVA){soft.add(k);markLazy(x,z,dim===1?1:15,y)}if(la===WATER||lb===WATER)markW(x,z,y)}
+        else{if(BL[was].light||BL[id].light||BL[was].nest||BL[id].nest)touched.add(k);const t0=topAt(x,z),tc=calcTop(x,z),r=lightReach(x,z,y);markAround(x,z,Math.max(tc?2:1,r),y,Math.max(1,r));if(tc){const t1=topAt(x,z);markAround(x,z,2,Math.min(t0,t1),1,Math.max(t0,t1))}}}}
     if(ck&&(touched.has(k)||soft.has(k))){scanLights(ck,k%NC,Math.floor(k/NC));if(touched.has(k))markAround(X0+8,Z0+8,24)}}
 }
 function allEds(){const o=[];W.ed.forEach((E,d)=>E.forEach((m,k)=>{const cm=W.cl[d].get(k);m.forEach((id,li)=>o.push([d,k,li,id,cm&&cm.get(li)||1]))}));return o}
@@ -3941,14 +4062,17 @@ function nameSprite(txt){
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthWrite:false}));s.scale.set(1.6,.4,1);s.position.y=2.2;return s;
 }
 const cleanName=v=>(typeof v==='string'?v:'').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/g,'').trim().slice(0,16)||'Jugador';
-// si un amigo tiene este mundo de una versión anterior, todos usan esa receta para que el terreno coincida
-function adoptGen(g){if(!mp||g>=W.gen)return;W.gen=g;save();mp.r.presence({g}).catch(()=>{});const q=[p.x,p.y,p.z];loadDim(dim);[p.x,p.y,p.z]=q;p.airY=p.y;if(hitsBox(p.x,p.y,p.z,p.r,p.h)){const y=standY(p.x,p.z,WH-2);if(y>0)p.y=p.airY=y}
-  chatLine('Este mundo empezó en una versión anterior y se queda como estaba. Para ver las construcciones nuevas, entren con un código nuevo.')}
+// si dos copias del mundo usan recetas distintas, manda la copia más antigua para que el terreno coincida;
+// las versiones viejas del juego no dicen la fecha: con ellas se baja a su receta solo si es de antes de la 3
+function adoptGen(g,cr){if(!mp||g===W.gen)return;if(cr?cr>=W.created:g>=W.gen)return;
+  const was=W.gen;W.gen=g;save();mp.r.presence({g:Math.min(g,3),G:g}).catch(()=>{});const q=[p.x,p.y,p.z];loadDim(dim);[p.x,p.y,p.z]=q;p.airY=p.y;if(hitsBox(p.x,p.y,p.z,p.r,p.h)){const y=standY(p.x,p.z,YT-2);if(y!==NOY)p.y=p.airY=y}
+  chatLine(g<4?'Este mundo empezó en una versión anterior y se queda como estaba. Para ver las construcciones nuevas, entren con un código nuevo.':g>was?'Tu copia del mundo se puso al día con la de tus amigos: ahora tiene las cuevas nuevas.':'Tu copia del mundo se ajustó a la de tus amigos, que la tienen desde antes.')}
+function oldPeer(pe,n){if(!mp)return;mp.old=mp.old||new Set();if(mp.old.has(pe))return;mp.old.add(pe);chatLine(`${cleanName(n)} tiene la versión anterior del juego: que recargue la página para ver lo mismo que tú bajo tierra.`)}
 // el brazo de un amigo se movió: si tiene un bloque enfrente, lo está picando
 function golpeo(a){if(!AC||a.d!==dim||Math.hypot(a.x-p.x,a.z-p.z)>20)return;const c=Math.cos(a.pitch),X=-Math.sin(a.yaw)*c,Y=Math.sin(a.pitch),Z=-Math.cos(a.yaw)*c;for(let t=.3;t<4.6;t+=.25){const x=Math.floor(a.x+X*t),y=Math.floor(a.y+1.62+Y*t),z=Math.floor(a.z+Z*t),id=get(x,y,z);if(id&&!LIQ[id]){sBloque('pica',id,.38,x,y,z);return}}}
 function applyPeer(pe){
   const pr=pe.presence;if(!pr||typeof pr!=='object')return;
-  if(typeof pr.n==='string')adoptGen([1,2,3].includes(pr.g)?pr.g:2);
+  if(typeof pr.n==='string'){if([1,2,3,4,5].includes(pr.G))adoptGen(pr.G,Number.isFinite(pr.cr)?pr.cr:0);else if(pr.g===1||pr.g===2)adoptGen(pr.g,0);else if(W.gen>=4)oldPeer(pe.peer,pr.n)}
   let a=mp.av.get(pe.peer);
   const ps=Array.isArray(pr.p)&&pr.p.length===5&&pr.p.every(Number.isFinite)?pr.p:null;
   if(!a&&ps){
@@ -3958,7 +4082,7 @@ function applyPeer(pe){
     scene.add(body.g);mp.av.set(pe.peer,a);
   }
   if(!a)return;
-  if(ps){a.tx=Math.min(WX,Math.max(0,ps[0]));a.ty=Math.min(WH+40,Math.max(-30,ps[1]));a.tz=Math.min(WZ,Math.max(0,ps[2]));a.ty2=ps[3];a.pitch=Math.max(-1.6,Math.min(1.6,ps[4]))}
+  if(ps){a.tx=Math.min(WX,Math.max(0,ps[0]));a.ty=Math.min(YT+40,Math.max(YB-30,ps[1]));a.tz=Math.min(WZ,Math.max(0,ps[2]));a.ty2=ps[3];a.pitch=Math.max(-1.6,Math.min(1.6,ps[4]))}
   a.d=[1,2].includes(pr.d)?pr.d:0;a.body.g.visible=a.d===dim;a.f=Number.isInteger(pr.f)?pr.f:0;
   const nm=cleanName(pr.n);if(nm!==a.name){if(!a.name)chatLine(nm+' entró al mundo');a.name=nm;if(a.tag)a.body.g.remove(a.tag);a.tag=nameSprite(nm);a.body.g.add(a.tag)}
   if(pr.sw!==a.sw){a.sw=pr.sw;a.body.swing=1;golpeo(a)}
@@ -4005,13 +4129,13 @@ async function joinMP(){
     try{r=await p2pJoin(code)}catch(e){const have=await store.meta('m-'+code).catch(()=>null);selW=have?'m-'+code:selW;await drawWorlds();$('mpst').textContent='No se pudo conectar. Revisa tu internet y vuelve a intentarlo.'+(have?' Mientras tanto puedes abrir tu copia guardada con «Abrir sin amigos».':'');$('bJoin').disabled=false;return}}
   await closeWorld();
   const id='m-'+code,m=$('mpC').checked?'creative':'survival';
-  let w=await loadWorld(id);if(!w)w=newW({id,name:code,seed:codeHash(code)%100000,mode:m,kind:'mp',code});
+  let w=await loadWorld(id);if(!w)w=newW({id,name:code,seed:codeHash(code)%100000,mode:m,kind:'mp',code});if(w.gen===3)w.gen=4;
   w.mode=m;if(!w.cl)w.cl=[new Map(),new Map(),new Map()];
   W=w;let clock=0,dg=0;
   w.cl.forEach((E,d)=>E.forEach((cm,k)=>cm.forEach((c,li)=>{if(c>clock)clock=c;dg^=edH(d,k,li,W.ed[d].get(k).get(li),c)})));
   mp={r,code,nick,clock,dg,pdg:null,mine:[],out:[],outT:0,q:[],qT:0,tk:4,bad:0,av:new Map(),sw:0,un:[]};
   mode=m;restoreSP(w.sp);if(mode==='creative'&&!inv.some(Boolean))fillCreative();if(!w.sp)tod=.08;
-  r.presence({n:nick,g:W.gen,c:prof.color,ed:null,sw:0,f:0,h:0,dg,d:dim,p:[p.x,p.y,p.z,p.yaw,p.pitch].map(v=>+v.toFixed(2))}).catch(()=>{});
+  r.presence({n:nick,g:Math.min(W.gen,3),G:W.gen,cr:W.created,c:prof.color,ed:null,sw:0,f:0,h:0,dg,d:dim,p:[p.x,p.y,p.z,p.yaw,p.pitch].map(v=>+v.toFixed(2))}).catch(()=>{});
   mp.un.push(r.onPeers(onPeers,()=>{$('players').textContent='Conexión perdida'}));
   if(r.onMsg){mp.un.push(r.onMsg(onMsgMP));mp.un.push(r.onLink(hello))}
   else if(r.on){mp.un.push(r.on('w',q=>{if(!q.sameTab)onMsgMP(q.peer,q.data)},()=>{}));setTimeout(hello,1500)}
@@ -4149,12 +4273,12 @@ function drawInfo(dt){if((infoT-=dt)>0)return;infoT=.1;const el=$('info');el.hid
   if($('iPos').textContent!==a)$('iPos').textContent=a;if($('iDet').textContent!==b)$('iDet').textContent=b}
 // dónde dejar al jugador al ir a un punto: sobre el suelo o flotando en el agua; nunca en una cueva, en lava ni en el vacío
 function landAt(X,Z,y0,fly){const bl=y=>BL[get(X,y,Z)].solid||BL[get(X,y+1,Z)].solid,fl=y=>BL[get(X,y,Z)].solid||LIQ[get(X,y,Z)];
-  if(y0!==null){let y=Math.max(1,Math.min(WH+20,y0));if(bl(y))while(y<WH&&bl(y))y++;else if(!fly)while(y>0&&!fl(y-1))y--;return y>0&&(fly||LIQ[get(X,y-1,Z)]!==LAVA)?[X,y,Z]:null}
+  if(y0!==null){let y=Math.max(YB+1,Math.min(YT-1,y0));if(bl(y))while(y<YT&&bl(y))y++;else if(!fly)while(y>YB&&!fl(y-1))y--;return y>YB&&(fly||LIQ[get(X,y-1,Z)]!==LAVA)?[X,y,Z]:null}
   for(let r=0;r<14;r++)for(let k=0,n=r?r*8:1;k<n;k++){const a=k/n*6.283,x=X+Math.round(Math.cos(a)*r),z=Z+Math.round(Math.sin(a)*r);if(x<1||z<1||x>WX-2||z>WZ-2)continue;
     if(dim===1){const y=standY(x,z,WH-8,LAVA_Y+1);if(y>0)return[x,y,z];continue}
-    let y=WH-1;while(y>0&&!BL[get(x,y,z)].solid&&!LIQ[get(x,y,z)])y--;if(y>0&&LIQ[get(x,y,z)]!==LAVA)return[x,y+1,z]}
+    let y=YB+(chunkAt(x>>4,z>>4).b.length>>8)-1;while(y>YB&&!BL[get(x,y,z)].solid&&!LIQ[get(x,y,z)])y--;if(y>YB&&LIQ[get(x,y,z)]!==LAVA)return[x,y+1,z]}
   return null}
-function die(){state='dead';clearKeys();$('deadWhy').textContent=deadWhy;const lost=mode==='survival'&&p.y>0&&!touchL(p,LAVA)&&(inv.some(Boolean)||p.armor.some(Boolean));p.dead={d:dim,t:posTxt(p),lost};$('deadPos').textContent=`Fue en ${p.dead.t}${dim===1?', en el Inframundo':dim===2?', en El Confín':''}.${lost?' Tus cosas quedaron ahí: vuelve por ellas antes de 5 minutos.':''}`;show('dead');if(document.pointerLockElement)document.exitPointerLock();
+function die(){state='dead';clearKeys();$('deadWhy').textContent=deadWhy;const lost=mode==='survival'&&p.y>YB&&!touchL(p,LAVA)&&(inv.some(Boolean)||p.armor.some(Boolean));p.dead={d:dim,t:posTxt(p),lost};$('deadPos').textContent=`Fue en ${p.dead.t}${dim===1?', en el Inframundo':dim===2?', en El Confín':''}.${lost?' Tus cosas quedaron ahí: vuelve por ellas antes de 5 minutos.':''}`;show('dead');if(document.pointerLockElement)document.exitPointerLock();
   if(cur){inv.push(cur);cur=null;drawCur()}inv.forEach(s=>{if(s)spawnDrop(s.id,p.x,p.y+1,p.z,s.n,s)});p.armor.forEach((id,i)=>{if(id)spawnDrop(id,p.x,p.y+1,p.z,1,{d:p.ad[i],e:p.ae[i]})});inv=Array(NSLOT).fill(null);p.armor=[0,0,0,0];p.ad=[0,0,0,0];p.ae=[0,0,0,0];p.lv=Math.floor(p.lv*.6);p.xp=0;drawXP();drawBar()}
 // ---- hornos: cada uno guarda lo que cocina; cocinar tarda 10 s por objeto, el carbón dura 80 s (8 objetos) ----
 const SMELT={[IRON_ORE]:IRON,[GOLD_ORE]:GOLD,[INF_ORE]:INF,[SAND]:GLASS,[COBBLE]:STONE,[RAW]:COOKED,[FISH]:FISHC,[LOG]:COAL,[BIRCH_LOG]:COAL,[IGNEA]:IGNEO_BRICK,[PINE_LOG]:COAL,[PLUM_LOG]:COAL,[SBRICK]:SBRICK_C};
@@ -4195,7 +4319,7 @@ function bedRespawn(){
   if(!p.bed)return false;const {x,y,z}=p.bed;
   if(!isBed(get(x,y,z))){p.bed=null;toast('Tu cama no está o se rompió.');return false}
   for(const [ox,oz] of[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const yy=ox||oz?standY(x+ox,z+oz,y+2,y-2):y+.5625;
-    if(yy>0&&!hitsBox(x+ox+.5,yy,z+oz+.5,.3,1.8)){p.x=x+ox+.5;p.z=z+oz+.5;p.y=yy;p.vy=0;p.vx=p.vz=0;p.airY=p.y;return true}}
+    if(yy!==NOY&&!hitsBox(x+ox+.5,yy,z+oz+.5,.3,1.8)){p.x=x+ox+.5;p.z=z+oz+.5;p.y=yy;p.vy=0;p.vx=p.vz=0;p.airY=p.y;return true}}
   return false}
 function openCraft(table){atTable=!!table;state='craft';ui(table?'mesa':'abre',.5);clearKeys();recQ=$('cFind').value='';drawCraft();show('craft');if(document.pointerLockElement)document.exitPointerLock()}
 
@@ -4328,7 +4452,7 @@ scr('scrMain');
 // Cada mundo vive en el navegador (IndexedDB): una ficha con el jugador y los cofres, y aparte los chunks que cambiaste.
 // Al guardar solo se escriben los chunks tocados desde la última vez.
 const newId=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const newW=o=>({id:null,name:'Mundo',seed:1337,mode:'survival',diff:1,gen:3,keep:null,kind:'sp',code:'',created:Date.now(),played:0,time:0,thumb:'',sp:null,
+const newW=o=>({id:null,name:'Mundo',seed:1337,mode:'survival',diff:1,gen:5,keep:null,kind:'sp',code:'',created:Date.now(),played:0,time:0,thumb:'',sp:null,
   ed:[new Map(),new Map(),new Map()],cl:null,dc:new Set(),dirty:false,...o});
 W=newW({});
 function edPut(d,k,li,id,c){let m=W.ed[d].get(k);if(!m)W.ed[d].set(k,m=new Map());
@@ -4356,12 +4480,12 @@ const store=(()=>{
 })();
 const METAK=['id','name','seed','mode','diff','gen','keep','kind','code','created','played','time','thumb','sp'];
 const metaOf=w=>{const m={};METAK.forEach(k=>m[k]=w[k]);return m};
-function packChunk(w,d,k){const m=w.ed[d].get(k),n=m.size,li=new Uint16Array(n),id=new Uint8Array(n),c=w.cl?new Float64Array(n):null,cm=w.cl&&w.cl[d].get(k);let i=0;
+function packChunk(w,d,k){const m=w.ed[d].get(k),n=m.size,li=new([...m.keys()].some(l=>l>65535)?Uint32Array:Uint16Array)(n),id=new Uint8Array(n),c=w.cl?new Float64Array(n):null,cm=w.cl&&w.cl[d].get(k);let i=0;
   m.forEach((v,l)=>{li[i]=l;id[i]=v;if(c)c[i]=cm&&cm.get(l)||1;i++});return{d,k,li,id,c}}
 function readChunk(w,q){if(!q||![0,1,2].includes(q.d)||!(q.k>=0&&q.k<NC*NC)||!q.li||!q.id)return;const m=new Map(),cm=new Map();
-  for(let i=0;i<q.li.length;i++){const l=q.li[i],v=q.id[i];if(!(l>=0&&l<CV)||!(v===0||isBlock(v)))continue;m.set(l,v);cm.set(l,q.c&&q.c[i]>0?q.c[i]:1)}
+  for(let i=0;i<q.li.length;i++){const l=q.li[i],v=q.id[i];if(!(l>=0&&l<EK)||!(v===0||isBlock(v)))continue;m.set(l,v);cm.set(l,q.c&&q.c[i]>0?q.c[i]:1)}
   w.ed[q.d].set(q.k,m);if(w.cl)w.cl[q.d].set(q.k,cm)}
-const cleanMeta=m=>({name:cleanTxt(m.name,28)||'Mundo',seed:Number.isFinite(m.seed)?m.seed|0:1337,mode:m.mode==='creative'?'creative':'survival',diff:[0,1,2].includes(m.diff)?m.diff:1,gen:[1,2,3].includes(m.gen)?m.gen:2,keep:Array.isArray(m.keep)?m.keep.filter(Number.isSafeInteger):null,
+const cleanMeta=m=>({name:cleanTxt(m.name,28)||'Mundo',seed:Number.isFinite(m.seed)?m.seed|0:1337,mode:m.mode==='creative'?'creative':'survival',diff:[0,1,2].includes(m.diff)?m.diff:1,gen:[1,2,3,4,5].includes(m.gen)?m.gen:2,keep:Array.isArray(m.keep)?m.keep.filter(Number.isSafeInteger):null,
   kind:m.kind==='mp'?'mp':'sp',code:m.kind==='mp'?cleanCode(m.code):'',created:+m.created||Date.now(),played:+m.played||0,time:+m.time||0,thumb:typeof m.thumb==='string'&&/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(m.thumb)?m.thumb:'',sp:m.sp&&typeof m.sp==='object'?m.sp:null});
 const cleanTxt=(v,n)=>(typeof v==='string'?v:'').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/g,'').trim().slice(0,n);
 async function loadWorld(id){
@@ -4396,9 +4520,9 @@ function upgradeW(w){if(w.gen!==2||w.kind!=='sp')return false;const S=new Set(),
   if(s){if(okPos(s.p))add([1,2].includes(s.dim)?s.dim:0,Math.floor(s.p[0]),Math.floor(s.p[2]),2);if(s.bed)add(0,s.bed.x,s.bed.z,1);if(s.back&&Number.isFinite(s.back.x))add(0,Math.floor(s.back.x),Math.floor(s.back.z),2)}
   w.gen=3;w.keep=[...S];return true}
 function openWorld(w){
-  const up=upgradeW(w);
+  const up=upgradeW(w),hondo=w.gen===3;if(hondo)w.gen=4;
   if(w.cl)w.clock=maxClock(w);W=w;mode=w.mode;restoreSP(w.sp);if(!w.sp){tod=.08;if(mode==='creative')fillCreative()}
-  $('travel').hidden=true;$('travel').textContent='Viajando…';lastHeld=-1;save();enterPlay();if(w.kind==='mp')chatLine(`Abriste tu copia de «${w.code}» sin conexión. Lo que cambies se junta con lo de tus amigos la próxima vez que entres con ellos.`);if(up)setTimeout(()=>toast('Tu mundo ya tiene construcciones nuevas: búscalas en las zonas que aún no has tocado.'),1200);
+  $('travel').hidden=true;$('travel').textContent='Viajando…';lastHeld=-1;save();enterPlay();if(w.kind==='mp')chatLine(`Abriste tu copia de «${w.code}» sin conexión. Lo que cambies se junta con lo de tus amigos la próxima vez que entres con ellos.`);if(up)setTimeout(()=>toast('Tu mundo ya tiene construcciones nuevas: búscalas en las zonas que aún no has tocado.'),1200);else if(hondo)setTimeout(()=>toast('Tu mundo ahora baja hasta la capa −64: cava bajo cero y encontrarás cuevas, roca profunda y minas.'),1200);
   if(navigator.storage&&navigator.storage.persist&&!openWorld.asked){openWorld.asked=1;navigator.storage.persist().catch(()=>{})}}
 const fillCreative=()=>{CREATIVE_BAR.forEach((id,i)=>inv[i]={id,n:1});lastHeld=-1;drawBar()};
 // ---- pasar mundos a otro dispositivo: un archivo de texto con todo ----
@@ -4542,7 +4666,7 @@ async function start(d){
       if(Array.isArray(sp.inv))sp.inv=sp.inv.map(up);if(Array.isArray(sp.ar))sp.ar=sp.ar.map(v=>v?v+200:0);
       if(Array.isArray(sp.fu))sp.fu.forEach(f=>{if(f)['in','fuel','out'].forEach(k=>f[k]=up(f[k]))});if(Array.isArray(sp.ch))sp.ch.forEach(c=>{if(c&&Array.isArray(c.s))c.s=c.s.map(up)});
       if(!d.v3){sp.p=null;sp.dim=0;sp.back=sp.fu=sp.ch=sp.bed=null}w.sp=sp;const keep=W;W=w;
-      if(d.v3)[d.e,d.e1,d.e2].forEach((arr,q)=>{if(Array.isArray(arr))for(const e of arr){if(!Array.isArray(e))continue;const [k,v]=e;if(Number.isInteger(k)&&k>=0&&k<SIZE&&(v===0||isBlock(v))){const [x,y,z]=unI(k);edPut(q,(z>>4)*NC+(x>>4),LI(x,y,z),v)}}});
+      if(d.v3)[d.e,d.e1,d.e2].forEach((arr,q)=>{if(Array.isArray(arr))for(const e of arr){if(!Array.isArray(e))continue;const [k,v]=e;if(Number.isInteger(k)&&k>=0&&k<SIZE&&(v===0||isBlock(v))){const [x,y,z]=unIold(k);edPut(q,(z>>4)*NC+(x>>4),LI(x,y,z),v)}}});
       await store.put(metaOf(w),[...w.dc].map(q=>{const [a,b]=q.split('|');return packChunk(w,+a,+b)}));W=keep}
   }catch(e){}
   // el fondo del menú es el último mundo que jugaste

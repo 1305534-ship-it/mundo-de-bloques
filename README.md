@@ -4,7 +4,9 @@ Juego sandbox de bloques en 3D, en primera o tercera persona, hecho con HTML y t
 
 Es un juego original: nombre, texturas, criaturas, sonidos, logo e interfaz son propios y están hechos con código.
 
-La versión 2.4 le pone sonido a todo (animales, criaturas, golpes, comer, pasos, bloques, puertas, agua, lluvia, cuevas) y hace que el agua y la lava corran más despacio. Las texturas son de 32×32, con relieve, luz y sombra.
+La versión 2.5 hace el mundo más hondo y más alto: va de la capa −64 a la 320. Abajo del todo hay piedra madre dispareja (entre −64 y −60), y bajo cero hay roca profunda, cuevas grandes con túneles, vetas de mineral, lagos de lava y minas profundas. El día y la noche duran 10 minutos cada uno, la cámara de tercera persona va más lejos y hay menos hierba y flores.
+
+La versión 2.4 le puso sonido a todo y hace que el agua y la lava corran más despacio. Las texturas son de 32×32, con relieve, luz y sombra.
 
 ## Cómo jugar
 
@@ -41,6 +43,8 @@ En el celular aparecen controles táctiles: palanca para andar, arrastrar para m
 
 Arriba a la izquierda sale tu posición con tres números: cuánto estás al este, a qué altura y cuánto al sur. El 0, 0 es el centro del mundo, y la primera vez apareces ahí o cerca. Hacia el oeste y hacia el norte los números son negativos. Debajo dice hacia dónde miras, en qué zona estás y qué día es.
 
+La altura va de −64 (piedra madre, abajo del todo) a 320 (lo más alto donde se puede construir). El mar está a la altura 20.
+
 Son los mismos números en la pantalla, en el mapa, al morir (para volver por tus cosas) y en los comandos del chat:
 
 | Comando | Qué hace |
@@ -53,12 +57,15 @@ Son los mismos números en la pantalla, en el mapa, al morir (para volver por tu
 ## Qué tiene
 
 - Modo supervivencia y modo creativo.
-- Mundo de más de un millón de bloques por lado: en la práctica no se acaba. Los chunks se generan y cargan poco a poco a tu alrededor mientras caminas. Tiene colinas, montañas, árboles, playas, océanos y cuevas.
+- Mundo de más de un millón de bloques por lado: en la práctica no se acaba. Los chunks se generan y cargan poco a poco a tu alrededor mientras caminas. Tiene colinas, montañas, árboles, playas y océanos.
+- De alto va de −64 a 320. Bajo tierra hay salones de cueva, túneles largos y bocas de cueva que se abren a la superficie. Más abajo de 0 la piedra se vuelve roca profunda, con sus propios minerales; cerca del fondo las cuevas se llenan de lava, y la piedra madre de abajo no es plana.
+- Los minerales salen en vetas, cada uno a su profundidad: el carbón arriba, el hierro en medio, el oro y el diamante abajo.
 - Ocho biomas: llanura, bosque, abedular, sabana, desierto, taiga nevada, pantano y valle de ciruelos. Llueve a ratos, y en la taiga nieva.
 - Construcciones que salen siempre en el mismo sitio según la semilla:
   - Aldeas con casas, pozo, huertos, faroles y aldeanos con oficio que cambian objetos por ámbar.
   - Torres de saqueadores, vigiladas por arqueros y un capitán, con un cofre arriba.
   - Minas abandonadas con escalera, soportes, rieles, telarañas y cofres.
+  - Minas profundas bajo cero: tres pisos de túneles unidos por un pozo con escalera, y una sala con un nido de criaturas y un cofre al fondo.
   - Ruinas con tesoro, algunas con un cuarto subterráneo.
   - Zigurats, oasis, faros con muelle, molinos con aspas que giran, criptas, posadas abandonadas, refugios de montaña, santuarios, barcos varados, hongos gigantes y campamentos con un mercader viajero.
   - En el Inframundo: acueductos de lava, forjas abandonadas, costillares gigantes y ruinas de ceniza.
@@ -79,7 +86,7 @@ Son los mismos números en la pantalla, en el mapa, al morir (para volver por tu
   - El sonido viene del lado donde pasa, se apaga con la distancia y se oye ahogado detrás de una pared o bajo el agua. En las cuevas hay eco.
   - De fondo se oyen pájaros, grillos, ranas, viento, lluvia, truenos, agua que corre, lava, fuego y el ambiente de cada mundo.
   - En Opciones hay un volumen para los sonidos, otro para el ambiente y otro para la música.
-- Minerales: carbón, hierro, oro, diamante e infernita.
+- Minerales: carbón, hierro, oro, diamante e infernita. Bajo cero salen carbón, hierro, oro y diamante en roca profunda, que es más dura de picar.
 - Picos y espadas de madera, piedra, hierro, diamante e infernita.
 - Arco (3 palos + 3 hilos) y flechas (1 piedra rota + 1 palo + 1 pluma = 4 flechas). Mantén clic derecho para tensar y suelta para disparar: cuanto más tensas, más lejos llega y más daño hace (hasta 6, o 9 en un golpe crítico). Las flechas caen con la gravedad, se clavan en los bloques y puedes recogerlas. Las plumas salen de las gallinas y los esqueletos también sueltan flechas.
 - Daño y vida con valores clásicos: puño 1, espadas 4 / 5 / 6 / 7 / 8, picos 2 a 6. La espada se recarga en 0,6 s y un golpe mientras caes hace ×1,5. Tú tienes 20 de vida y el Wyrm 200.
@@ -105,8 +112,8 @@ Son los mismos números en la pantalla, en el mapa, al morir (para volver por tu
 - Tercera persona con un personaje propio: un explorador con chaqueta de cuero, camisa mostaza, mochila y botas, pintado píxel a píxel. Los demás jugadores llevan la chaqueta de su color.
 - Animaciones del personaje: balanceo de brazos y piernas al caminar, inclinación al correr, respiración en reposo, agacharse, brazos abiertos al saltar o caer, brazadas al nadar, golpe con el brazo, comer, tensar el arco y destello rojo al recibir daño. El cuerpo sigue a la cabeza con un poco de retraso.
 - En primera persona, el brazo lleva la manga de la chaqueta y la mano se mueve al cambiar de objeto.
-- Ciclo de día y noche, nubes de bloques en 3D, agua y lava animadas, sin sombras proyectadas para que vaya más fluido.
-- Hierba alta, flores, robles y abedules con corteza y anillos detallados; el verde del pasto cambia según la zona y las cuevas son oscuras.
+- Ciclo de día y noche: el día dura 10 minutos y la noche otros 10. Nubes de bloques en 3D, agua y lava animadas, sin sombras proyectadas para que vaya más fluido.
+- Hierba alta y flores en manchas, sin tapar todo; robles y abedules con corteza y anillos detallados; el verde del pasto cambia según la zona. Las cuevas son más oscuras cuanto más hondas, con niebla oscura bajo tierra.
 - Menú principal con el mundo de fondo y opciones de gráficos, distancia de visión, campo de visión y sensibilidad.
 
 ## Multijugador
@@ -125,8 +132,10 @@ Pulsa **Jugar con amigos**, escribe tu nombre y un código de mundo, y comparte 
 - Los mundos multijugador también se guardan en el navegador de cada jugador, con su mochila y los cofres. Al volver a entrar con el mismo código se juntan los cambios de todos, así que el mundo no se pierde aunque se vayan todos.
 - **Continuar** abre el último mundo que jugaste, también si era con amigos. Con **Abrir sin amigos** entras a tu copia de un mundo compartido sin conexión, y lo que cambies se junta después.
 - El agua y la lava que ya habías puesto en un mundo empiezan a correr cuando te acercas a ellas.
+- Los mundos de versiones anteriores se abren igual que antes, con todo lo que construiste, y ahora bajan hasta −64: bajo cero tienen cuevas, roca profunda, vetas y minas profundas. Solo los de antes de la versión 2, y los compartidos de antes de la 2.2, siguen sin lo hondo. Los mundos nuevos tienen además cuevas que suben hasta la superficie.
 - Los mundos de un jugador creados con la 2.0 o la 2.1 reciben las construcciones nuevas en las zonas que no tocaste. Los creados antes de la versión 2 conservan su terreno tal cual.
-- Los mundos compartidos de versiones anteriores se quedan como estaban, para que todos vean lo mismo. Las construcciones nuevas salen al usar un código nuevo.
+- En un mundo compartido todos usan la misma receta de terreno: manda la copia más antigua, para que todos vean lo mismo. Si alguien entra con la versión anterior del juego, a los demás les sale un aviso para que recargue la página.
+- Los mundos compartidos de antes de la 2.2 se quedan como estaban. Las construcciones nuevas salen al usar un código nuevo.
 - En multijugador se comparten los bloques, los cofres, la hora y el chat. Las criaturas, los aldeanos y los hornos son de cada jugador.
 - No hay cuentas ni contraseñas. Para seguir en otro aparato usa **Tu perfil → Guardar copia de todo** y carga ese archivo allí.
 - Si borras los datos del navegador o juegas en una ventana privada, los mundos se pierden: exporta antes una copia.
