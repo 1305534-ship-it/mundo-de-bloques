@@ -2,7 +2,9 @@
 
 Juego sandbox de bloques en 3D, en primera o tercera persona, hecho con HTML y three.js. Todo el juego está en un solo archivo: `index.html`.
 
-Es un juego original: nombre, texturas, criaturas, sonidos, logo e interfaz son propios y están hechos con código.
+Es un juego original: nombre, texturas, criaturas, sonidos, letra, logo e interfaz son propios y están hechos con código.
+
+La versión 2.6 te deja nadar de verdad: en el agua honda, con Ctrl o doble W, el cuerpo se acuesta y nadas rápido hacia donde miras, también bajo el agua. Además el juego tiene su propia letra de píxeles, «Bloques», hecha para que las coordenadas, los nombres de los lugares y los menús se lean nítidos en grande y en chico.
 
 La versión 2.5 hace el mundo más hondo y más alto: va de la capa −64 a la 320. Abajo del todo hay piedra madre dispareja (entre −64 y −60), y bajo cero hay roca profunda, cuevas grandes con túneles, vetas de mineral, lagos de lava y minas profundas. El día y la noche duran 10 minutos cada uno, la cámara de tercera persona va más lejos y hay menos hierba y flores.
 
@@ -23,9 +25,9 @@ También puedes abrir `index.html` en un navegador.
 | Clic derecho (mantener) | comer / tensar el arco (suelta para disparar) |
 | Clic derecho con armadura | ponértela |
 | 1–0 / rueda | elegir casilla |
-| Espacio | saltar / nadar (junto a la orilla sales del agua) |
-| Ctrl o doble W | correr (gasta comida) |
-| Shift | agacharse (no te caes de los bordes) |
+| Espacio | saltar / subir en el agua (junto a la orilla sales del agua) |
+| Ctrl o doble W | correr (gasta comida); en el agua honda, nadar acostado hacia donde miras |
+| Shift | agacharse (no te caes de los bordes) / bajar en el agua |
 | E o botón «Mochila» | mochila, armadura y fabricar |
 | M | mapa (señala un punto para ver sus coordenadas) |
 | F3 | mostrar la posición, la posición y los fps, o nada |
@@ -110,7 +112,9 @@ Son los mismos números en la pantalla, en el mapa, al morir (para volver por tu
 - El Confín, una tercera dimensión: islas de piedra pálida flotando en el vacío, con torres de roca oscura. Se llega con un Portal del Confín (2 infernita + 4 cristal de brasa + 2 diamantes); al ponerlo se construye con un marco de roca oscura. Si te caes al vacío, mueres.
 - El Wyrm de Ceniza, un dragón jefe: te espera en el Confín y también se despierta con una Ofrenda de brasa en el Inframundo.
 - Tercera persona con un personaje propio: un explorador con chaqueta de cuero, camisa mostaza, mochila y botas, pintado píxel a píxel. Los demás jugadores llevan la chaqueta de su color.
-- Animaciones del personaje: balanceo de brazos y piernas al caminar, inclinación al correr, respiración en reposo, agacharse, brazos abiertos al saltar o caer, brazadas al nadar, golpe con el brazo, comer, tensar el arco y destello rojo al recibir daño. El cuerpo sigue a la cabeza con un poco de retraso.
+- Animaciones del personaje: balanceo de brazos y piernas al caminar, inclinación al correr, respiración en reposo, agacharse, brazos abiertos al saltar o caer, brazadas al nadar de pie, nado acostado con brazadas y patadas, gateo, golpe con el brazo, comer, tensar el arco y destello rojo al recibir daño. El cuerpo sigue a la cabeza con un poco de retraso.
+- Nadar: en el agua honda, con Ctrl o doble W, te acuestas y nadas a 5,4 m/s hacia donde miras: mira abajo para bucear y arriba para volver a la superficie, donde flotas con los ojos fuera del agua. Al soltar W te pones de pie. Nadando cabes por túneles de un bloque de alto, y si sales a un hueco seco igual de bajo, sigues acostado y avanzas gateando hasta que haya lugar para pararte. Para salir del agua, nada hasta la orilla y pulsa Espacio. Nadar gasta un poco de comida, y bajo el agua se te acaba el aire.
+- Letra propia, «Bloques»: una letra de píxeles con trazos de 2 píxeles, hecha para el juego. Se dibuja siempre en tamaños exactos (8, 16, 24, 32 o 40 píxeles), así que se ve nítida, sin borrones, en las coordenadas, los nombres de los lugares, los menús y los nombres de los jugadores. Tiene acentos, ñ, ¿ y ¡.
 - En primera persona, el brazo lleva la manga de la chaqueta y la mano se mueve al cambiar de objeto.
 - Ciclo de día y noche: el día dura 10 minutos y la noche otros 10. Nubes de bloques en 3D, agua y lava animadas, sin sombras proyectadas para que vaya más fluido.
 - Hierba alta y flores en manchas, sin tapar todo; robles y abedules con corteza y anillos detallados; el verde del pasto cambia según la zona. Las cuevas son más oscuras cuanto más hondas, con niebla oscura bajo tierra.
