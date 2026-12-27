@@ -4,13 +4,15 @@ Juego sandbox de bloques en 3D, en primera o tercera persona, hecho con HTML y t
 
 Es un juego original: nombre, texturas, criaturas, sonidos, música, letra, logo e interfaz son propios y están hechos con código.
 
+La versión 2.8 le da a todo un estilo de píxeles clásico: los bloques, el agua, la lava y las grietas se dibujan en 16×16 con pocos tonos; los objetos y las herramientas tienen dibujos nítidos de 16×16 con contorno, y las criaturas y los personajes tienen un píxel de piel por cada 1/16 de bloque, igual que los bloques. Todos los dibujos son nuevos y propios.
+
 La versión 2.7 trae música propia: cada mundo tiene su pieza, escrita nota por nota para este juego, y suena según dónde estés (el menú, el día, la noche, las cuevas, el Inframundo, el Confín y la pelea con el Wyrm).
 
 La versión 2.6 te deja nadar de verdad: en el agua honda, con Ctrl o doble W, el cuerpo se acuesta y nadas rápido hacia donde miras, también bajo el agua. Además el juego tiene su propia letra de píxeles, «Bloques», hecha para que las coordenadas, los nombres de los lugares y los menús se lean nítidos en grande y en chico.
 
 La versión 2.5 hace el mundo más hondo y más alto: va de la capa −64 a la 320. Abajo del todo hay piedra madre dispareja (entre −64 y −60), y bajo cero hay roca profunda, cuevas grandes con túneles, vetas de mineral, lagos de lava y minas profundas. El día y la noche duran 10 minutos cada uno, la cámara de tercera persona va más lejos y hay menos hierba y flores.
 
-La versión 2.4 le puso sonido a todo y hace que el agua y la lava corran más despacio. Las texturas son de 32×32, con relieve, luz y sombra.
+La versión 2.4 le puso sonido a todo y hace que el agua y la lava corran más despacio.
 
 ## Cómo jugar
 
