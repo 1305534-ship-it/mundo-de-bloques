@@ -2,7 +2,9 @@
 
 Juego sandbox de bloques en 3D, en primera o tercera persona, hecho con HTML y three.js. Todo el juego está en un solo archivo: `index.html`.
 
-Es un juego original: nombre, texturas, criaturas, sonidos, letra, logo e interfaz son propios y están hechos con código.
+Es un juego original: nombre, texturas, criaturas, sonidos, música, letra, logo e interfaz son propios y están hechos con código.
+
+La versión 2.7 trae música propia: cada mundo tiene su pieza, escrita nota por nota para este juego, y suena según dónde estés (el menú, el día, la noche, las cuevas, el Inframundo, el Confín y la pelea con el Wyrm).
 
 La versión 2.6 te deja nadar de verdad: en el agua honda, con Ctrl o doble W, el cuerpo se acuesta y nadas rápido hacia donde miras, también bajo el agua. Además el juego tiene su propia letra de píxeles, «Bloques», hecha para que las coordenadas, los nombres de los lugares y los menús se lean nítidos en grande y en chico.
 
@@ -119,6 +121,26 @@ Son los mismos números en la pantalla, en el mapa, al morir (para volver por tu
 - Ciclo de día y noche: el día dura 10 minutos y la noche otros 10. Nubes de bloques en 3D, agua y lava animadas, sin sombras proyectadas para que vaya más fluido.
 - Hierba alta y flores en manchas, sin tapar todo; robles y abedules con corteza y anillos detallados; el verde del pasto cambia según la zona. Las cuevas son más oscuras cuanto más hondas, con niebla oscura bajo tierra.
 - Menú principal con el mundo de fondo y opciones de gráficos, distancia de visión, campo de visión y sensibilidad.
+
+## Música
+
+Toda la música es original, compuesta para este juego. No hay archivos de audio: las partituras están escritas en el código y cada instrumento (flauta, ocarina, arpa, guitarra pequeña, kalimba, marimba, copas de vidrio, cuerdas, coro, cuerno, contrabajo y tambores) se fabrica con código. Todas las piezas salen de un mismo motivo, «los escalones», que sube como quien apila bloques.
+
+| Dónde | Pieza | Cómo suena |
+|---|---|---|
+| Menú principal | Portada | el tema principal, tranquilo |
+| Superficie, de día | Escalones y Prado | flauta, ocarina, arpa y guitarra pequeña, en mayor |
+| Superficie, de noche | Faroles | ocarina y kalimba, en menor |
+| Cuevas y bajo cero | Vetas | marimba, kalimba y copas de vidrio, con eco de caverna |
+| Inframundo | Brasas | cuernos, coro, tambores y yunque |
+| El Confín | Islas | coro lejano y copas de vidrio, con eco de vacío |
+| Pelea con el Wyrm | Wyrm | rápida, con cuerdas a saltos y tambores; se repite sin corte mientras dure la pelea |
+| Al vencer al Wyrm | Triunfo | una fanfarria, una sola vez |
+
+- Cada pieza dura entre minuto y medio y dos minutos y medio (la fanfarria, unos segundos), y la mayoría elige entre varias formas, así que no siempre suena igual. Entre pieza y pieza hay un rato de silencio.
+- Si se hace de noche o entras a una cueva, la pieza que suena termina tranquila y la siguiente ya es la del lugar. Cambiar de mundo, volver al menú o empezar la pelea apaga la pieza en unos segundos.
+- Las notas se fabrican en segundo plano antes de empezar cada pieza y solo se guardan las que esa pieza usa.
+- El volumen se cambia en **Opciones → Música**; en 0 no suena nada.
 
 ## Multijugador
 
