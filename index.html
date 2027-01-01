@@ -159,6 +159,7 @@ input[type=radio]{width:20px;height:20px;accent-color:var(--am)}
   <div id="logoW"><canvas id="logo" width="1020" height="420" role="img" aria-label="Mundo de bloques"></canvas><span id="splash"></span></div>
   <div id="scrMain" class="scr">
     <button id="bGo" class="big" hidden><span>Continuar</span><small id="bGoN"></small></button>
+    <p id="goWarn" class="warn" hidden></p>
     <button id="bSP" class="sec">Mis mundos</button>
     <button id="bMP" class="sec">Jugar con amigos</button>
     <button id="bProf" class="sec">Tu perfil</button>
@@ -187,6 +188,7 @@ input[type=radio]{width:20px;height:20px;accent-color:var(--am)}
     <label>Modo de juego<select id="eMode"><option value="survival">Supervivencia</option><option value="creative">Creativo</option></select></label>
     <label>Dificultad<select id="eDiff"><option value="0">Pacífica</option><option value="1">Normal</option><option value="2">Difícil</option></select></label>
     <button id="eOk">Guardar cambios</button>
+    <p id="eBakT" class="fine" hidden></p><button id="eBak" class="sec" hidden>Volver a como estaba antes de actualizar</button>
     <button class="sec" data-back="scrSP">Cancelar</button>
   </div>
   <div id="scrProf" class="scr panel" hidden>
@@ -258,7 +260,7 @@ input[type=radio]{width:20px;height:20px;accent-color:var(--am)}
     <button class="sec" data-back>Volver</button>
   </div>
 </div>
-<div id="ver">Mundo de bloques 2.8</div><div id="cred">Juego original · three.js</div>
+<div id="ver">Mundo de bloques 2.9</div><div id="cred">Juego original · three.js</div>
 </div>
 
 <div id="mNote" hidden></div>
@@ -615,7 +617,7 @@ const speck=(C,P,parts,a=.5,b=.3,c=.2,fb=4,fc=8)=>{const w=C.white(),n1=C.noise(
 const D={};
 
 // ---------- tierra, pasto, piedra ----------
-const GRP=H('3c6c27 487c2f 558c36 629d3e 71ad48 84bd55');
+const GRP=H('446830 51773a 5e8742 6b974b 7aa756 8db764');
 const grassTop=(clover)=>C=>{speck(C,GRP,[10,22,28,24,12,4],.52,.3,.18);
   if(clover)C.pts(3,6,2).forEach(([x,y])=>C.spr(['.a.','aba','.c.'],{a:GRP[4],b:GRP[5],c:GRP[1]},x-1,y-1,{wrap:1}))};
 D.grassTop=grassTop(0);D.grassB=grassTop(0);D.grassC=grassTop(1);
@@ -646,8 +648,9 @@ const SAP=H('c9b27e d3bc87 dcc590 e4ce9b ecd8a8 f3e3b8');
 const sand=shell=>C=>{speck(C,SAP,[6,18,30,28,14,4],.72,.2,.08);C.pts(4,5).forEach(([x,y],i)=>C.set(x,y,i&1?SAP[0]:mul(SAP[0],.92)));
   if(shell)C.spr(['.ab','abc'],{a:[246,236,220],b:[226,210,186],c:[188,166,130]},6,8)};
 D.sand=sand(0);D.sandB=sand(1);
-D.gravel=C=>{const cell=C.cells(4,4,1),S=seams(C,cell),w=C.white(),T=H('7a7472 6a6668 8c8682 7c7068 9a9690 74747c 868080');
-  C.fill((x,y)=>{if(S(x,y))return[78,74,76];const q=cell(x,y),c=T[q.a*T.length|0],up=S(x,y-1)||S(x-1,y),dn=S(x+1,y)||S(x,y+1);return mul(c,(up&&!dn?1.14:dn&&!up?.86:1)*(.95+w(x,y)*.1))})};
+D.gravel=C=>{const w=C.white(),n=C.noise(4),G=[100,95,94];C.fill((x,y)=>mul(G,.78+n(x,y)*.2+w(x,y)*.1));
+  const P=H('8e8884 7e7874 a49e98 706c6e 9a8c82 86827f b2aca6 7a7068 968e8e'),S=[['ab','bc'],['abb','bbc'],['ab','bb','bc'],['abb','bbc','.cc'],['.a','ab','bc'],['ab.','abc'],['a','c']];
+  C.pts(64,2).forEach(([x,y])=>{const c=P[C.r()*P.length|0],k=.94+C.r()*.12;C.spr(S[C.r()*S.length|0],{a:mul(c,1.16*k),b:mul(c,k),c:mul(c,.78*k)},x,y,{wrap:1})})};
 
 // ---------- madera ----------
 // corteza: vetas verticales, surcos oscuros con un borde claro a su izquierda
@@ -655,8 +658,9 @@ const bark=(P,o={})=>C=>{const v=C.noise(8,2),w=C.white(),M=C.rank((x,y)=>v(x,y)
   const xs=[];for(let t=0;t<40&&xs.length<(o.g||4);t++){const x=C.r()*N|0;if(xs.every(a=>Math.min(Math.abs(a-x),N-Math.abs(a-x))>=3))xs.push(x)}
   xs.forEach(x=>{let y=C.r()*N|0;for(let s=0;s<3;s++){const l=3+(C.r()*6|0);for(let k=0;k<l;k++){C.set(x,y+k,P[0]);if(C.r()<.7)C.set(x-1,y+k,P[5])}y+=l+1+(C.r()*2|0)}})};
 // corte del tronco: borde de corteza, un anillo oscuro y anillos de dos tonos
-const rings=(B,W)=>C=>{const n=C.noise(4),w=C.white();C.fill((x,y)=>{const dx=x-7.5,dy=y-7.5,sq=Math.max(Math.abs(dx),Math.abs(dy));if(sq>7)return w(x,y)<.35?B[1]:B[0];if(sq>6)return W[0];
-  const d=sq*.5+Math.hypot(dx,dy)*.5+(n(x,y)-.5)*1.1;if(d<1.3)return W[0];const k=Math.floor((d-1.3)/1.45);return k%2?W[1]:W[2+(w(x,y)<.25?1:0)]})};
+const rings=(B,W)=>C=>{const n=C.noise(3),w=C.white();C.fill((x,y)=>{const dx=x-7.5,dy=y-7.5,sq=Math.max(Math.abs(dx),Math.abs(dy));
+  if(sq>7)return w(x,y)<.3?B[1]:w(x,y)>.85&&B[2]?B[2]:B[0];if(sq>6)return W[0];
+  const d=sq*.62+Math.hypot(dx,dy)*.38+(n(x,y)-.5)*.55;if(d<.9)return W[0];if(d<1.6)return W[1];const f=((d-1.6)/1.7)%1;return f<.34?W[1]:W[w(x,y)<.2?3:2]})};
 const OAK=H('3a2a1b 4f3a24 5e462c 6c5234 7a5e3c 8a6c46'),OAKW=H('6e5230 a07c4c b8925c c49e68');
 D.logSide=bark(OAK);D.logTop=rings(OAK.slice(1),OAKW);
 const PIN=H('2c1f18 3e2c22 4a3428 563d2f 624635 70523f'),PINW=H('5a4030 8c6844 a27c52 ae895e');
@@ -700,23 +704,25 @@ const brickBase=(C,P,mort,bw,bh,o={})=>{const w=C.white(),R=Array.from({length:6
 D.brick=C=>{const w=C.white();brickBase(C,H('7a3022 8e3a28 a0452e b04f36 c05e40 cc6c4c'),(x,y)=>w(x,y)<.3?[164,154,142]:[184,174,162],8,4)};
 
 // ---------- minerales ----------
-const ORE=[['.ab.','abbc','.bcc'],['ab..','abbc','.bc.'],['.aa','abc','bcc'],['aab','abc','.cc'],['.ab','abb','bcc'],['.a.','abbc','.bc.']];
-const ore=(base,cols,o={})=>C=>{base(C);const n=o.n||3,P=C.pts(n,6);P.forEach(([x,y],i)=>{const s=ORE[(i*2+(C.r()*3|0))%ORE.length],w=s[0].length,h=s.length;
-    // sombra alrededor de la veta
-    for(let j=-1;j<=h;j++)for(let k=-1;k<=w;k++){const c=C.get(x+k,y+j);if(c&&!(s[j]&&s[j][k]&&s[j][k]!=='.'))C.set(x+k,y+j,mul(c,.86))}
-    C.spr(s,{a:cols[0],b:cols[1],c:cols[2]},x,y,{wrap:1});if(o.glint)C.set(x+1,y+1,o.glint)})};
-D.coalOre=ore(stone,H('4a4a50 2e2e34 1c1c20'),{n:4});
-D.ironOre=ore(stone,H('e8c4a4 c89a76 9a6c50'));
-D.goldOre=ore(stone,H('fff08c f0c440 b88a20'));
-D.diamondOre=ore(stone,H('c8fffa 64e2dc 2aa0a8'));
+const ORE=[['.ab.','abbc','bbcc','.cc.'],['ab..','abbc','.bcc'],['.aab','abbc','.bc.'],['.ab','abbc','bcc.','.c..'],['aab','abc','.cc'],['.ab.','abcc','.bc.'],['ab.','abb','.bc','..c']];
+// cada veta entera dentro de la ficha (sin pedazos sueltos en las esquinas) y separadas entre sí
+const ore=(base,cols,o={})=>C=>{base(C);const n=o.n||4,V=[];for(let t=0;t<400&&V.length<n;t++){const s=ORE[C.r()*ORE.length|0],w=s[0].length,h=s.length,x=1+(C.r()*(N-w-1)|0),y=1+(C.r()*(N-h-1)|0),cx=x+w/2,cy=y+h/2;
+    if(V.every(v=>Math.hypot(v.cx-cx,v.cy-cy)>=(o.d||5.2)))V.push({s,x,y,w,h,cx,cy})}
+  V.forEach(({s,x,y,w,h})=>{const on=(j,k)=>!!(s[j]&&s[j][k]&&s[j][k]!=='.');
+    for(let j=0;j<=h;j++)for(let k=0;k<=w;k++)if(!on(j,k)&&(on(j-1,k)||on(j,k-1))){const c=C.at(x+k,y+j);if(c)C.clip(x+k,y+j,mul(c,.8))}
+    C.spr(s,{a:cols[0],b:cols[1],c:cols[2]},x,y);if(o.glint)C.clip(x+s[0].indexOf('a'),y,o.glint)})};
+D.coalOre=ore(stone,H('505056 2e2e33 18181b'),{n:5,glint:[118,118,124]});
+D.ironOre=ore(stone,H('ecc8a8 c89a76 94664a'),{n:5});
+D.goldOre=ore(stone,H('fff39a f2c640 b28420'),{n:4,glint:[255,252,214]});
+D.diamondOre=ore(stone,H('c8fffa 5ee0da 24969e'),{n:4,glint:[240,255,255]});
 const DEP=H('2e323c 383c48 424754 4c5260 575d6c 646b7a');
 const deep=C=>{const w=C.white(),a=C.noise(2,8),b=C.noise(4,16),M=C.rank((x,y)=>w(x,y)*.36+a(x,y)*.4+b(x,y)*.24,[8,20,30,26,12,4]);C.fill((x,y)=>DEP[M(x,y)]);
   C.pts(3,6).forEach(([x,y])=>{const l=3+(C.r()*3|0);for(let k=0;k<l;k++)C.set(x+k,y,DEP[0])});C.pts(4,5).forEach(([x,y],i)=>C.set(x,y,i&1?[104,150,150]:[136,184,178]))};
 D.deep=deep;
-D.deepCoal=ore(deep,H('2a2a30 18181c 0c0c10'),{n:4});
-D.deepIron=ore(deep,H('e0bc9c bc8e6a 8a5e44'));
-D.deepGold=ore(deep,H('fff08c e8bc3c ac8018'));
-D.deepDiam=ore(deep,H('c8fffa 5edcd6 2896a0'));
+D.deepCoal=ore(deep,H('44444c 222228 0e0e12'),{n:5,glint:[100,100,108]});
+D.deepIron=ore(deep,H('e4c0a0 bc8e6a 86583e'),{n:5});
+D.deepGold=ore(deep,H('fff39a e8bc3c a87c16'),{n:4,glint:[255,252,214]});
+D.deepDiam=ore(deep,H('c8fffa 5edcd6 24909a'),{n:4,glint:[240,255,255]});
 
 // ---------- metales y gemas ----------
 const plate=(L,M,K,f)=>C=>{const n=C.noise(2,8),w=C.white();C.fill((x,y)=>{if(y===0||x===0)return x===15||y===15?M[1]:L;if(y===15||x===15)return K;const v=n(x,y)*.55+w(x,y)*.45;return M[v<.36?0:v<.7?1:2]});if(f)f(C)};
@@ -1781,7 +1787,8 @@ const FACES=[
   {d:[0,0,-1],c:[[1,0,0,0,0],[0,0,0,1,0],[1,1,0,0,1],[0,1,0,1,1]]},
   {d:[0,0,1],c:[[0,0,1,0,0],[1,0,1,1,0],[0,1,1,0,1],[1,1,1,1,1]]},
 ];
-const SHADE=[.9,.9,.7,1,.95,.95],AO=[.5,.68,.84,1];
+// brillo de cada cara, como en los juegos de bloques clásicos: costados 0,6, abajo 0,5, arriba 1, frente y fondo 0,8
+const SHADE=[.6,.6,.5,1,.8,.8],AO=[.5,.68,.84,1];
 FACES.forEach(F=>{F.ao=F.c.map(k=>{const s=[0,1,2].map(i=>F.d[i]?0:(k[i]?1:-1)),ax=[0,1,2].filter(i=>!F.d[i]),off=i=>[0,1,2].map(j=>j===i?s[i]:0);return[off(ax[0]),off(ax[1]),s]})});
 const aoSolid=id=>id&&!BL[id].liquid&&!BL[id].plant&&!BL[id].torch&&!BL[id].bed&&!BL[id].boxes&&id!==GLASS&&id!==PORTAL;
 // altura del bloque opaco más alto de cada columna: lo que queda debajo está a la sombra del cielo
@@ -1808,20 +1815,13 @@ const MAPF=`vec2 tsz=vec2(${ATL_C*CELL}.,${ATL_R*CELL}.),tpx=vUv*tsz,tfw=max(fwi
 const crisp=sh=>{if(renderer.capabilities.isWebGL2)sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',MAPF)};
 const matSolid=new THREE.MeshLambertMaterial({map:tex,vertexColors:true,alphaTest:.5});
 const matWater=new THREE.MeshLambertMaterial({map:tex,vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide});
-// lt.x = luz del cielo (se apaga de noche con las luces de la escena), lt.y = luz de antorchas (cálida, igual de día y de noche)
-[matSolid,matWater].forEach(m=>{m.onBeforeCompile=sh=>{crisp(sh);
+// lt.x = luz del cielo (uSky: blanca de día, azul y baja de noche, se sigue de las luces de la escena), lt.y = luz de antorchas (cálida, igual de día y de noche)
+const SKYU={value:new THREE.Vector3(1,1,1)};
+[matSolid,matWater].forEach(m=>{m.onBeforeCompile=sh=>{crisp(sh);sh.uniforms.uSky=SKYU;
   sh.vertexShader=sh.vertexShader.replace('void main() {','attribute vec2 lt;\nvarying vec2 vLt;\nvoid main() {').replace('#include <color_vertex>','#include <color_vertex>\n\tvLt = lt;');
-  sh.fragmentShader=sh.fragmentShader.replace('void main() {','varying vec2 vLt;\nvoid main() {').replace(
+  sh.fragmentShader=sh.fragmentShader.replace('void main() {','varying vec2 vLt;\nuniform vec3 uSky;\nvoid main() {').replace(
     'vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;',
-    'vec3 outgoingLight = max(max((reflectedLight.directDiffuse + reflectedLight.indirectDiffuse) * vLt.x, diffuseColor.rgb * vLt.y * vec3(1.0, 0.86, 0.62)), diffuseColor.rgb * 0.06) + totalEmissiveRadiance;')}});
-// ed = distancia a cada borde libre de la cara (en las fichas oscuras va a la mitad de escala, y así se distinguen);
-// el canto mide 2 píxeles de textura y de lejos al menos 1 de pantalla
-{const lit0=matSolid.onBeforeCompile;matSolid.onBeforeCompile=sh=>{lit0(sh);const gl2=renderer.capabilities.isWebGL2;
-  sh.vertexShader=sh.vertexShader.replace('void main() {','attribute vec4 ed;\nvarying vec4 vEd;\nvoid main() {').replace('#include <color_vertex>','#include <color_vertex>\n\tvEd = ed;');
-  sh.fragmentShader=sh.fragmentShader.replace('void main() {','varying vec4 vEd;\nvoid main() {').replace('#include <color_fragment>',`#include <color_fragment>
-  float ePale=step(.51,max(max(vEd.x,vEd.y),max(vEd.z,vEd.w))),eD=min(min(vEd.x,vEd.y),min(vEd.z,vEd.w))*mix(1.992,1.,ePale),eF=${gl2?'max(fwidth(eD),1e-4)':'.02'};
-  float eR=clamp((clamp(eF*1.3,.0625,.3)-eD)/eF+.5,0.,1.)*min(1.,.3/eF),eS=1.-smoothstep(0.,.6,eD);
-  diffuseColor.rgb*=mix(vec3(1.+eR*.16+eS*.03),1.-vec3(.17,.15,.11)*eR-eS*.04,ePale);`)}}
+    'vec3 outgoingLight = max(max(diffuseColor.rgb * uSky * vLt.x, diffuseColor.rgb * vLt.y * vec3(1.0, 0.86, 0.62)), diffuseColor.rgb * 0.06) + totalEmissiveRadiance;')}});
 const PLT=[],paleT=t=>{if(PLT[t]===undefined){const d=tilePix(t).data;let s=0,n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>127){s+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;n++}PLT[t]=s/(n||1)>150}return PLT[t]};
 function torchQuads(o,x,y,z,w){
   const t=T.torch,h=1/16;let bx=x+.5,bz=z+.5,by=y,lx=0,lz=0;
@@ -1923,7 +1923,7 @@ function buildChunk(cx,cz,si,w){
     for(let f=0;f<6;f++){
       const F=FACES[f],n=get(x+F.d[0],y+F.d[1],z+F.d[2]);
       if(BL[n].opaque||(n===id&&!b.leaf))continue;
-      const o=b.bright?G.l:G.s,base=o.P.length/3,ao=[];let t=tileOf(id,f),rot=0;if(f===3&&b.opaque&&!b.bright&&!b.leaf){const m=(BL[get(x-1,y,z)].opaque?0:1)|(BL[get(x+1,y,z)].opaque?0:2)|(BL[get(x,y,z-1)].opaque?0:4)|(BL[get(x,y,z+1)].opaque?0:8);if(m)o.E.push(base,m,paleT(t)?255:128)}if(VARI[t]||FLIP.has(t)||SPIN.has(t)){const q=mix3(x,y,z)+f*7,t0=t;if(VARI[t])t=VARI[t][q%VARI[t].length];rot=f===3&&SPIN.has(t0)?q>>>8&7:FLIP.has(t0)?q>>>8&4:0}
+      const o=b.bright?G.l:G.s,base=o.P.length/3,ao=[];let t=tileOf(id,f),rot=0;if(VARI[t]||FLIP.has(t)||SPIN.has(t)){const q=mix3(x,y,z)+f*7,t0=t;if(VARI[t])t=VARI[t][q%VARI[t].length];rot=f===3&&SPIN.has(t0)?q>>>8&7:FLIP.has(t0)?q>>>8&4:0}
       const L=b.bright?1:skyL(x+F.d[0],y+F.d[1],z+F.d[2]),tn=(b.tint||(id===GRASS&&f===3))?tint(x,z):ONE,bl=lit&&!b.bright?blAt(x+F.d[0],y+F.d[1],z+F.d[2],LX0,LZ0):0;
       for(const k of F.c){
         o.P.push(x+k[0],y+k[1],z+k[2]);o.N.push(F.d[0],F.d[1],F.d[2]);
@@ -1955,8 +1955,6 @@ function buildChunk(cx,cz,si,w){
     g.setAttribute('uv',new THREE.Float32BufferAttribute(o.U,2));
     g.setAttribute('color',new THREE.Float32BufferAttribute(o.C,3));
     if(key!=='l')g.setAttribute('lt',new THREE.Float32BufferAttribute(o.T,2));
-    if(key==='s'){const e=new Uint8Array(o.P.length/3*4).fill(255);for(let i=0;i<o.E.length;i+=3)for(let j=0;j<4;j++){const k=FACES[3].c[j],q=(o.E[i]+j)*4,m=o.E[i+1],v=o.E[i+2];e[q]=m&1&&!k[0]?0:v;e[q+1]=m&2&&k[0]?0:v;e[q+2]=m&4&&!k[2]?0:v;e[q+3]=m&8&&k[2]?0:v}
-      g.setAttribute('ed',new THREE.BufferAttribute(e,4,true))}
     g.setIndex(o.X);
     const mesh=new THREE.Mesh(g,m);mesh.position.set(cx*CS,0,cz*CS);
     if(key==='w')mesh.renderOrder=1;
@@ -4519,7 +4517,7 @@ async function joinMP(){
     try{r=await p2pJoin(code)}catch(e){const have=await store.meta('m-'+code).catch(()=>null);selW=have?'m-'+code:selW;await drawWorlds();$('mpst').textContent='No se pudo conectar. Revisa tu internet y vuelve a intentarlo.'+(have?' Mientras tanto puedes abrir tu copia guardada con «Abrir sin amigos».':'');$('bJoin').disabled=false;return}}
   await closeWorld();
   const id='m-'+code,m=$('mpC').checked?'creative':'survival';
-  let w=await loadWorld(id);if(!w)w=newW({id,name:code,seed:codeHash(code)%100000,mode:m,kind:'mp',code});if(w.gen===3)w.gen=4;
+  try{await store.backup(id)}catch(e){}let w=await loadWorld(id);if(!w)w=newW({id,name:code,seed:codeHash(code)%100000,mode:m,kind:'mp',code});if(w.gen===3)w.gen=4;
   w.mode=m;if(!w.cl)w.cl=[new Map(),new Map(),new Map()];
   W=w;let clock=0,dg=0;
   w.cl.forEach((E,d)=>E.forEach((cm,k)=>cm.forEach((c,li)=>{if(c>clock)clock=c;dg^=edH(d,k,li,W.ed[d].get(k).get(li),c)})));
@@ -4640,7 +4638,8 @@ const screens=['menu','pause','dead','craft','furn','chest','chat','altar','trad
 function show(id){screens.forEach(s=>$(s).hidden=s!==id);if(id==='pause')drawSave();$('hud').hidden=id==='menu';document.body.classList.toggle('ovl',!!id)}
 const SPLASH=['Haz tu primera mesa con 4 tablones y ponla en el suelo.','Los aldeanos cambian trigo, carbón y hierro por ámbar.','Abre el mapa con M: marca aldeas, torres y minas cercanas.','El hinchón avisa antes de reventar: aléjate.','Una antorcha enciende el barril explosivo. Corre.','Con dos vacas y un poco de trigo empieza una granja.','El hacha corta madera, la pala cava tierra y el pico rompe piedra.','En las minas abandonadas hay cofres; trae antorchas.','El altar rúnico graba runas en tus herramientas.','Dormir en una cama guarda tu punto de regreso.','El portal al Inframundo se fabrica con adoquín, carbón y un diamante.','Rompe los nidos de criaturas para que dejen de salir.','En el mapa, los signos de pregunta son lugares por descubrir.','El faro se ve de lejos: casi siempre tiene un cofre arriba.','El mercader viajero cambia oro por ámbar en su campamento.','En multijugador el mapa se guarda solo en el navegador de cada jugador.'];
 function scr(id){['scrMain','scrSP','scrNew','scrEdit','scrProf','scrMP','scrOpt','scrKeys'].forEach(s=>$(s).hidden=s!==id);if(id==='scrSP'||id==='scrMP')drawWorlds();$('logoW').classList.toggle('sm',id!=='scrMain');if(id==='scrMain'){$('splash').textContent=SPLASH[Math.random()*SPLASH.length|0];drawGo()}}
-async function drawGo(){let L=[];try{L=await store.list()}catch(e){}L=L.map(m=>({id:m.id,...cleanMeta(m)})).sort((a,b)=>b.played-a.played);const w=L[0];$('bGo').hidden=!w;$('bSP').classList.toggle('sec',!!w);if(w){const am=w.kind==='mp';$('bGoN').textContent=(am?'Con amigos: ':'')+w.name+' · '+(w.mode==='creative'?'Creativo':'Supervivencia');$('bGo').onclick=()=>{selW=w.id;if(!am){playWorld(w.id);return}$('code').value=w.code;(w.mode==='creative'?$('mpC'):$('mpS')).checked=true;scr('scrMP');mpStatus();if(!$('bJoin').disabled)joinMP()}}}
+const storeMsg=()=>store.slow?'Buscando tus mundos guardados…':'Este navegador no está dejando guardar. Recarga la página; si sigue igual, exporta tu mundo antes de cerrarla.';
+async function drawGo(){let L=[];try{L=await store.list();$('goWarn').hidden=store.safe;$('goWarn').textContent=storeMsg()}catch(e){}L=L.map(m=>({id:m.id,...cleanMeta(m)})).sort((a,b)=>b.played-a.played);const w=L[0];$('bGo').hidden=!w;$('bSP').classList.toggle('sec',!!w);if(w){const am=w.kind==='mp';$('bGoN').textContent=(am?'Con amigos: ':'')+w.name+' · '+(w.mode==='creative'?'Creativo':'Supervivencia');$('bGo').onclick=()=>{selW=w.id;if(!am){playWorld(w.id);return}$('code').value=w.code;(w.mode==='creative'?$('mpC'):$('mpS')).checked=true;scr('scrMP');mpStatus();if(!$('bJoin').disabled)joinMP()}}}
 let locked=false,everLocked=false,freeLook=false;
 // al cerrar una pantalla suena lo que cierras
 function cierra(){const c=curC||curF;if(curC&&isChest(get(c.x,c.y,c.z)))snd('cofreC',.7,en(c.x,c.y,c.z));else if(curF)snd('reja',.3,en(c.x,c.y,c.z),1.3);else if(state==='craft')ui('abre',.35,.85);else if(state==='map')ui('papel',.4,.9)}
@@ -4848,27 +4847,49 @@ W=newW({});
 function edPut(d,k,li,id,c){let m=W.ed[d].get(k);if(!m)W.ed[d].set(k,m=new Map());
   if(W.cl){let cm=W.cl[d].get(k);if(!cm)W.cl[d].set(k,cm=new Map());if(mp){if(cm.has(li))mp.dg^=edH(d,k,li,m.get(li),cm.get(li));mp.dg^=edH(d,k,li,id,c)}cm.set(li,c||1)}
   m.set(li,id);W.dc.add(d+'|'+k);W.dirty=true}
+// ---- guardado en este navegador (IndexedDB) ----
+// NO CAMBIAR NUNCA el nombre 'mundo-de-bloques', la versión 1 ni los almacenes 'worlds' y 'chunks': ahí están las partidas de todas
+// las versiones anteriores y cada versión nueva tiene que abrirlas tal cual. Lo nuevo se guarda dentro de ellos, con claves nuevas.
+const APPV='2.9';
 const store=(()=>{
-  const mem={w:new Map(),c:new Map()};let db=null;
-  const ready=new Promise(ok=>{let done=false;const fin=v=>{if(done)return;done=true;db=v;ok(!!v)};
-    try{const q=indexedDB.open('mundo-de-bloques',1);
-      q.onupgradeneeded=()=>{q.result.createObjectStore('worlds',{keyPath:'id'});q.result.createObjectStore('chunks')};
-      q.onsuccess=()=>{q.result.onversionchange=()=>q.result.close();fin(q.result)};q.onerror=()=>fin(null)}catch(e){fin(null)}
-    setTimeout(()=>fin(null),4000)});
-  const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+  const mem={w:new Map(),c:new Map()},BK='~copia|';let db=null,busy=null,tries=0,gave=false,merging=null;
+  const rq=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+  const end=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error)});
   const rg=id=>IDBKeyRange.bound(id+'|',id+'|\uffff');
-  return{ready,get safe(){return!!db},
-    async list(){await ready;return db?req(db.transaction('worlds').objectStore('worlds').getAll()):[...mem.w.values()]},
-    async meta(id){await ready;return db?req(db.transaction('worlds').objectStore('worlds').get(id)):mem.w.get(id)},
-    async chunks(id){await ready;return db?req(db.transaction('chunks').objectStore('chunks').getAll(rg(id))):[...mem.c].filter(([k])=>k.startsWith(id+'|')).map(e=>e[1])},
-    async put(m,cs){await ready;if(!db){mem.w.set(m.id,m);cs.forEach(c=>mem.c.set(m.id+'|'+c.d+'|'+c.k,c));return}
-      const t=db.transaction(['worlds','chunks'],'readwrite'),S=t.objectStore('chunks');t.objectStore('worlds').put(m);cs.forEach(c=>S.put(c,m.id+'|'+c.d+'|'+c.k));
-      return new Promise((ok,no)=>{t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error)})},
-    async del(id){await ready;if(!db){mem.w.delete(id);[...mem.c.keys()].filter(k=>k.startsWith(id+'|')).forEach(k=>mem.c.delete(k));return}
-      const t=db.transaction(['worlds','chunks'],'readwrite');t.objectStore('worlds').delete(id);t.objectStore('chunks').delete(rg(id));
-      return new Promise((ok,no)=>{t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error)})}};
+  // si el navegador corta la conexión (pasa en algunos teléfonos al volver a la página), se abre otra sola
+  const hook=v=>{v.onversionchange=()=>{v.close();if(db===v)db=null};v.onclose=()=>{if(db===v){db=null;open()}}};
+  // abrir sin dar nunca los mundos por perdidos: si tarda, el menú sale igual y se sigue esperando e intentando
+  function open(){return busy||(busy=new Promise(ok=>{let done=false;const fin=v=>{if(v){if(db&&db!==v){try{v.close()}catch(e){}}else if(!db){db=v;hook(v);merging=late(done)}}if(done)return;done=true;busy=null;ok(!!db)};
+    try{const q=indexedDB.open('mundo-de-bloques',1);q.onupgradeneeded=()=>{const d=q.result;if(!d.objectStoreNames.contains('worlds'))d.createObjectStore('worlds',{keyPath:'id'});if(!d.objectStoreNames.contains('chunks'))d.createObjectStore('chunks')};
+      q.onsuccess=()=>fin(q.result);q.onerror=()=>fin(null)}catch(e){fin(null)}
+    setTimeout(()=>fin(null),4500)}))}
+  function again(){if(db)return;if(++tries>8){gave=true;S.onLate&&S.onLate();return}setTimeout(()=>{if(!db)open().then(v=>{if(!v)again()})},1500+tries*1000)}
+  // lo que se guardó en la memoria mientras no había conexión pasa al navegador antes que cualquier otra cosa (es lo más nuevo),
+  // y si el guardado llegó tarde el menú se vuelve a dibujar con los mundos
+  async function late(ui){try{if(mem.w.size||mem.c.size){const t=db.transaction(['worlds','chunks'],'readwrite'),M=t.objectStore('worlds'),C=t.objectStore('chunks');
+      mem.w.forEach(m=>M.put(m));mem.c.forEach((c,k)=>C.put(c,k));await end(t);mem.w.clear();mem.c.clear()}}catch(e){}
+    merging=null;if(ui&&S.onLate)S.onLate()}
+  const ready=open().then(v=>{if(!v)again();return v});
+  const lost=e=>/InvalidState|Unknown|TransactionInactive|clos|lost/i.test(((e&&e.name)||'')+' '+((e&&e.message)||''));
+  async function run(f){await ready;for(let a=0;;a++){if(!db&&a)await open();if(merging)await merging;if(!db)return f(null);try{return await f(db)}catch(e){if(a||!lost(e))throw e;try{db.close()}catch(_){}db=null}}}
+  const S={ready,onLate:null,get safe(){return!!db},get slow(){return!db&&!gave},
+    list:()=>run(d=>d?rq(d.transaction('worlds').objectStore('worlds').getAll()):[...mem.w.values()]),
+    meta:id=>run(d=>d?rq(d.transaction('worlds').objectStore('worlds').get(id)):mem.w.get(id)),
+    chunks:id=>run(d=>d?rq(d.transaction('chunks').objectStore('chunks').getAll(rg(id))):[...mem.c].filter(([k])=>k.startsWith(id+'|')).map(e=>e[1])),
+    put:(m,cs)=>run(d=>{if(!d){mem.w.set(m.id,m);cs.forEach(c=>mem.c.set(m.id+'|'+c.d+'|'+c.k,c));return}
+      const t=d.transaction(['worlds','chunks'],'readwrite'),C=t.objectStore('chunks');t.objectStore('worlds').put(m);cs.forEach(c=>C.put(c,m.id+'|'+c.d+'|'+c.k));return end(t)}),
+    del:id=>run(d=>{if(!d){mem.w.delete(id);[...mem.c.keys()].filter(k=>k.startsWith(id+'|')).forEach(k=>mem.c.delete(k));return}
+      const t=d.transaction(['worlds','chunks'],'readwrite'),C=t.objectStore('chunks');t.objectStore('worlds').delete(id);C.delete(rg(id));C.delete(BK+id);return end(t)}),
+    // copia de seguridad: antes de abrir con esta versión un mundo que guardó otra, se copia tal como estaba (una por mundo: la última)
+    backup:id=>run(async d=>{if(!d)return false;const m=await rq(d.transaction('worlds').objectStore('worlds').get(id));if(!m||m.app===APPV)return false;
+      const cs=await rq(d.transaction('chunks').objectStore('chunks').getAll(rg(id))),t=d.transaction('chunks','readwrite');t.objectStore('chunks').put({m,cs,at:Date.now()},BK+id);await end(t);return true}),
+    getBackup:id=>run(d=>d?rq(d.transaction('chunks').objectStore('chunks').get(BK+id)):null),
+    restore:id=>run(async d=>{if(!d)return false;const b=await rq(d.transaction('chunks').objectStore('chunks').get(BK+id));if(!b||!b.m||!Array.isArray(b.cs))return false;
+      const t=d.transaction(['worlds','chunks'],'readwrite'),C=t.objectStore('chunks');C.delete(rg(id));t.objectStore('worlds').put({...b.m,id,played:Date.now()});
+      b.cs.forEach(c=>{if(c&&[0,1,2].includes(c.d)&&Number.isInteger(c.k))C.put(c,id+'|'+c.d+'|'+c.k)});await end(t);return true})};
+  return S;
 })();
-const METAK=['id','name','seed','mode','diff','gen','keep','kind','code','created','played','time','thumb','sp'];
+const METAK=['id','name','seed','mode','diff','gen','keep','kind','code','created','played','time','thumb','sp','app'];
 const metaOf=w=>{const m={};METAK.forEach(k=>m[k]=w[k]);return m};
 function packChunk(w,d,k){const m=w.ed[d].get(k),n=m.size,li=new([...m.keys()].some(l=>l>65535)?Uint32Array:Uint16Array)(n),id=new Uint8Array(n),c=w.cl?new Float64Array(n):null,cm=w.cl&&w.cl[d].get(k);let i=0;
   m.forEach((v,l)=>{li[i]=l;id[i]=v;if(c)c[i]=cm&&cm.get(l)||1;i++});return{d,k,li,id,c}}
@@ -4876,19 +4897,19 @@ function readChunk(w,q){if(!q||![0,1,2].includes(q.d)||!(q.k>=0&&q.k<NC*NC)||!q.
   for(let i=0;i<q.li.length;i++){const l=q.li[i],v=q.id[i];if(!(l>=0&&l<EK)||!(v===0||isBlock(v)))continue;m.set(l,v);cm.set(l,q.c&&q.c[i]>0?q.c[i]:1)}
   w.ed[q.d].set(q.k,m);if(w.cl)w.cl[q.d].set(q.k,cm)}
 const cleanMeta=m=>({name:cleanTxt(m.name,28)||'Mundo',seed:Number.isFinite(m.seed)?m.seed|0:1337,mode:m.mode==='creative'?'creative':'survival',diff:[0,1,2].includes(m.diff)?m.diff:1,gen:[1,2,3,4,5].includes(m.gen)?m.gen:2,keep:Array.isArray(m.keep)?m.keep.filter(Number.isSafeInteger):null,
-  kind:m.kind==='mp'?'mp':'sp',code:m.kind==='mp'?cleanCode(m.code):'',created:+m.created||Date.now(),played:+m.played||0,time:+m.time||0,thumb:typeof m.thumb==='string'&&/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(m.thumb)?m.thumb:'',sp:m.sp&&typeof m.sp==='object'?m.sp:null});
+  kind:m.kind==='mp'?'mp':'sp',code:m.kind==='mp'?cleanCode(m.code):'',created:+m.created||Date.now(),played:+m.played||0,time:+m.time||0,thumb:typeof m.thumb==='string'&&/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(m.thumb)?m.thumb:'',sp:m.sp&&typeof m.sp==='object'?m.sp:null,app:typeof m.app==='string'?m.app.slice(0,12):''});
 const cleanTxt=(v,n)=>(typeof v==='string'?v:'').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/g,'').trim().slice(0,n);
 async function loadWorld(id){
   try{const m=await store.meta(id);if(!m)return null;const w=newW({id,...cleanMeta(m)});if(w.kind==='mp')w.cl=[new Map(),new Map(),new Map()];
     (await store.chunks(id)).forEach(q=>readChunk(w,q));return w}catch(e){return null}}
-let saving=null,saveWarned=false,saveAt=0;
+let saving=null,saveWarned=0,saveAt=0;
 function save(){if(W)W.dirty=true}
 function writeWorld(){
   if(!W||!W.id||state==='menu'&&!W.dirty)return Promise.resolve();
-  const w=W;w.dirty=false;if(state!=='menu')w.sp=JSON.parse(JSON.stringify(spSnap()));w.played=Date.now();w.mode=mode;
+  const w=W;w.dirty=false;w.app=APPV;if(state!=='menu')w.sp=JSON.parse(JSON.stringify(spSnap()));w.played=Date.now();w.mode=mode;
   const dc=[...w.dc];w.dc.clear();const cs=dc.map(q=>{const [d,k]=q.split('|');return packChunk(w,+d,+k)});
   if(hot)try{hot.snapshot(snapshotData)}catch(e){}
-  return saving=store.put(metaOf(w),cs).then(()=>{savedAt=Date.now();flashSaved();return true},()=>{dc.forEach(q=>w.dc.add(q));w.dirty=true;if(!saveWarned){saveWarned=true;toast('No se pudo guardar: el navegador no tiene espacio o no lo permite.')}return false});
+  return saving=store.put(metaOf(w),cs).then(()=>{savedAt=Date.now();flashSaved();return true},()=>{dc.forEach(q=>w.dc.add(q));w.dirty=true;if(Date.now()-saveWarned>45000){saveWarned=Date.now();toast('No se pudo guardar. En la pausa usa «Descargar copia» para no perder nada.')}return false});
 }
 let savedT,savedAt=0;function flashSaved(){const e=$('saved');e.style.opacity=1;clearTimeout(savedT);savedT=setTimeout(()=>e.style.opacity=0,900)}
 setInterval(()=>{if(W&&W.dirty&&W.id&&state!=='menu')writeWorld()},5000);
@@ -4902,6 +4923,7 @@ function grabThumb(){const f=wantThumb;wantThumb=null;try{const c=document.creat
 async function closeWorld(){if(W&&W.id&&state!=='menu'){W.dirty=true;await writeWorld()}else if(saving)await saving}
 async function playWorld(id){
   $('travel').textContent='Cargando mundo…';$('travel').hidden=false;
+  try{await store.backup(id)}catch(e){}
   const w=await loadWorld(id);if(!w){$('travel').hidden=true;toast('No se pudo abrir ese mundo.');return}
   openWorld(w)}
 // un mundo guardado con la versión anterior recibe las construcciones y plantas nuevas donde todavía no has tocado nada
@@ -4982,8 +5004,9 @@ async function drawWorlds(){
       t.append(b,i);r.append(im,t);
       r.onclick=()=>{if(selW===w.id){kind==='sp'?playWorld(w.id):joinMP()}else{selW=w.id;if(kind==='mp'){$('code').value=w.code;(w.mode==='creative'?$('mpC'):$('mpS')).checked=true}drawWorlds()}};box.append(r)})}
   const cur=all.find(w=>w.id===selW);['wPlay','wEdit','wExp','wDel'].forEach(i=>$(i).disabled=!(cur&&cur.kind==='sp'));['mExp','mDel','mSolo'].forEach(i=>$(i).disabled=!(cur&&cur.kind==='mp'));
-  $('wWarn').hidden=store.safe;
+  $('wWarn').hidden=store.safe;$('wWarn').textContent=storeMsg();
 }
+store.onLate=()=>{drawGo();drawWorlds()};
 function askBox(txt,yes,fn){$('askT').textContent=txt;$('askY').textContent=yes;$('ask').hidden=false;$('askY').onclick=()=>{$('ask').hidden=true;fn()};$('askN').onclick=()=>$('ask').hidden=true}
 const delSel=()=>{const w=WL.find(q=>q.id===selW);if(w)askBox(`¿Borrar «${w.name}» para siempre?${w.kind==='mp'?' Solo se borra tu copia; la de tus amigos sigue.':''}`,'Borrar',async()=>{await store.del(w.id);selW=null;if(W.id===w.id)W.id=null;drawWorlds()})};
 let dlApi=null;if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>dlApi=d,()=>{});
@@ -4996,7 +5019,11 @@ const maxClock=w=>{let m=1;w.cl.forEach(E=>E.forEach(cm=>cm.forEach(c=>{if(c>m)m
 $('wNew').onclick=()=>{$('nName').value='Mundo '+(WL.filter(w=>w.kind==='sp').length+1);$('nSeed').value='';scr('scrNew')};
 $('wDel').onclick=$('mDel').onclick=delSel;
 $('wExp').onclick=$('mExp').onclick=()=>{const w=WL.find(q=>q.id===selW);if(w)download([w.id],w.name)};
-$('wEdit').onclick=()=>{const w=WL.find(q=>q.id===selW);if(!w)return;$('eName').value=w.name;$('eMode').value=w.mode;$('eDiff').value=w.diff;scr('scrEdit')};
+$('wEdit').onclick=()=>{const w=WL.find(q=>q.id===selW);if(!w)return;$('eName').value=w.name;$('eMode').value=w.mode;$('eDiff').value=w.diff;scr('scrEdit');
+  $('eBak').hidden=$('eBakT').hidden=true;store.getBackup(w.id).then(b=>{if(!b||!b.m||selW!==w.id)return;const f=new Date(b.at).toLocaleDateString('es',{day:'numeric',month:'long'});
+    $('eBakT').textContent=`Se guardó una copia de este mundo el ${f}, justo antes de abrirlo con una versión nueva del juego.`;$('eBakT').hidden=$('eBak').hidden=false}).catch(()=>{})};
+$('eBak').onclick=()=>{const w=WL.find(q=>q.id===selW);if(!w)return;askBox(`¿Volver «${w.name}» a como estaba antes de la actualización? Lo que hiciste después en ese mundo se pierde.`,'Volver',async()=>{
+  if(W&&W.id===w.id){W.dirty=false;W.id=null}const ok=await store.restore(w.id).catch(()=>false);scr('scrSP');note(ok?'Listo: el mundo volvió a como estaba antes de la actualización.':'No se pudo recuperar la copia.')})};
 $('eOk').onclick=async()=>{const m=await store.meta(selW);if(m){m.name=cleanTxt($('eName').value,28)||m.name;m.mode=$('eMode').value;m.diff=+$('eDiff').value;await store.put(m,[]);if(W.id===m.id){W.name=m.name;W.mode=mode=m.mode;W.diff=m.diff}}scr('scrSP')};
 const seedOf=s=>{s=s.trim();return!s?Math.floor(Math.random()*1e6):/^-?\d{1,9}$/.test(s)?parseInt(s,10):codeHash(s)%1000000};
 $('nOk').onclick=()=>{const w=newW({id:newId(),name:cleanTxt($('nName').value,28)||'Mundo',seed:seedOf($('nSeed').value),mode:$('nMode').value==='creative'?'creative':'survival',diff:+$('nDiff').value});
@@ -5022,7 +5049,7 @@ function loop(now){
     if(Math.abs(camera.fov-70)>.05){camera.fov=70;camera.updateProjectionMatrix()}
   }
   const run=state!=='menu'&&!(state==='pause'&&!mp);
-  updateSky(state==='pause'&&!mp?0:dt,eye);animTiles(dt);updateParts(dt);
+  updateSky(state==='pause'&&!mp?0:dt,eye);{const k=dim?1:.85,l=Math.max(0,lightDir.y)*sun.intensity,hi=hemi.intensity;SKYU.value.set((hemi.color.r*hi+sun.color.r*l)*k,(hemi.color.g*hi+sun.color.g*l)*k,(hemi.color.b*hi+sun.color.b*l)*k)}animTiles(dt);updateParts(dt);
   if(run){W.time+=dt;updateAnimals(dt);updateFurnaces(dt);updateMobs(dt);updateBoss(dt);updateFalling(dt);updateDrops(dt);updateFolk(dt);updatePrimed(dt);updateGrow(dt);updateGates(dt);updateDiscover(dt);updateFlow(dt);updateDecay(dt);crowd(dt)}else if(state==='menu'){updateAnimals(dt);updateFolk(dt)}
   updateRain(dt);updateMills(dt);updateSound(dt);updateMusic(dt);drawPreview(dt);
   updateAvatars(dt);mpTick(dt);if(state!=='menu')drawInfo(dt);

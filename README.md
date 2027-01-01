@@ -4,6 +4,8 @@ Juego sandbox de bloques en 3D, en primera o tercera persona, hecho con HTML y t
 
 Es un juego original: nombre, texturas, criaturas, sonidos, música, letra, logo e interfaz son propios y están hechos con código.
 
+La versión 2.9 cuida tus partidas en cada actualización: los mundos, la mochila, los cofres, tu posición y los mundos con amigos siguen igual al abrir una versión nueva. Antes de abrir un mundo con una versión nueva se guarda una copia, y en «Editar mundo» aparece «Volver a como estaba antes de actualizar» por si algo no te gusta. Si el navegador tarda en abrir el guardado, el menú lo dice y tus mundos aparecen solos en cuanto responde; lo que juegues mientras tanto también se guarda. Si el navegador corta la conexión con el guardado, el juego se vuelve a conectar solo. Además los bloques se ven con la luz clásica: cada cara tiene su brillo fijo (arriba la más clara, los costados más oscuros), sin bordes claros en las aristas, y hay dibujos nuevos para la grava, los minerales, el pasto y el corte de los troncos. Los dibujos siguen siendo propios.
+
 La versión 2.8 le da a todo un estilo de píxeles clásico: los bloques, el agua, la lava y las grietas se dibujan en 16×16 con pocos tonos; los objetos y las herramientas tienen dibujos nítidos de 16×16 con contorno, y las criaturas y los personajes tienen un píxel de piel por cada 1/16 de bloque, igual que los bloques. Todos los dibujos son nuevos y propios.
 
 La versión 2.7 trae música propia: cada mundo tiene su pieza, escrita nota por nota para este juego, y suena según dónde estés (el menú, el día, la noche, las cuevas, el Inframundo, el Confín y la pelea con el Wyrm).
