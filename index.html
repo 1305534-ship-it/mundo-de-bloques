@@ -7,6 +7,8 @@
 <meta name="claude:search" content="Un juego sandbox de bloques en 3D en primera o tercera persona, con un mundo casi infinito, modo creativo y modo supervivencia, multijugador con código de mundo, el Inframundo y el Confín, con un dragón jefe, el Wyrm de Ceniza. Barra de comida, armaduras, animales, hierba y flores. Minas cuevas en busca de carbón, hierro, oro, diamante e infernita, fabricas picos y espadas, y sobrevives a criaturas, con ciclo de día y noche, sombras y texturas pixel art. Estilo voxel, parecido a los juegos de construcción con cubos.">
 <style>
 /* letra propia de Mundo de bloques: palos de 2 píxeles, 8 píxeles por em; se ve nítida a 8, 16, 24, 32 y 40 px */
+/* «Bloques fina»: la misma letra con trazos de 1 píxel, para los datos en pantalla; nítida a 16 y 24 px */
+@font-face{font-family:'Bloques fina';src:url(data:font/woff2;base64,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) format('woff2');font-display:block}
 @font-face{font-family:Bloques;src:url(data:font/woff2;base64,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) format('woff2');font-weight:100 900;font-display:block}
 
 :root{color-scheme:dark;--ink:#121a24;--pan:#1a2532;--pan2:#243244;--lin:#3b4f66;--txt:#f3ead6;--dim:#b4c0cc;--am:#f2b441;--am2:#c9812a;--ok:#8fce7a;--cut:polygon(6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px),0 6px,3px 6px,3px 3px,6px 3px)}
@@ -22,7 +24,7 @@ canvas#c{display:block;width:100vw;height:100vh}
 #bowB{left:50%;top:calc(50% + 16px);width:44px;height:5px;margin-left:-22px;background:rgba(0,0,0,.55);border:1px solid #000}#bowB b{display:block;height:100%;width:0;background:#fff}
 #cross:before,#cross:after{content:"";position:absolute;background:#fff}
 #cross:before{left:9px;top:0;width:2px;height:20px}#cross:after{top:9px;left:0;height:2px;width:20px}
-#info{left:12px;top:10px;font-size:16px;line-height:24px;text-shadow:2px 2px 0 rgba(0,0,0,.4);padding:7px 14px 8px;background:rgba(14,20,28,.72);border-left:3px solid var(--am);font-variant-numeric:tabular-nums}#info b{display:block;font-size:24px;line-height:32px;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.55);white-space:nowrap}#info span{color:var(--txt)}#scrOpt .wide{grid-column:1/-1;margin:2px 0 6px}
+#info{left:6px;top:4px;font-family:'Bloques fina',Bloques,monospace;font-size:16px;line-height:20px;color:#fff;text-shadow:2px 2px 0 #3e3e3e;white-space:pre;background:none;border:0;padding:0}#info b,#info span{display:block;font:inherit;color:inherit;text-shadow:inherit;white-space:pre}#info span:empty{display:none}@media(min-width:1400px) and (min-height:900px){#info{left:9px;top:6px;font-size:24px;line-height:31px;text-shadow:3px 3px 0 #3e3e3e}}#scrOpt .wide{grid-column:1/-1;margin:2px 0 6px}
 #players{right:12px;top:10px;font-size:16px;text-align:right;background:rgba(18,26,36,.6);border-right:3px solid var(--am);padding:6px 12px}
 #players:empty{display:none}
 #players b{display:block;font-size:16px;color:var(--am)}
@@ -134,7 +136,7 @@ input[type=radio]{width:20px;height:20px;accent-color:var(--am)}
 @media(max-width:620px){.two{grid-template-columns:1fr}}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:var(--ink);font-size:24px;z-index:9}
 #travel{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(#6a2bb0,#1a0630);font-size:24px;z-index:8;text-shadow:2px 2px #000}
-@media(max-width:600px){#info{top:60px;font-size:12px;padding:4px 9px}#info b{font-size:16px}#cGrid{grid-template-columns:repeat(9,minmax(0,30px))!important}.s{width:30px;height:30px}.s canvas{width:24px;height:24px}.s i{display:none}#stats{bottom:54px;width:330px;height:31px}#xp{bottom:46px;width:330px}#xp b{right:0;top:-46px}#name{bottom:96px}#bar{gap:2px}#bar .s{width:32px;height:32px}#cMain{grid-template-columns:auto 1fr}#rBox{grid-column:1/-1}#rRow{grid-template-columns:1fr}#rGrid{height:140px}#gL{grid-template-columns:1fr}.grid{grid-template-columns:repeat(10,minmax(0,30px))}}
+@media(max-width:600px){#info{top:60px}#cGrid{grid-template-columns:repeat(9,minmax(0,30px))!important}.s{width:30px;height:30px}.s canvas{width:24px;height:24px}.s i{display:none}#stats{bottom:54px;width:330px;height:31px}#xp{bottom:46px;width:330px}#xp b{right:0;top:-46px}#name{bottom:96px}#bar{gap:2px}#bar .s{width:32px;height:32px}#cMain{grid-template-columns:auto 1fr}#rBox{grid-column:1/-1}#rRow{grid-template-columns:1fr}#rGrid{height:140px}#gL{grid-template-columns:1fr}.grid{grid-template-columns:repeat(10,minmax(0,30px))}}
 @media(max-height:480px){#stats{bottom:54px;width:330px;height:31px}#xp{bottom:46px;width:330px}#xp b{right:0;top:-46px}#name{bottom:96px}#bar{gap:2px}#bar .s{width:32px;height:32px}#bar .s canvas{width:24px;height:24px}.panel{padding:10px 14px}h2{font-size:16px;margin-bottom:6px}#pView{height:120px;width:78px}#rGrid,#rInfo{height:120px}#logoW{margin-bottom:8px}#splash{min-height:0}#scrMain{gap:6px}#scrMain button{min-height:38px;padding:4px 18px}#stick{width:104px;height:104px;bottom:14px}#tJ{bottom:14px}#tS{bottom:14px}#tU{bottom:92px}#menu{padding:8px 24px 26px}}
 .ovl .tc,.ovl #bInv,.ovl #bar,.ovl #stats,.ovl #xp{display:none!important}
 #scrOpt{max-width:640px;grid-template-columns:1fr 1fr;gap:10px 18px}#scrOpt h2,#scrOpt button{grid-column:1/-1}#scrOpt label{width:100%;align-content:start}#scrOpt label:has(output){display:block}#scrOpt input{display:block;width:100%;margin-top:4px}
@@ -225,7 +227,7 @@ input[type=radio]{width:20px;height:20px;accent-color:var(--am)}
     <h2>Opciones</h2>
     <label>Gráficos<select id="oGfx"><option value="2">Detallados: nubes 3D</option><option value="1">Rápidos: más fps</option></select></label>
     <label>Distancia de visión<select id="oDist"><option value="4">Corta: 4 chunks</option><option value="7">Normal: 7 chunks</option><option value="10">Lejana: 10 chunks</option></select></label>
-    <label>Datos en pantalla<select id="oInfo"><option value="1">Posición</option><option value="2">Posición y fps</option><option value="0">Nada</option></select></label>
+    <label>Datos en pantalla<select id="oInfo"><option value="1">Coordenadas</option><option value="2">Todos los datos</option><option value="0">Nada</option></select></label>
     <label>Campo de visión: <output id="oFovV"></output><input id="oFov" type="range" min="55" max="100"></label>
     <label>Sensibilidad del ratón: <output id="oSensV"></output><input id="oSens" type="range" min="20" max="200"></label>
     <label>Sonidos: <output id="oVolV"></output><input id="oVol" type="range" min="0" max="100"></label>
@@ -247,7 +249,7 @@ input[type=radio]{width:20px;height:20px;accent-color:var(--am)}
       <span><b>Shift</b></span><span>agacharse (no te caes de los bordes) o bajar en el agua</span>
       <span><b>E</b></span><span>mochila, armadura y fabricar</span>
       <span><b>M</b></span><span>mapa</span>
-      <span><b>F3</b></span><span>mostrar posición, posición y fps, o nada</span>
+      <span><b>F3</b></span><span>coordenadas, todos los datos o nada</span>
       <span><b>Q</b></span><span>tirar uno (Ctrl + Q, todo)</span>
       <span><b>F</b></span><span>volar (creativo, Shift baja)</span>
       <span><b>V o F5</b></span><span>cambiar cámara</span>
@@ -260,7 +262,7 @@ input[type=radio]{width:20px;height:20px;accent-color:var(--am)}
     <button class="sec" data-back>Volver</button>
   </div>
 </div>
-<div id="ver">Mundo de bloques 2.9</div><div id="cred">Juego original · three.js</div>
+<div id="ver">Mundo de bloques 3.0</div><div id="cred">Juego original · three.js</div>
 </div>
 
 <div id="mNote" hidden></div>
@@ -367,7 +369,7 @@ const AIR=0,GRASS=1,DIRT=2,STONE=3,COBBLE=4,LOG=5,PLANKS=6,LEAVES=7,SAND=8,GLASS
   SLAB=102,SLAB_S=103,STAIR=104,STAIR_S=108,SHELF=112,LAMP=113,WEB=114,SBRICK=115,PUMPKIN=116,GRAVEL=117,BARREL=118,ALTAR=119,MUSH=120,TEJA=121,SAPLING=122,RAIL=123,
   NEST=124,TESELA=125,CSTONE=126,SBRICK_C=127,SBRICK_M=128,LILY=129,REED=130,CAP=131,STEM=132,BONEB=133,LONA=134,LONA_R=135,FIRE=136,BELL=137,LAVANDA=138,EMBERM=139,HOTROCK=140,ASHB=141,BASALT=142,ASH=143,GRATE=144,
   PALEB=145,PALEC=146,MOONLAMP=147,MOONF=148,MOONM=149,STAIR_T=150,STAIR_A=154,STAIR_P=158,STAIR_C=162,SLAB_T=166,SLAB_A=167,SLAB_P=168,SLAB_C=169;
-const isChest=id=>id>=47&&id<=50,isBed=id=>id>=51&&id<=58,BED_D=[[1,0],[-1,0],[0,1],[0,-1]];
+const isChest=id=>id>=47&&id<=50||id===TONEL,isBed=id=>id>=51&&id<=58,BED_D=[[1,0],[-1,0],[0,1],[0,-1]];
 const isFurn=id=>id>=39&&id<=46,furnOn=id=>id<43?id+4:id,furnOff=id=>id>=43?id-4:id;
 const COAL=300,IRON=301,GOLD=302,DIAMOND=303,INF=304,STICK=305,APPLE=306,RAW=307,COOKED=308,LEATHER=309,WOOL=315,STRING=316,BOW=317,ARROW=318,FEATHER=319,
   AMBER=350,WHEAT_I=351,SEEDS=352,BREAD=353,POWDER=354,BONE=355,ABONO=356,BUCKET=357,WATERB=358,LAVAB=359,TOME=360,GAPPLE=361,STEW=362,FISH=363,FISHC=364,AXE=i=>370+i,SHOV=i=>375+i,HOE=i=>380+i;
@@ -375,6 +377,8 @@ const T={grassTop:0,grassSide:1,dirt:2,stone:3,cobble:4,logSide:5,logTop:6,plank
   coalOre:20,ironOre:21,goldOre:22,diamondOre:23,ironBlock:24,goldBlock:25,diamondBlock:26,ignea:27,lava:28,brasa:29,infOre:30,infBlock:31,portal:32,igneoBrick:33,ofrenda:34,egg:35,tallgrass:36,flowerR:37,flowerY:38,birchSide:39,birchTop:40,birchLeaves:41,torch:42,furnSide:43,furnFront:44,furnOn:45,furnTop:46,chestSide:47,chestFront:48,chestTop:49,bedHead:50,bedFoot:51,bedSide:52,bedItem:53,pale:54,oscura:55,endPortal:56,mesaTop:57,mesaSide:58,sstone:59,sstoneTop:60,cactus:61,cactusTop:62,deadbush:63,snow:64,snowSide:65,ice:66,pineSide:67,pineTop:68,pineLeaves:69,plumSide:70,plumTop:71,plumLeaves:72,mossy:73,path:74,pathSide:75,farm:76,hay:77,hayTop:78,ladder:79,doorTop:80,doorBot:81,doorItem:82,shelf:83,lamp:84,web:85,sbrick:86,pump:87,pumpTop:88,gravel:89,barrel:90,barrelTop:91,altar:92,altarTop:93,mush:94,teja:95,sapling:96,rail:97,wheat0:98,
   nido:14,tesela:15,cstone:102,sbrickC:103,sbrickM:104,lily:105,reed:106,capT:107,stemT:108,boneS:109,boneT:110,lona:111,lonaR:112,flame:113,flowerB:114,flowerP:115,hongoB:116,candente:117,ladC:118,basS:119,basT:120,ceniza:121,reja:122,palB:123,palC:124,farolL:125,florL:126,musgoL:127,
   grassB:128,grassC:129,grassFr:130,dirtB:131,stoneB:132,sandB:133,leavesB:134,waterF:135,lavaF:136,waterB:137,waterC:138,waterD:139,lavaB:140,lavaC:141,lavaD:142,deep:143,deepCoal:144,deepIron:145,deepGold:146,deepDiam:147};
+// fichas de los bloques de la 3.0
+Object.assign(T,{planksB:148,planksP:149,planksC:150,lisa:151,lisaL:152,sbrickT:153,granito:154,granitoP:155,diorita:156,dioritaP:157,andesita:158,andesitaP:159,deepCob:160,deepBrk:161,deepTile:162,deepPol:163,sstoneCut:164,arcilla:165,terracota:166,carbonB:167,melonS:168,melonT:169,yunqueS:170,yunqueT:171,yunqueI:172,maceta:173,macetaT:174,tonelS:175,tonelT:176,compostS:177,compostT:178,calderoS:179,calderoT:180,cartS:181,cartT:182,fleS:183,fleT:184,herS:185,herT:186,telarS:187,telarT:188,musgo:189,tierraG:190,podzolT:191,podzolS:192,helecho:193,orquidea:194,margarita:195,aciano:196,tulipan:197,lirio:198,champi:199,piedraN:200,piedraNT:201,pnBrk:202,igneoR:203,hieloC:204,lana0:205,lana1:206,lana2:207,lana3:208,lana4:209,lana5:210,lana6:211,lana7:212,lana8:213,lana9:214,lana10:215,lana11:216,lana12:217,lana13:218,lana14:219,lana15:220,terra0:221,terra1:222,terra2:223,terra3:224,terra4:225,terra5:226,terra6:227,terra7:228,arenaR:229,areniscaR:230,areniscaRT:231,ambarB:232,pnPol:233,micelioT:234,micelioS:235,calderoI:236});
 const BL=[
   {name:'Aire'},
   {name:'Pasto',top:T.grassTop,side:T.grassSide,bot:T.dirt,solid:1,opaque:1,hard:.9,drop:DIRT},
@@ -427,7 +431,7 @@ BL.push({name:'Piedra pálida',all:T.pale,solid:1,opaque:1,hard:3,tier:1},{name:
 const px16=a=>a.map(v=>v/16),DBOX=[[0,0,0,3,16,16],[13,0,0,16,16,16],[0,0,0,16,16,3],[0,0,13,16,16,16]].map(px16);
 const LBOX=[[0,0,0,2,16,16],[14,0,0,16,16,16],[0,0,0,16,16,2],[0,0,14,16,16,16]].map(px16);
 const STBOX=[[8,8,0,16,16,16],[0,8,0,8,16,16],[0,8,8,16,16,16],[0,8,0,16,16,8]].map(px16);
-const fenceTo=id=>{const b=BL[id];return id===FENCE||b.opaque&&b.solid||b.door};
+const fenceTo=id=>{const b=BL[id];return isFenceB(id)||b.opaque&&b.solid||b.door};
 const fenceBoxes=(x,y,z)=>{const o=[px16([6,0,6,10,16,10])];
   if(fenceTo(get(x-1,y,z)))o.push(px16([0,6,7,6,9,9]),px16([0,12,7,6,15,9]));if(fenceTo(get(x+1,y,z)))o.push(px16([10,6,7,16,9,9]),px16([10,12,7,16,15,9]));
   if(fenceTo(get(x,y,z-1)))o.push(px16([7,6,0,9,9,6]),px16([7,12,0,9,15,6]));if(fenceTo(get(x,y,z+1)))o.push(px16([7,6,10,9,9,16]),px16([7,12,10,9,15,16]));return o};
@@ -465,7 +469,7 @@ BL.push({name:'Librero',top:T.planks,bot:T.planks,side:T.shelf,solid:1,opaque:1,
   {name:'Brote',all:T.sapling,plant:1,sapling:1,hard:0},
   {name:'Riel viejo',all:T.rail,flat:1,hard:.4,boxes:[px16([0,0,0,16,1,16])]});
 // ---- piezas de las construcciones y de los otros mundos ----
-const link=id=>id===GRATE||BL[id].opaque&&BL[id].solid;
+const link=id=>id===GRATE||id===PANEL||isWall(id)||BL[id].opaque&&BL[id].solid;
 const grateBoxes=(x,y,z)=>{const a=link(get(x-1,y,z)),b=link(get(x+1,y,z)),d=link(get(x,y,z-1)),e=link(get(x,y,z+1)),n=!(a||b||d||e),o=[];
   if(a||b||n)o.push(px16([a||n?0:7,0,7,b||n?16:9,16,9]));if(d||e||n)o.push(px16([7,0,d||n?0:7,9,16,e||n?16:9]));return o};
 BL.push({name:'Nido de criaturas',all:T.nido,solid:1,opaque:1,hard:3,wood:1,drop:AIR,nest:1,tipo:'Saca criaturas cuando te acercas; rómpelo para callarlo'},
@@ -508,8 +512,75 @@ BL.push({name:'Roca profunda',all:T.deep,solid:1,opaque:1,hard:3.6,tier:1},
   {name:'Hierro en roca profunda',all:T.deepIron,solid:1,opaque:1,hard:4.8,tier:2,drop:IRON_ORE},
   {name:'Oro en roca profunda',all:T.deepGold,solid:1,opaque:1,hard:4.8,tier:3,drop:GOLD_ORE},
   {name:'Diamante en roca profunda',all:T.deepDiam,solid:1,opaque:1,hard:5.2,tier:3,drop:DIAMOND});
+// ---- 3.0: bloques de construcción, de aldea y de colores ----
+// del 191 al 255 los puede poner el mundo al generarse; del 256 en adelante solo se fabrican o se toman del catálogo
+const PLANKS_B=191,PLANKS_P=192,PLANKS_C=193,SLAB_B=194,SLAB_PI=195,SLAB_CI=196,FENCE_B=197,FENCE_P=198,FENCE_C=199,
+  LISA=200,SLAB_L=201,SBRICK_T=202,GRANITO=203,GRANITO_P=204,DIORITA=205,DIORITA_P=206,ANDESITA=207,ANDESITA_P=208,
+  DEEP_COB=209,DEEP_BRK=210,DEEP_TILE=211,DEEP_POL=212,SLAB_COB=213,STAIR_SB=214,SLAB_BR=218,STAIR_BR=219,
+  WALL_C=223,WALL_M=224,WALL_S=225,SSTONE_L=226,SSTONE_CUT=227,ARCILLA=228,TERRACOTA=229,COAL_B=230,MELON=231,YUNQUE=232,
+  MACETA=233,PANEL=234,TONEL=235,COMPOST=236,CALDERO=237,MESA_CART=238,MESA_FLE=239,MESA_HER=240,TELAR=241,
+  MUSGO=242,TIERRA_G=243,PODZOL=244,HELECHO=245,ORQUIDEA=246,MARGARITA=247,ACIANO=248,TULIPAN=249,LIRIO=250,CHAMPI=251,
+  PIEDRA_N=252,PN_BRK=253,IGNEO_R=254,HIELO_C=255,
+  LANA0=256,TERRA0=272,ALFOMBRA0=280,ARENA_R=288,ARENISCA_R=289,AMBAR_B=290,PN_POL=291,MICELIO=292,STAIR_PI=293,MELON_S=385;
+const isWall=id=>id>=WALL_C&&id<=WALL_S,isFenceB=id=>id===FENCE||id>=FENCE_B&&id<=FENCE_C;
+// muros: poste al medio y brazos hacia lo que tocan; en línea recta y sin nada encima, solo el tramo
+const wallTo=id=>{const b=BL[id];return isWall(id)||id===GRATE||id===PANEL||b.opaque&&b.solid};
+const wallBoxes=(x,y,z)=>{const a=wallTo(get(x-1,y,z)),b=wallTo(get(x+1,y,z)),d=wallTo(get(x,y,z-1)),e=wallTo(get(x,y,z+1)),o=[];
+  if(a&&b&&!d&&!e||d&&e&&!a&&!b){o.push(px16(a?[0,0,5,16,14,11]:[5,0,0,11,14,16]));if(BL[get(x,y+1,z)].solid)o.push(px16([4,0,4,12,16,12]));return o}
+  o.push(px16([4,0,4,12,16,12]));if(a)o.push(px16([0,0,5,4,14,11]));if(b)o.push(px16([12,0,5,16,14,11]));if(d)o.push(px16([5,0,0,11,14,4]));if(e)o.push(px16([5,0,12,11,14,16]));return o};
+// colores: nombre, color y con qué se tiñe (4 de lana blanca o de terracota y lo de la lista dan 4)
+const LANAS=[['blanca','e9ebea',[]],['gris clara','a09f99',[MARGARITA]],['gris','4c5054',[GRAVEL]],['negra','1e1e22',[COAL]],['café','74492c',[CHAMPI]],['roja','a42a26',[FLOWER_R]],
+  ['naranja','e8761e',[TULIPAN]],['amarilla','f4c634',[FLOWER_Y]],['lima','78bc26',[LEAVES]],['verde','566c1e',[CACTUS]],['cian','188c92',[ACIANO,CACTUS]],['celeste','4aaad8',[ORQUIDEA]],
+  ['azul','3438a0',[ACIANO]],['morada','7a2caa',[LAVANDA]],['magenta','be46b4',[LAVANDA,FLOWER_R]],['rosa','ee90ac',[PLUM_LEAVES]]];
+const TERRAS=[['blanca','d2b4a2',[LIRIO]],['roja','903c2e',[FLOWER_R]],['naranja','a25426',[TULIPAN]],['amarilla','ba8624',[FLOWER_Y]],['verde','4c542a',[CACTUS]],['azul','4a3c5a',[ACIANO]],['café','4e3424',[CHAMPI]],['negra','261812',[COAL]]];
+const ALF=[['blanca',0],['roja',5],['naranja',6],['amarilla',7],['verde',9],['azul',12],['morada',13],['negra',3]];
+{const S=o=>({solid:1,opaque:1,...o}),SL=px16([0,0,0,16,8,16]),FN=o=>({solid:1,hard:1.6,boxes:fenceBoxes,tall:1.5,wood:1,...o}),WB=o=>({solid:1,hard:2.6,tier:1,boxes:wallBoxes,tall:1.5,...o}),
+  stairs=(name,all,o,drop)=>STBOX.forEach((b,i)=>BL.push({name,all,solid:1,stair:1,boxes:[SL,b],drop,hide:i>0?1:0,...o}));
+BL.push(S({name:'Tablones de abedul',all:T.planksB,hard:1.4,wood:1}),S({name:'Tablones de pino',all:T.planksP,hard:1.4,wood:1}),S({name:'Tablones de ciruelo',all:T.planksC,hard:1.4,wood:1}),
+  {name:'Losa de abedul',all:T.planksB,solid:1,hard:1.2,wood:1,boxes:[SL]},{name:'Losa de pino',all:T.planksP,solid:1,hard:1.2,wood:1,boxes:[SL]},{name:'Losa de ciruelo',all:T.planksC,solid:1,hard:1.2,wood:1,boxes:[SL]},
+  FN({name:'Cerca de abedul',all:T.planksB}),FN({name:'Cerca de pino',all:T.planksP}),FN({name:'Cerca de ciruelo',all:T.planksC}),
+  S({name:'Piedra lisa',all:T.lisa,hard:2.4,tier:1}),{name:'Losa de piedra lisa',top:T.lisa,bot:T.lisa,side:T.lisaL,solid:1,hard:2.2,tier:1,boxes:[SL]},
+  S({name:'Ladrillo de piedra cincelado',all:T.sbrickT,hard:2.6,tier:1}),
+  S({name:'Granito',all:T.granito,hard:2.4,tier:1}),S({name:'Granito pulido',all:T.granitoP,hard:2.4,tier:1}),
+  S({name:'Diorita',all:T.diorita,hard:2.4,tier:1}),S({name:'Diorita pulida',all:T.dioritaP,hard:2.4,tier:1}),
+  S({name:'Andesita',all:T.andesita,hard:2.4,tier:1}),S({name:'Andesita pulida',all:T.andesitaP,hard:2.4,tier:1}),
+  S({name:'Roca profunda picada',all:T.deepCob,hard:3.4,tier:1}),S({name:'Ladrillo de roca profunda',all:T.deepBrk,hard:3.4,tier:1}),
+  S({name:'Baldosa de roca profunda',all:T.deepTile,hard:3.4,tier:1}),S({name:'Roca profunda pulida',all:T.deepPol,hard:3.4,tier:1}),
+  {name:'Losa de adoquín',all:T.cobble,solid:1,hard:2.2,tier:1,boxes:[SL]});
+stairs('Escalones de ladrillo de piedra',T.sbrick,{hard:2.4,tier:1},STAIR_SB);
+BL.push({name:'Losa de ladrillos',all:T.brick,solid:1,hard:2.4,tier:1,boxes:[SL]});
+stairs('Escalones de ladrillos',T.brick,{hard:2.6,tier:1},STAIR_BR);
+BL.push(WB({name:'Muro de adoquín',all:T.cobble}),WB({name:'Muro de adoquín musgoso',all:T.mossy}),WB({name:'Muro de ladrillo de piedra',all:T.sbrick}),
+  S({name:'Arenisca lisa',all:T.sstoneTop,hard:2,tier:1}),S({name:'Arenisca cortada',top:T.sstoneTop,bot:T.sstoneTop,side:T.sstoneCut,hard:2,tier:1}),
+  S({name:'Arcilla',all:T.arcilla,hard:.7,dig:1}),S({name:'Terracota',all:T.terracota,hard:1.6,tier:1}),S({name:'Bloque de carbón',all:T.carbonB,hard:3,tier:1}),
+  S({name:'Sandía',top:T.melonT,bot:T.melonT,side:T.melonS,hard:1,wood:1}),
+  {name:'Yunque',top:T.yunqueT,bot:T.yunqueS,side:T.yunqueS,ico:T.yunqueI,flat:1,solid:1,hard:4,tier:1,boxes:[[2,0,2,14,4,14],[4,4,4,12,5,12],[6,5,5,10,10,11],[0,10,3,16,16,13]].map(px16),tipo:'Clic derecho: repara y mejora herramientas'},
+  {name:'Maceta',top:T.macetaT,bot:T.maceta,side:T.maceta,ico:T.maceta,flat:1,solid:1,hard:.3,boxes:[px16([4,0,4,12,7,12])]},
+  {name:'Panel de vidrio',all:T.glass,flat:1,solid:1,hard:.4,drop:AIR,boxes:grateBoxes},
+  S({name:'Tonel',top:T.tonelT,bot:T.tonelT,side:T.tonelS,hard:2.5,wood:1,tipo:'Guarda cosas, como un cofre'}),
+  S({name:'Compostador',top:T.compostT,bot:T.planks,side:T.compostS,hard:1.5,wood:1,tipo:'Echa plantas y semillas: con el tiempo da abono'}),
+  {name:'Caldero',top:T.calderoT,bot:T.calderoT,side:T.calderoS,ico:T.calderoI,flat:1,solid:1,hard:3,tier:1,boxes:[[0,3,0,16,16,2],[0,3,14,16,16,16],[0,3,2,2,16,14],[14,3,2,16,16,14],[2,3,2,14,5,14],[0,0,0,4,3,4],[12,0,0,16,3,4],[0,0,12,4,3,16],[12,0,12,16,3,16]].map(px16)},
+  S({name:'Mesa de cartografía',top:T.cartT,bot:T.planks,side:T.cartS,hard:2.5,wood:1,tipo:'Clic derecho: abre el mapa'}),
+  S({name:'Mesa de flechas',top:T.fleT,bot:T.planks,side:T.fleS,hard:2.5,wood:1}),
+  S({name:'Mesa de herrería',top:T.herT,bot:T.planks,side:T.herS,hard:2.5,wood:1,tipo:'Clic derecho: repara y mejora herramientas'}),
+  S({name:'Telar',top:T.telarT,bot:T.planks,side:T.telarS,hard:2.5,wood:1,tipo:'Clic derecho: mesa de trabajo para teñir'}),
+  S({name:'Bloque de musgo',all:T.musgo,hard:.5,dig:1}),S({name:'Tierra gruesa',all:T.tierraG,hard:.7,dig:1}),
+  S({name:'Podsol',top:T.podzolT,bot:T.dirt,side:T.podzolS,hard:.7,dig:1,drop:DIRT}),
+  {name:'Helecho',all:T.helecho,plant:1,hard:0,drop:AIR,tint:1},
+  {name:'Orquídea azul',all:T.orquidea,plant:1,hard:0},{name:'Margarita',all:T.margarita,plant:1,hard:0},{name:'Aciano',all:T.aciano,plant:1,hard:0},
+  {name:'Tulipán naranja',all:T.tulipan,plant:1,hard:0},{name:'Lirio de los valles',all:T.lirio,plant:1,hard:0},{name:'Champiñón',all:T.champi,plant:1,hard:0},
+  S({name:'Piedra negra',top:T.piedraNT,bot:T.piedraNT,side:T.piedraN,hard:2.6,tier:1}),S({name:'Ladrillo de piedra negra',all:T.pnBrk,hard:2.8,tier:1}),
+  S({name:'Ladrillo ígneo rojo',all:T.igneoR,hard:2.6,tier:1}),S({name:'Hielo compacto',all:T.hieloC,hard:.8,slip:1}));
+LANAS.forEach(([n],i)=>BL.push(S({name:'Lana '+n,all:T['lana'+i],hard:.8,cloth:1})));
+TERRAS.forEach(([n],i)=>BL.push(S({name:'Terracota '+n,all:T['terra'+i],hard:1.6,tier:1})));
+ALF.forEach(([n,w])=>BL.push({name:'Alfombra '+n,all:T['lana'+w],solid:1,hard:.1,cloth:1,boxes:[px16([0,0,0,16,1,16])]}));
+BL.push(S({name:'Arena roja',all:T.arenaR,hard:.6,dig:1,fall:1}),S({name:'Arenisca roja',top:T.areniscaRT,bot:T.areniscaRT,side:T.areniscaR,hard:2,tier:1}),
+  S({name:'Bloque de ámbar',all:T.ambarB,hard:3,tier:1}),S({name:'Piedra negra pulida',all:T.pnPol,hard:2.8,tier:1}),
+  S({name:'Micelio',top:T.micelioT,bot:T.dirt,side:T.micelioS,hard:.7,dig:1,drop:DIRT}));
+stairs('Escalones de pino',T.planksP,{hard:1.4,wood:1},STAIR_PI);}
+BL[DEEPR].drop=DEEP_COB;
 // tablas rápidas: qué líquido es, su nivel, si es fuente y si una corriente se lo lleva
-const LIQ=new Uint8Array(256),LVL=new Uint8Array(256),SRCB=new Uint8Array(256),WASH=new Uint8Array(256);
+const LIQ=new Uint8Array(512),LVL=new Uint8Array(512),SRCB=new Uint8Array(512),WASH=new Uint8Array(512);
 BL.forEach((b,i)=>{LIQ[i]=b.liq||0;LVL[i]=b.lv||0;SRCB[i]=b.src||0;WASH[i]=!i||b.plant||b.torch||i===RAIL?1:0});
 BL[SAND].fall=1;[GRASS,DIRT,SAND].forEach(id=>BL[id].dig=1);[LOG,PLANKS,BIRCH_LOG,MESA].concat([0,1,2,3].map(i=>CHEST+i)).forEach(id=>BL[id].wood=1);
 const isLog=id=>id===LOG||id===BIRCH_LOG||id===PINE_LOG||id===PLUM_LOG,isGrass=id=>id===GRASS||id===SNOWGRASS,isLadder=id=>id>=LADDER&&id<LADDER+4,isDoor=id=>id>=DOOR&&id<DOOR+16;
@@ -522,6 +593,7 @@ const IT={
   [AMBER]:{name:'Ámbar',tipo:'Lo aceptan los aldeanos y el altar'},[WHEAT_I]:{name:'Trigo'},[SEEDS]:{name:'Semillas',tipo:'Siémbralas en tierra arada'},[BREAD]:{name:'Pan',food:5,sat:6},[POWDER]:{name:'Pólvora'},[BONE]:{name:'Hueso'},[ABONO]:{name:'Abono',tipo:'Hace crecer cultivos y brotes'},
   [BUCKET]:{name:'Cubo'},[WATERB]:{name:'Cubo de agua'},[LAVAB]:{name:'Cubo de lava'},[TOME]:{name:'Tomo antiguo',tipo:'Clic derecho: da experiencia'},[GAPPLE]:{name:'Manzana dorada',food:4,sat:9.6,heal:10,tipo:'Cura 10 de vida'},[STEW]:{name:'Guiso de hongos',food:8,sat:10},[FISH]:{name:'Pescado crudo',food:2,sat:1},[FISHC]:{name:'Pescado asado',food:6,sat:9},
 };
+IT[MELON_S]={name:'Rodaja de sandía',food:2,sat:1.2};
 // armaduras: 4 materiales × casco, peto, grebas, botas
 const AMATS=['cuero','hierro','diamante','infernita'],APIECE=['Casco','Peto','Grebas','Botas'],APTS=[[1,3,2,1],[2,6,5,2],[3,8,6,3],[3,8,6,3]];
 const AMCOL=[[150,92,52],[222,222,228],[96,228,222],[92,64,74]];
@@ -894,7 +966,92 @@ const stoneBricks=(C,f)=>{const P=H('56565e 646470 72727e 80808c 8e8e9a 9c9ca8')
   const k=R[(row*2+(X>>3))%8],i=2+(k*2|0)+(yy===0||xx===0?1:0)-(yy===6||xx===6?1:0)+(w(x,y)<.12?-1:0);return P[Math.max(0,Math.min(5,i))]})};
 D.sbrick=C=>stoneBricks(C);
 D.sbrickC=C=>{stoneBricks(C);for(let i=0;i<3;i++){let x=C.r()*N|0,y=C.r()*N|0;for(let k=0;k<6;k++){C.set(x,y,[44,44,52]);C.set(x+1,y,[150,150,160]);y+=1;x+=C.r()<.5?(C.r()<.5?-1:1):0}}};
-D.sbrickM=C=>{stoneBricks(C);const n=C.noise(3),w=C.white();for(let y=0;y<N;y++)for(let x=0;x<N;x++){const m=n(x,y)+((y&7)<3?.12:0)+(w(x,y)-.5)*.2;if(m>.62)C.set(x,y,MOP[Math.min(4,Math.floor((m-.62)*12+w(x,y)*1.5))])}};
+D.sbrickM=C=>{stoneBricks(C);const n=C.noise(3),w=C.white();for(let y=0;y<N;y++)for(let x=0;x<N;x++){const m=n(x,y)+((y&7)<3?.08:0)+(w(x,y)-.5)*.2;if(m>.74)C.set(x,y,MOP[Math.min(4,Math.floor((m-.74)*14+w(x,y)*1.5))])}};
+
+// ---------- 3.0: bloques nuevos (dibujos propios) ----------
+const pul=(C,P,L,K)=>{speck(C,P,[12,30,36,22],.45,.4,.15,3,6);for(let i=0;i<N;i++){C.set(i,0,L);C.set(0,i,L);C.set(i,15,K);C.set(15,i,K)}};
+const roca=(P,dots,dc)=>C=>{speck(C,P,[8,18,30,26,14,4],.55,.3,.15,3,7);C.pts(dots,3).forEach(([x,y],i)=>{C.set(x,y,dc[i%dc.length]);if(i%3===0)C.set(x+1,y,dc[(i+1)%dc.length])})};
+const BRW=H('8e7a52 b8a070 c8b07e d4bd8a e2cc9a');
+D.planksB=planks(BRW);D.planksP=planks(H('3e2a18 5a3e24 68482a 755232 845e3a'));D.planksC=planks(H('7a4a4e b87f80 c88e8c d69e9a e4b0aa'));
+D.lisa=C=>{const w=C.white(),n=C.noise(4);C.fill((x,y)=>{const e=Math.min(x,y,15-x,15-y);if(e===0)return x===15||y===15?[112,112,116]:[178,178,182];const v=156+(n(x,y)-.5)*10+(w(x,y)-.5)*8;return[v,v,v+3]})};
+D.lisaL=C=>{D.lisa(C);for(let x=0;x<N;x++){C.set(x,7,[112,112,116]);C.set(x,8,[178,178,182])}};
+D.sbrickT=C=>{const P=H('56565e 646470 72727e 80808c 8e8e9a 9c9ca8'),w=C.white();C.fill((x,y)=>{const e=Math.min(x,y,15-x,15-y);if(e===0)return x===15||y===15?[60,60,68]:P[5];if(e===1)return x===14||y===14?P[1]:P[4];
+  const d=Math.abs(x-7.5)+Math.abs(y-7.5);if(d>6&&d<7.5)return x+y<15?P[0]:P[5];if(d>5&&d<=6)return x+y<15?P[5]:P[1];if(d<2)return P[1];if(d<3)return x+y<15?P[4]:P[2];return P[2+(w(x,y)<.25?1:0)]})};
+D.granito=roca(H('7a4c3e 8e5a48 a06a56 b27a64 c28a74 d29c86'),7,[[214,180,170],[92,56,48]]);
+D.granitoP=C=>pul(C,H('9a6450 ac745e ba8068 c68c74'),[214,162,142],[110,70,58]);
+D.diorita=roca(H('8e8e8c a8a8a6 bcbcba cacac8 d8d8d6 e6e6e4'),9,[[56,56,60],[120,120,124],[70,70,74]]);
+D.dioritaP=C=>pul(C,H('b4b4b2 c4c4c2 d0d0ce dadad8'),[240,240,238],[136,136,134]);
+D.andesita=roca(H('626264 727274 7e7e80 8a8a8c 969698 a4a4a6'),6,[[168,168,170],[84,84,88]]);
+D.andesitaP=C=>pul(C,H('7a7a7c 868688 909092 9a9a9c'),[172,172,174],[88,88,92]);
+D.deepCob=C=>{const cell=C.cells(4,4,.9),S=seams(C,cell),w=C.white();C.fill((x,y)=>{if(S(x,y))return DEP[0];const q=cell(x,y),L=cell(x-1,y)!==q||cell(x,y-1)!==q,k=1+(q.a*3|0)+(w(x,y)<.2?-1:w(x,y)>.85?1:0)+(L?1:0);return DEP[Math.max(0,Math.min(5,k))]})};
+D.deepBrk=C=>{const w=C.white();brickBase(C,DEP.slice(1),(x,y)=>w(x,y)<.3?DEP[0]:[40,44,52],8,4)};
+D.deepTile=C=>{const w=C.white(),R=Array.from({length:16},()=>C.r());C.fill((x,y)=>{if((x&3)===3||(y&3)===3)return DEP[0];const k=R[(y>>2)*4+(x>>2)],i=2+(k*2|0)+((y&3)===0||(x&3)===0?1:0)+(w(x,y)<.15?-1:0);return DEP[Math.max(1,Math.min(5,i))]})};
+D.deepPol=C=>pul(C,DEP.slice(1,5),DEP[5],DEP[0]);
+D.sstoneCut=C=>{D.sstoneTop(C);for(let x=0;x<N;x++){C.set(x,0,SSP[5]);C.set(x,15,SSP[0]);C.set(x,7,SSP[0]);C.set(x,8,SSP[5])}for(let y=0;y<N;y++){C.set(0,y,SSP[4]);C.set(15,y,SSP[1])}};
+D.arcilla=C=>{speck(C,H('868c9a 9298a6 9ea4b2 aab0be b6bcc8'),[10,24,32,24,10],.5,.35,.15,3,6)};
+D.terracota=C=>{speck(C,H('8a5640 96604a a06a52 aa745a'),[16,34,32,18],.55,.3,.15,3,6)};
+D.carbonB=C=>{speck(C,H('121214 1a1a1e 22222a 2c2c34 383842'),[14,26,30,20,10],.5,.35,.15,3,6);C.pts(6,4).forEach(([x,y])=>{C.set(x,y,[84,84,96]);C.set(x+1,y,[58,58,68])})};
+const MLP=H('3c6c1e 4e8424 6a9c2e 86b23c a4c656');
+D.melonS=C=>{const w=C.white();C.fill((x,y)=>{const s=wr(x+((y>>2)&1))%4,k=[0,2,3,1][s];return MLP[Math.max(0,Math.min(4,k+(w(x,y)<.2?-1:w(x,y)>.85?1:0)))]})};
+D.melonT=C=>{C.fill((x,y)=>{const dx=x-7.5,dy=y-7.5,a=Math.atan2(dy,dx),d=Math.max(Math.abs(dx),Math.abs(dy));if(d<1.5)return MLP[0];return MLP[(((a/Math.PI*4+4)|0)%2)?3:1]})};
+const IRN=H('2e2e34 3c3c44 4a4a52 58585f 66666e 76767e');
+D.yunqueS=C=>{speck(C,IRN.slice(1),[12,26,32,20,10],.5,.35,.15,3,6);for(let x=0;x<N;x++)C.set(x,0,IRN[5])};
+D.yunqueT=C=>{speck(C,IRN.slice(2),[14,32,34,20],.45,.4,.15,2,6);for(let i=0;i<N;i++){C.set(i,3,IRN[1]);C.set(i,12,IRN[1])}};
+D.yunqueI=C=>C.spr(['','','','kkkkkkkkkkkkkkk','kLLLLLLLLLLLLLk','kMMMMMMMMMMMMMk','.kkMMMMMMMMMkk','...kkMMMMMkk','.....kMMMk','.....kMMMk','.....kMDMk','....kMMMMMk','...kMMMMMMMk','..kMMMMMMMMMk','..kDDDDDDDDDk','..kkkkkkkkkkk'],{k:[30,30,36],L:[150,150,160],M:[96,96,106],D:[66,66,74]});
+const POT=H('6e3420 8a4428 a0522e b4623a c4724a');
+D.maceta=C=>{for(let y=9;y<16;y++)for(let x=4;x<12;x++)C.set(x,y,y===9?POT[4]:y===10?POT[1]:x===4?POT[3]:x===11?POT[1]:POT[2+((x+y)%5===0?1:0)])};
+D.macetaT=C=>{const S=H('2a1c12 3a281a 4a3422');for(let y=4;y<12;y++)for(let x=4;x<12;x++){const e=Math.min(x-4,y-4,11-x,11-y);C.set(x,y,e===0?POT[3]:S[(x*7+y*3)%3])}};
+const OKW=H('5c3e22 7a5430 8c6238 9c6e40 ac7c4a');
+D.tonelS=C=>{const w=C.white();C.fill((x,y)=>{if(y<2||y>13)return y===0||y===15?[70,72,80]:[120,124,134];if(x%4===3)return OKW[0];return OKW[2+((x>>2)&1)+(w(x,y)<.15?-1:0)]});for(const x of[1,5,9,13]){C.set(x,1,[176,180,190]);C.set(x,14,[176,180,190])}};
+D.tonelT=C=>{const w=C.white();C.fill((x,y)=>{const e=Math.min(x,y,15-x,15-y);if(e===0)return OKW[0];if(e===1)return[120,124,134];if(e===2)return OKW[1];if(x>=5&&x<=10&&y>=5&&y<=10)return Math.min(x-5,y-5,10-x,10-y)===0?OKW[0]:OKW[3];return(y&3)===3?OKW[1]:OKW[2+(w(x,y)<.2?1:0)]})};
+D.compostS=C=>{const w=C.white();C.fill((x,y)=>{if(y<2||y>13)return y===0||y===15?OKW[0]:OKW[4];if(x<2||x>13)return x===0||x===15?OKW[0]:OKW[3];if(x%4===1)return OKW[0];return OKW[1+(w(x,y)<.3?1:0)]})};
+D.compostT=C=>{const w=C.white(),P=H('2a1c10 3a2816 4c3620 5e4428');C.fill((x,y)=>{const e=Math.min(x,y,15-x,15-y);if(e===0)return OKW[0];if(e===1)return OKW[3];if(e===2)return OKW[0];return P[(w(x,y)*4)|0]});C.pts(5,3,3).forEach(([x,y],i)=>C.set(x,y,i&1?[92,132,52]:[120,98,60]))};
+D.calderoS=C=>{for(let y=0;y<13;y++)for(let x=0;x<16;x++)C.set(x,y,y===0?IRN[5]:y===1||y===12?IRN[1]:x===0?IRN[4]:x===15?IRN[1]:IRN[2+((x*3+y*5)%7===0?1:0)]);for(let y=13;y<16;y++)for(const x of[0,1,2,3,12,13,14,15])C.set(x,y,x===0||x===12?IRN[4]:IRN[2])};
+D.calderoI=C=>C.spr(['','','.kkkkkkkkkkkkkk','.kLLLLLLLLLLLLk','.kDDDDDDDDDDDDk','.kMMMMMMMMMMMMk','.kMLMMMMMMMMMMk','.kMLMMMMMMMMMMk','.kMMMMMMMMMMMMk','.kMMMMMMMMMMMMk','..kMMMMMMMMMMk','..kMMMMMMMMMMk','...kkkkkkkkkk','..kk........kk','..kk........kk'],{k:[34,34,40],L:[132,132,142],M:[84,84,94],D:[24,24,30]});
+D.calderoT=C=>{C.fill((x,y)=>{const e=Math.min(x,y,15-x,15-y);return e<2?(e?IRN[3]:IRN[5]):IRN[1]})};
+const DKW=H('2e2014 3e2c1c 4c3824 5a4430 6a5038');
+D.cartT=C=>{C.fill((x,y)=>{const e=Math.min(x,y,15-x,15-y);if(e===0)return DKW[0];if(e===1)return DKW[3];return(x*5+y*3)%7===0?[196,180,138]:(x+y)%9===0?[230,220,186]:[214,200,160]});
+  C.line(3,5,7,4,[96,140,70]);C.line(7,4,12,6,[96,140,70]);C.line(4,10,11,11,[70,110,170]);C.line(9,7,9,12,[150,90,60]);C.set(6,8,[190,50,40]);C.set(6,9,[190,50,40])};
+D.cartS=C=>{const w=C.white();C.fill((x,y)=>{if(y<2)return y?DKW[3]:DKW[4];if(x===0||x===15||y===15)return DKW[0];return y>=6&&y<=8?[214,200,160]:DKW[1+(w(x,y)<.3?1:0)]})};
+D.fleT=C=>{planks(BRW)(C);for(let i=0;i<N;i++){C.set(i,0,BRW[0]);C.set(0,i,BRW[0]);C.set(i,15,BRW[0]);C.set(15,i,BRW[0])}C.line(3,12,12,3,[92,70,44]);C.set(12,3,[200,200,206]);C.set(11,3,[160,160,168]);C.set(12,4,[160,160,168]);C.set(3,12,[240,240,236]);C.set(4,13,[220,220,216]);C.set(2,11,[220,220,216])};
+D.fleS=C=>{planks(BRW)(C);for(let x=0;x<N;x++){C.set(x,0,BRW[4]);C.set(x,1,BRW[0])}for(let y=0;y<N;y++){C.set(0,y,BRW[0]);C.set(15,y,BRW[0])}};
+D.herT=C=>{const w=C.white();C.fill((x,y)=>{const e=Math.min(x,y,15-x,15-y);if(e===0)return IRN[0];if(e===1)return IRN[4];return IRN[2+(w(x,y)<.2?1:0)]});for(let x=3;x<13;x++)C.set(x,7,IRN[1]);for(let y=3;y<13;y++)C.set(7,y,IRN[1])};
+D.herS=C=>{const w=C.white();C.fill((x,y)=>{if(y<3)return y===0?IRN[5]:IRN[3];if(y===3)return IRN[1];if(x===0||x===15||y===15)return DKW[0];return x%5===2?DKW[0]:DKW[2+(w(x,y)<.3?1:0)]})};
+D.telarT=C=>{C.fill((x,y)=>{const e=Math.min(x,y,15-x,15-y);if(e<2)return e?OKW[3]:OKW[0];if(y===4||y===11)return OKW[1];return x&1?[220,214,200]:[186,60,52]})};
+D.telarS=C=>{C.fill((x,y)=>{if(y<2||y>12)return y===0?OKW[4]:y===15||y===1?OKW[0]:OKW[2];if(x<2||x>13)return x===0||x===15?OKW[0]:OKW[3];return x%3===0?[230,226,214]:OKW[1]})};
+D.musgo=C=>{speck(C,H('3a6422 48782a 568a32 66a03c 78b448'),[10,22,30,26,12],.5,.32,.18,4,8);C.pts(6,4).forEach(([x,y])=>C.set(x,y,[132,196,84]))};
+D.tierraG=C=>{dirt(C);C.pts(9,3).forEach(([x,y],i)=>{C.set(x,y,i&1?[118,110,102]:[92,86,80]);if(i%3===0)C.set(x+1,y,[140,132,124])})};
+const PZP=H('4a2e16 5c3a1c 6c4824 7c5630 8c643a');
+D.podzolT=C=>{speck(C,PZP,[10,22,30,26,12],.55,.3,.15,4,8);C.pts(8,3).forEach(([x,y],i)=>C.set(x,y,i&1?[48,32,18]:[110,84,48]))};
+D.podzolS=C=>{dirt(C);const w=C.white();for(let x=0;x<N;x++){const h=2+((x*5+3)%3);for(let y=0;y<h;y++)C.set(x,y,PZP[1+(w(x,y)*4|0)]);C.set(x,h,mul(DIP[0],.86))}};
+D.helecho=C=>{const G=[[58,112,44],[82,144,58],[110,170,76]];[[-7,4],[-4,1],[0,0],[4,1],[7,4]].forEach(([ex,ey])=>{const x1=7.5+ex,y1=ey+1,L=Math.hypot(x1-7.5,y1-15),sg=Math.sign(ex);
+  for(let i=0;i<=L;i++){const t=i/L,x=7.5+(x1-7.5)*t+sg*Math.sin(t*Math.PI)*1.2,y=15+(y1-15)*t;C.clip(x,y,G[1]);if(t>.2&&i%2===0){const s=(1-t)*2.4+.8,nx=-(y1-15)/L,ny=(x1-7.5)/L;C.clip(x+nx*s,y+ny*s,G[2]);C.clip(x-nx*s,y-ny*s,G[0])}}})};
+D.orquidea=C=>C.spr(['','','....bb...bb','...bBBb.bBBb','...bBBBbBBBb','....bBBwBBb','..bbbBwYwBbbb','.bBBBBBwBBBBBb','..bbbBBBBBbbb','.....bBgBb','.......g','...hh..g..hh','....hhhg.hh','......hghh','.......g','.......g'],FP({b:[52,120,196],B:[96,176,236],w:[206,236,255],Y:[250,220,120]}));
+D.margarita=C=>C.spr(['','','.....w.w.w','....wWwWwWw','...wWWWWWWWw','..wWWWyyyWWWw','...wWWyYyWWw','..wWWWyyyWWWw','...wWWWWWWWw','....wWwgwWw','.....w.g.w','.......g','...hh..g..hh','....hh.g.hh','.....hhghh','.......g'],FP({w:[206,206,200],W:[246,246,240],y:[228,176,40],Y:[250,214,80]}));
+D.aciano=C=>C.spr(['','','....b..b..b','.....bBbBb','..b.bBBBBBb.b','...bBBkBkBBb','..bBBBBkBBBBb','...bBBkBkBBb','..b.bBBBBBb.b','.....b.g.b','.......g','.......g','...hh..g..hh','....hh.g.hh','.....hhghh','.......g'],FP({b:[40,66,168],B:[76,112,222],k:[26,28,80]}));
+D.tulipan=C=>C.spr(['','','','.....o.O.o','.....oOOOo','....oOOYOOo','....oOOOOOo','.....oOOOo','......ooo','.......g','..h....g....h','..hh...g...hh','...hh..g..hh','....hh.g.hh','.....hhghh','.......g'],FP({o:[196,78,20],O:[240,128,40],Y:[255,196,96]}));
+D.lirio=C=>C.spr(['','','.......gg','......g..g','.....g....g','....w......w','...wWw....wWw','....w..g...w','......wgw','.....wWgWw','..G...wgw...G','..GG...g...GG','..GhG..g..GhG','...GhG.g.GhG','....GhGgGhG','.......g'],FP({w:[236,236,226],W:[255,255,250],G:[60,130,52]}));
+D.champi=C=>C.spr(['','','','','','','','','.....bbbbb','...bbBBBBBbb','..bBBLBBBLBBb','..ddddddddddd','......sSs','......sSs','......sSs','.....ssSss'],{b:[112,78,56],B:[148,106,76],L:[184,144,108],d:[86,58,42],s:[196,182,156],S:[228,216,194]});
+const BKP=H('1a181e 232028 2c2932 36323c 403c48 4c4854');
+D.piedraN=C=>{speck(C,BKP,[10,22,30,22,12,4],.5,.32,.18,3,7);C.pts(5,4).forEach(([x,y])=>C.set(x,y,[96,88,104]))};
+D.piedraNT=C=>{const w=C.white();C.fill((x,y)=>{const d=Math.max(Math.abs(x-7.5),Math.abs(y-7.5))|0;return BKP[1+((d+(w(x,y)<.3?1:0))%4)]})};
+D.pnBrk=C=>{const w=C.white();brickBase(C,BKP.slice(1),(x,y)=>w(x,y)<.4?BKP[0]:[20,18,24],8,4)};
+D.pnPol=C=>pul(C,BKP.slice(2,6),[88,82,98],BKP[0]);
+D.igneoR=C=>{const w=C.white();brickBase(C,H('5c0a0a 780e0e 921414 a81c1a ba2a24'),(x,y)=>w(x,y)<.35?[34,6,8]:[48,8,10],8,4)};
+D.hieloC=C=>{speck(C,H('86aade 92b6e6 9ec2ee acccf4'),[16,30,32,22],.45,.4,.15,3,6);C.pts(5,5).forEach(([x,y],i)=>{const l=2+(i%3);for(let k=0;k<l;k++)C.set(x+k,y-k,[214,232,252])})};
+const lanaD=hex=>C=>{const c=H(hex)[0],P=[mul(c,.7),mul(c,.82),mul(c,.92),c,mix(c,[255,255,255],.14)];speck(C,P,[8,18,30,28,16],.45,.35,.2,4,8);
+  C.pts(7,4).forEach(([x,y],i)=>{const d=P[i%2];C.set(x,y,d);C.set(x+1,y+1,d);C.set(x+1,y,P[4])})};
+LANAS.forEach(([n,h],i)=>D['lana'+i]=lanaD(h));
+const terraD=hex=>C=>{const c=H(hex)[0],P=[mul(c,.86),mul(c,.94),c,mix(c,[255,255,255],.06)];speck(C,P,[16,34,32,18],.55,.3,.15,3,6)};
+TERRAS.forEach(([n,h],i)=>D['terra'+i]=terraD(h));
+const RSP=H('94461c a45228 b25c30 be6638 c8723f d4804a');
+D.arenaR=C=>{speck(C,RSP,[6,18,30,28,14,4],.72,.2,.08);C.pts(4,5).forEach(([x,y],i)=>C.set(x,y,i&1?RSP[0]:mul(RSP[0],.9)))};
+D.areniscaRT=C=>{speck(C,RSP,[6,18,30,28,14,4],.6,.28,.12);C.pts(4,5).forEach(([x,y])=>C.set(x,y,RSP[0]))};
+D.areniscaR=C=>{const n=C.noise(3,1),w=C.white();C.fill((x,y)=>{if(y<3)return RSP[y===2?1:4+(w(x,y)<.3?1:0)];const Y=y+Math.round((n(x,0)-.5)*2.2);if(Y%5===0)return RSP[1];return RSP[Math.max(0,2+((Y/5|0)%2)+(w(x,y)<.15?-1:0))]})};
+D.ambarB=C=>{const P=H('7e4006 a45a0c c47a16 dc9826 f0b43e fad070'),cell=C.cells(3,3,.9),S=seams(C,cell),w=C.white();C.fill((x,y)=>{if(S(x,y))return P[0];const q=cell(x,y),L=cell(x-1,y)!==q||cell(x,y-1)!==q;return P[Math.min(5,1+(q.a*3|0)+(L?2:0)+(w(x,y)>.9?1:0))]})};
+const MYP=H('5a4a5e 6a5a6e 786a7c 867888 968898');
+D.micelioT=C=>{speck(C,MYP,[10,22,30,26,12],.55,.3,.15,4,8);C.pts(6,4).forEach(([x,y])=>C.set(x,y,[178,166,176]))};
+D.micelioS=C=>{dirt(C);const w=C.white();for(let x=0;x<N;x++){const h=2+((x*7+1)%3);for(let y=0;y<h;y++)C.set(x,y,MYP[1+(w(x,y)*4|0)]);C.set(x,h,mul(DIP[0],.86))}};
 
 return{D,cv,N,H,mix,mul,A,speck,GRP,FR}})();
 // cada ficha de 16×16 va al atlas con cada píxel agrandado a 2×2
@@ -1065,6 +1222,9 @@ function drawItem(id){const it=IT[id],C=TEX16.cv(id*7+3),O=OBJ16.I;
   else if(it.armor)O.armor(C,it.armor.mat,it.armor.slot);else if(OBK[id])O[OBK[id]](C);else O.coal(C);
   return itemPix[id]=px2(C.px)}
 Object.keys(IT).forEach(k=>drawItem(+k));
+// rodaja de sandía: media luna roja con cáscara verde y pepitas
+{const C=TEX16.cv(977);for(let y=3;y<15;y++)for(let x=0;x<16;x++){const d=Math.hypot(x-7.5,y-3.5);if(d>7.6)continue;C.set(x,y,d>6.7?[52,98,34]:d>5.9?[122,176,70]:d>5.2?[236,226,170]:y===3?[252,120,110]:[226,62,56])}
+  for(const [x,y] of[[5,5],[9,5],[7,7],[4,8],[10,8],[7,10]])C.set(x,y,[30,22,20]);for(let x=1;x<15;x++)if(C.at(x,3))C.set(x,2,[40,20,20,0]);itemPix[MELON_S]=px2(C.px)}
 
 // ================= Mundo =================
 // El mundo mide 65 536 × 65 536 chunks (más de un millón de bloques por lado): en la práctica no se acaba.
@@ -1082,9 +1242,11 @@ const LI=(x,y,z)=>((y<0?y+384:y)<<8)|((z&15)<<4)|(x&15);
 const LY=li=>{const y=li>>8;return y>=320?y-384:y};
 // cada chunk guarda sus bloques en capas de 256 desde YB, solo hasta donde hay algo; crece de 16 en 16 capas si construyes más arriba
 const BI=(x,y,z)=>((y-YB)<<8)|((z&15)<<4)|(x&15);
-function cGrow(c,y){const n=Math.min(((y-YB+16)>>4)<<12,(YT-YB)<<8);if(n>c.b.length){const b=new Uint8Array(n);b.set(c.b);c.b=b}}
+function cGrow(c,y){const n=Math.min(((y-YB+16)>>4)<<12,(YT-YB)<<8);if(n>c.b.length){const b=new c.b.constructor(n);b.set(c.b);c.b=b}}
+// un bloque de id mayor que 255 vuelve de 16 bits la lista del chunk (los chunks sin esos bloques no cambian)
+function cWide(c){if(!(c.b instanceof Uint16Array)){const b=new Uint16Array(c.b.length);b.set(c.b);c.b=b}}
 // tablas rápidas: bloques que tapan la vista y los que hay que anotar (luces, cultivos, brotes y nidos)
-const OPQ=new Uint8Array(256),SPC=new Uint8Array(256);BL.forEach((q,i)=>{OPQ[i]=q.opaque?1:0;SPC[i]=q.light||q.crop<3||q.sapling||q.nest?1:0});
+const OPQ=new Uint8Array(512),SPC=new Uint8Array(512);BL.forEach((q,i)=>{OPQ[i]=q.opaque?1:0;SPC[i]=q.light||q.crop<3||q.sapling||q.nest?1:0});
 let dim=0;
 const cdata=new Map();let lastK=-1,lastC=null;
 function chunkAt(cx,cz){const k=cz*NC+cx;if(k===lastK)return lastC;let c=cdata.get(k);if(!c){c=genChunk(cx,cz);cdata.set(k,c)}lastK=k;lastC=c;return c}
@@ -1124,7 +1286,7 @@ function oreAt(x,y,z){const o=oreSeed(x,y,z);if(o)return o;
 function genChunk(cx,cz){
   const c={b:null,top:new Int16Array(256),sl:null},X0=cx*CS,Z0=cz*CS;
   if(dim===0)genOverChunk(c,X0,Z0);else{c.b=new Uint8Array(CV);dim===1?genNetherChunk(c.b,X0,Z0):genEndChunk(c.b,X0,Z0)}
-  const E=W.ed[dim].get(cz*NC+cx);if(E)E.forEach((id,li)=>{const y=LY(li);if(y<YB||y>=YT)return;cGrow(c,y);c.b[((y-YB)<<8)|(li&255)]=id;if(LIQ[id])wakeL(LIQ[id],X0+(li&15),y,Z0+((li>>4)&15))});
+  const E=W.ed[dim].get(cz*NC+cx);if(E)E.forEach((id,li)=>{const y=LY(li);if(y<YB||y>=YT)return;cGrow(c,y);if(id>255)cWide(c);c.b[((y-YB)<<8)|(li&255)]=id;if(LIQ[id])wakeL(LIQ[id],X0+(li&15),y,Z0+((li>>4)&15))});
   const b=c.b;let lo=1e9;
   for(let j=0;j<256;j++){let i=b.length-256+j;while(i>=0&&!OPQ[b[i]])i-=256;const y=i<0?YB-1:(i>>8)+YB;c.top[j]=y;if(y<lo)lo=y}
   // pisos de la malla: lo hondo se dibuja aparte y solo cerca de ti
@@ -1172,8 +1334,11 @@ function treeKind(X,Z,bio){ // qué árbol crece en esta columna (o ninguno)
   const d=[.0016,.026,.026,.0035,0,.017,.011,.012][bio]*(bio===0||bio===3?1:.35+vn(X/34,Z/34,12)*1.3);if(!d||hash(X,Z,77)>d)return'';
   const q=hash(X,Z,6);return bio===1?q<.12?'abedul':'roble':bio===2?q<.92?'abedul':'roble':bio===3?'sabana':bio===5?'pino':bio===7?q<.8?'ciruelo':'roble':'roble'}
 const treeBuf=[];
+// flores de cada bioma (generación 6): salen en manchas del mismo tipo
+const FLOR6=[[FLOWER_R,FLOWER_Y,MARGARITA,ACIANO,TULIPAN],[FLOWER_R,FLOWER_Y,LIRIO,ACIANO],[FLOWER_R,FLOWER_Y,LIRIO],[FLOWER_R,FLOWER_Y,MARGARITA],[FLOWER_Y],[FLOWER_R],[ORQUIDEA,ORQUIDEA,FLOWER_Y],[TULIPAN,MARGARITA,LIRIO,FLOWER_R]];
+const flor6=(X,Z,bio)=>{const L=FLOR6[bio]||FLOR6[0];return L[(vn(X/11,Z/11,124)*L.length*1.7+hash(X,Z,97)*.7|0)%L.length]};
 function genOverChunk(c,X0,Z0){
-  const M=3,N=16+2*M,H=new Int16Array(N*N),B=new Uint8Array(N*N),hi=(dx,dz)=>(dz+M)*N+dx+M,G5=GEN>=5;let mx=SEA;
+  const M=3,N=16+2*M,H=new Int16Array(N*N),B=new Uint8Array(N*N),hi=(dx,dz)=>(dz+M)*N+dx+M,G5=GEN>=5,G6=GEN>=6;let mx=SEA;
   for(let dz=-M;dz<16+M;dz++)for(let dx=-M;dx<16+M;dx++){const i=hi(dx,dz);H[i]=heightAt(X0+dx,Z0+dz);B[i]=biomeCU();if(H[i]>mx)mx=H[i]}
   // lo más bajo del suelo dentro del chunk y en su borde: hasta ahí se ve desde fuera
   {let r=999,m=999;for(let dz=-1;dz<=16;dz++)for(let dx=-1;dx<=16;dx++){const h=H[hi(dx,dz)];if(dx<0||dz<0||dx>15||dz>15){if(h<r)r=h}else if(h<m)m=h}c.hm=m;c.hr=Math.min(r,m)}
@@ -1184,6 +1349,7 @@ function genOverChunk(c,X0,Z0){
     let top=GRASS,sub=DIRT,deep=3;
     if(GEN>1){if(bio===4){top=SAND;sub=SAND;deep=4}else if(beach){top=sub=bio===5||h<SEA-5?GRAVEL:SAND}else if(h>44&&h>44+hash(X,Z,57)*3){top=h>47?SNOW:STONE;sub=STONE}else if(bio===5)top=SNOWGRASS}
     else if(beach)top=sub=SAND;
+    if(G6){if(beach){if(h<SEA-1&&top===SAND&&vn(X/9,Z/9,120)>.68)top=ARCILLA}else if(top===GRASS||top===SNOWGRASS){const s=bio===5?vn(X/14,Z/14,121)>.7&&PODZOL:bio===1?vn(X/14,Z/14,121)>.8&&PODZOL:bio===3?vn(X/11,Z/11,122)>.72&&TIERRA_G:bio===6?vn(X/10,Z/10,123)>.68&&MUSGO:0;if(s)top=s}}
     for(let y=0;y<=Math.max(h,SEA);y++){
       let v;
       if(y===0&&YB===0)v=BEDROCK;else if(y<h-3){v=bio===4&&y>h-9?SANDSTONE:G5?STONE:oreAt(X,y,Z)||STONE;if(!G5&&y>3&&y<h-5&&vn3(X/13,y/7,Z/13,40)>.7)v=AIR}
@@ -1212,17 +1378,18 @@ function genOverChunk(c,X0,Z0){
     if(h<=SEA+(bio===6?-1:1)||h+4>=WH||b[j])continue;
     const q=hash(X,Z,91),g0=b[(h*16+z)*16+x];if(S.length&&occupied(S,X,Z))continue;
     if(bio===4){if(q<.006&&g0===SAND){const n=2+(hash(X,Z,93)*2|0);if(x&&z&&x<15&&z<15&&!b[j-1]&&!b[j+1]&&!b[j-16]&&!b[j+16])for(let k=0;k<n;k++)b[j+k*256]=CACTUS}else if(q<.017&&g0)b[j]=DEADBUSH;continue}
+    if(G6&&(g0===PODZOL||g0===MUSGO||g0===TIERRA_G)){if(g0===TIERRA_G){if(q<.025)b[j]=TALLGRASS}else if(q<.1)b[j]=hash(X,Z,94)<.82?HELECHO:CHAMPI;else if(q<.13)b[j]=TALLGRASS;continue}
     if(!isGrass(g0))continue;
     if(fr&&bio!==5){const n=vn(X/13,Z/13,16);if((bio===0||bio===3||bio===7)&&n>.79&&hash(X,Z,45)<(n-.78)*2.2){b[j]=LAVANDA;continue}if((bio===1||bio===2)&&n>.78&&hash(X,Z,45)<(n-.77)*2){b[j]=BELL;continue}}
-    if(bio===5){if(q<.008)b[j]=TALLGRASS;continue}
-    const v=vn(X/20,Z/20,14),g=bio===3?.05+.16*ss(.38,.8,v):.016+.13*ss(.42,.82,v),fl=bio===0?.007:bio===7?.015:.003;
-    if(q<g)b[j]=TALLGRASS;else if(q<g+fl)b[j]=hash(X,Z,92)<.5?FLOWER_R:FLOWER_Y;else if(bio===6&&q<g+.03)b[j]=MUSH;else if(bio===0&&q>.9993)b[j]=PUMPKIN}
+    if(bio===5){if(q<.008)b[j]=G6&&hash(X,Z,95)<.6?HELECHO:TALLGRASS;else if(G6&&q<.0095)b[j]=CHAMPI;continue}
+    const v=vn(X/20,Z/20,14),g=bio===3?.05+.16*ss(.38,.8,v):.016+.13*ss(.42,.82,v),fl=bio===0?.007:bio===7?.015:G6&&bio===6?.006:.003;
+    if(q<g)b[j]=G6&&(bio===1||bio===6)&&hash(X,Z,95)<.18?HELECHO:TALLGRASS;else if(q<g+fl)b[j]=G6?flor6(X,Z,bio):hash(X,Z,92)<.5?FLOWER_R:FLOWER_Y;else if(bio===6&&q<g+.03)b[j]=G6&&hash(X,Z,96)<.3?CHAMPI:MUSH;else if(bio===0&&q>.9993)b[j]=PUMPKIN;else if(G6&&bio===3&&q>.9993)b[j]=MELON}
   if(S.length)drawStructs(S,c.b,X0,Z0,H,hi);
 }
 // ================= Lo hondo: de -64 a 0 =================
 // Roca profunda, cuevas, vetas de mineral, lagos de lava y la piedra madre dispareja.
 // En los mundos de antes (generación 4) solo cambia lo que hay bajo cero; en los nuevos (5) las cuevas llegan hasta la superficie.
-const CARV=new Uint8Array(256);[STONE,DEEPR,DIRT,GRAVEL,SANDSTONE,GRASS,SNOWGRASS,SAND,COAL_ORE,IRON_ORE,GOLD_ORE,DIAMOND_ORE].forEach(i=>CARV[i]=1);
+const CARV=new Uint8Array(512);[STONE,DEEPR,DIRT,GRAVEL,SANDSTONE,GRASS,SNOWGRASS,SAND,COAL_ORE,IRON_ORE,GOLD_ORE,DIAMOND_ORE].forEach(i=>CARV[i]=1);
 // bocas: zonas donde los túneles pueden salir al aire
 const mouthZ=(X,Z,h)=>h>SEA+2&&vn(X/64,Z/64,105)>.7;
 // vetas: mineral, el mismo en roca profunda, intentos por chunk, alturas, tamaño, reparto en altura (0 parejo, 1 al medio, 2 abajo) y cuánto se abre
@@ -1259,6 +1426,11 @@ function deepGen(b,X0,Z0,H,B,hi,S){ // b cuenta desde y=-64
     for(let k=0;k<nv;k++){const vx=(cx+dx)*16+(r()*16|0),vz=(cz+dz)*16+(r()*16|0),u=sh===0?r():sh===1?(r()+r())/2:Math.min(r(),r()),vy=Math.floor(ya+(yb-ya)*u),n=sa+(r()*(sb-sa+1)|0);
       for(let e=0;e<n;e++){const x=vx+Math.round((r()-.5)*sw)-X0,y=vy+Math.round((r()-.5)*sw*.7),z=vz+Math.round((r()-.5)*sw)-Z0;
         if(x<0||x>15||z<0||z>15||y<-63||!G5&&y>-1)continue;const i=((y+64)<<8)|(z<<4)|x;if(i>=b.length)continue;const v=b[i];if(v===STONE)b[i]=ore;else if(v===DEEPR)b[i]=dore}}}
+  // manchas de granito, diorita y andesita (generación 6): solo cambian piedra común
+  if(GEN>=6)for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++)for(let o=0;o<6;o++){const r=rng(hash(cx+dx,cz+dz,210+o)*4294967296|0);if(r()>.68)continue;
+    const v=[GRANITO,DIORITA,ANDESITA][o%3],bx=(cx+dx)*16+r()*16-X0,bz=(cz+dz)*16+r()*16-Z0,by=-8+r()*66,R=3+r()*3,R2=R*R;
+    for(let y=Math.max(-63,Math.floor(by-R));y<=by+R;y++)for(let z=Math.max(0,Math.floor(bz-R));z<=Math.min(15,bz+R);z++)for(let x=Math.max(0,Math.floor(bx-R));x<=Math.min(15,bx+R);x++){
+      const d=(x-bx)*(x-bx)+(y-by)*(y-by)*1.7+(z-bz)*(z-bz);if(d>R2*(.7+hash3(X0+x,y,Z0+z,211)*.6))continue;const i=((y+64)<<8)|(z<<4)|x;if(i<b.length&&b[i]===STONE)b[i]=v}}
   // piedra madre: la capa de abajo entera y las cuatro de encima cada vez más salteadas
   b.fill(BEDROCK,0,256);for(let y=-63;y<=-60;y++){const L=(y+64)<<8,p=(-59-y)*.2;for(let j=0;j<256;j++)if(hash3(X0+(j&15),y,Z0+(j>>4),14)<p)b[L|j]=BEDROCK}
 }
@@ -1312,10 +1484,10 @@ function drawHouse(q){
   const bx=x-dx*(hw-1),bz=z-dz*(hd-1),ux=dz?1:0,uz=dx?1:0,at=(k,back)=>[bx+ux*k+dx*back,bz+uz*k+dz*back];
   const W0=dx?hd-1:hw-1,put=(k,v,h=1)=>{const [a,c]=at(k,0);sp(a,y+h,c,v)};
   const face=[1,0,3,2][side];
-  if(kind==='casa'){const [a,c]=at(-W0,1),[a2,c2]=at(-W0,0),d=[1,0,3,2][side];sp(a,y+1,c,BED+d);sp(a2,y+1,c2,BED+4+d);put(W0,CHEST+face);put(W0-1<1?W0:W0-1,W0>1?MESA:CHEST+face)}
-  else if(kind==='herrero'){put(-W0,FURN+face);put(-W0+1,FURN+face);put(W0,CHEST+face);if(W0>1)put(0,MESA);put(-W0,SBRICK,2)}
-  else if(kind==='escriba'){for(let k=-W0;k<=W0;k++){put(k,SHELF);put(k,k===0?LAMP:SHELF,2)}const [a,c]=at(W0,1);sp(a,y+1,c,CHEST+face)}
-  else{put(-W0,HAY);put(-W0+1,HAY);put(-W0,HAY,2);put(W0,CHEST+face)}
+  if(kind==='casa'){const [a,c]=at(-W0,1),[a2,c2]=at(-W0,0),d=[1,0,3,2][side];sp(a,y+1,c,BED+d);sp(a2,y+1,c2,BED+4+d);put(W0,CHEST+face);put(W0-1<1?W0:W0-1,W0>1?MESA:CHEST+face);if(GEN>=6&&W0>1)put(W0-1,MACETA,2)}
+  else if(kind==='herrero'){put(-W0,FURN+face);put(-W0+1,FURN+face);put(W0,CHEST+face);if(W0>1){put(0,GEN>=6?MESA_HER:MESA);if(GEN>=6)put(1,YUNQUE)}put(-W0,SBRICK,2)}
+  else if(kind==='escriba'){for(let k=-W0;k<=W0;k++){put(k,SHELF);put(k,k===0?LAMP:SHELF,2)}const [a,c]=at(W0,1);sp(a,y+1,c,CHEST+face);if(GEN>=6){const [a2,c2]=at(-W0,1);sp(a2,y+1,c2,MESA_CART)}}
+  else{put(-W0,HAY);put(-W0+1,HAY);put(-W0,HAY,2);put(W0,GEN>=6?TONEL:CHEST+face);if(GEN>=6&&W0>1)put(-W0+2,COMPOST)}
   const [ta,tc]=at(0,0);if(sg(ta,y+3,tc)===AIR)sp(ta,y+3,tc,TORCH+1+side);
 }
 const flat=(cx,cz,r,max)=>{let lo=99,hi=0;for(let k=0;k<8;k++){const a=k*Math.PI/4,h=heightAt(Math.round(cx+Math.cos(a)*r),Math.round(cz+Math.sin(a)*r));lo=Math.min(lo,h);hi=Math.max(hi,h)}return lo>SEA+1&&hi<43&&hi-lo<=max};
@@ -1328,6 +1500,7 @@ const PLANS={
     if(!ok)return null;
     const bio=biomeAt(cx,cz),cy=heightAt(cx,cz);
     const M=bio===4?{floor:SANDSTONE,wall:SANDSTONE,base:SANDSTONE,post:SANDSTONE,roof:TEJA}:bio===5?{floor:PLANKS,wall:PLANKS,base:COBBLE,post:PINE_LOG,roof:SNOW}:bio===7?{floor:PLANKS,wall:PLANKS,base:SBRICK,post:PLUM_LOG,roof:TEJA}:bio===2?{floor:PLANKS,wall:PLANKS,base:COBBLE,post:BIRCH_LOG,roof:TEJA}:{floor:PLANKS,wall:PLANKS,base:COBBLE,post:LOG,roof:TEJA};
+    if(GEN>=6&&M.wall===PLANKS){const w=bio===5?PLANKS_P:bio===7?PLANKS_C:bio===2?PLANKS_B:0;if(w)M.floor=M.wall=w}
     const parts=[],homes=[],n=5+Math.floor(r()*4),kinds=['casa','herrero','casa','escriba','granero','casa','casa','granero','casa'];const roads=[];
     const clash=(a)=>homes.some(b=>a.x0-2<=b.x1&&a.x1+2>=b.x0&&a.z0-2<=b.z1&&a.z1+2>=b.z0);
     for(let k=0,m=0;k<n*3&&m<n;k++){const a=k/n*Math.PI*2+r()*.5+(k>=n?.4:0),R=12+r()*8+(k>=n?8:0),x=Math.round(cx+Math.cos(a)*R),z=Math.round(cz+Math.sin(a)*R),y=heightAt(x,z);
@@ -2109,7 +2282,7 @@ function updateSky(dt,eye){
   if(dim!==0)rain.visible=false;
   if(dim===2){
     dayF=0;skyMat.uniforms.top.value.copy(C.end[0]);skyMat.uniforms.hor.value.copy(C.end[1]);scene.fog.color.copy(C.end[1]);
-    scene.fog.far=viewR()*CS-4;scene.fog.near=scene.fog.far*.4;hemi.color.setHex(0xc8b8e8);hemi.groundColor.setHex(0x40305a);hemi.intensity=.62;sun.intensity=0;
+    scene.fog.far=viewR()*CS-4;scene.fog.near=scene.fog.far*.62;hemi.color.setHex(0xc8b8e8);hemi.groundColor.setHex(0x40305a);hemi.intensity=.62;sun.intensity=0;
     hHemi.intensity=.55;hDir.intensity=.4;sunMesh.visible=moonMesh.visible=clouds.visible=sunGlow.visible=false;
     stars.visible=true;stars.position.copy(eye);stars.material.opacity=.8;return;
   }
@@ -2120,7 +2293,7 @@ function updateSky(dt,eye){
     ash.position.copy(eye);ash.rotation.y+=dt*.02;ash.position.y+=Math.sin(performance.now()/3000)*.5;
     return;
   }
-  stars.visible=sunMesh.visible=moonMesh.visible=sunGlow.visible=true;clouds.visible=opt.gfx>1;scene.fog.far=viewR()*CS-4;scene.fog.near=scene.fog.far*.5;
+  stars.visible=sunMesh.visible=moonMesh.visible=sunGlow.visible=true;clouds.visible=opt.gfx>1;scene.fog.far=viewR()*CS-4;scene.fog.near=scene.fog.far*(.78-.4*Math.min(1,wet||0));
   hemi.color.setHex(0xcfe3ff);hemi.groundColor.setHex(0x8c8474);
   const a=tod*Math.PI*2,sh=Math.sin(a);sunDir.set(Math.cos(a),sh,.35).normalize();
   dayF=smooth(-.12,.22,sh);const sset=Math.max(0,1-Math.abs(sh)/.3);
@@ -2660,8 +2833,9 @@ function addItem(id,n,ex){
   for(let i=0;i<inv.length&&n;i++)if(!inv[i]){const k=Math.min(n,ms);inv[i]={id,n:k};if(ex&&ex.d)inv[i].d=ex.d;if(ex&&ex.e)inv[i].e=ex.e;n-=k}
   drawBar();return n;
 }
-const count=id=>inv.reduce((a,s)=>a+(s&&s.id===id?s.n:0),0);
-function take(id,n){for(let i=inv.length-1;i>=0&&n;i--){const s=inv[i];if(s&&s.id===id){const k=Math.min(n,s.n);s.n-=k;n-=k;if(!s.n)inv[i]=null}}drawBar()}
+const ALIAS={[PLANKS]:[PLANKS,PLANKS_B,PLANKS_P,PLANKS_C]};
+const count=id=>{const L=ALIAS[id];return inv.reduce((a,s)=>a+(s&&(s.id===id||L&&L.includes(s.id))?s.n:0),0)};
+function take(id,n){for(const q of ALIAS[id]||[id])for(let i=inv.length-1;i>=0&&n;i--){const s=inv[i];if(s&&s.id===q){const k=Math.min(n,s.n);s.n-=k;n-=k;if(!s.n)inv[i]=null}}drawBar()}
 const R=(g,ins,out)=>({g,in:ins,out});
 const RECIPES=[
   R('Básico',[[LOG,1]],[PLANKS,4]),R('Básico',[[PLANKS,2]],[STICK,4]),
@@ -2697,6 +2871,32 @@ RECIPES.forEach(rc=>rc.small=[PLANKS,STICK,MESA,TORCH,GRASS,IGNEO_BRICK,WOOL,ABO
 let atTable=false;
 [[LEATHER,0],[IRON,1],[DIAMOND,2]].forEach(([mat,mi])=>[5,8,7,4].forEach((n,si)=>RECIPES.push(R('Armaduras',[[mat,n]],[ARMOR(mi,si),1]))));
 [0,1,2,3].forEach(si=>RECIPES.push(R('Armaduras',[[ARMOR(2,si),1],[INF,1]],[ARMOR(3,si),1])));
+// ---- 3.0: recetas de los bloques nuevos ----
+RECIPES.push(
+  R('Básico',[[BIRCH_LOG,1]],[PLANKS_B,4]),R('Básico',[[PINE_LOG,1]],[PLANKS_P,4]),R('Básico',[[PLUM_LOG,1]],[PLANKS_C,4]),
+  ...[[PLANKS_B,SLAB_B,FENCE_B],[PLANKS_P,SLAB_PI,FENCE_P],[PLANKS_C,SLAB_CI,FENCE_C]].flatMap(([m,a,b])=>[R('Bloques',[[m,3]],[a,6]),R('Bloques',[[m,2],[STICK,2]],[b,3])]),
+  R('Bloques',[[PLANKS_P,6]],[STAIR_PI,4]),R('Bloques',[[LISA,3]],[SLAB_L,6]),R('Bloques',[[SLAB_S,2]],[SBRICK_T,1]),
+  R('Bloques',[[COBBLE,2],[BONE,1]],[DIORITA,2]),R('Bloques',[[DIORITA,1],[COBBLE,1]],[ANDESITA,2]),R('Bloques',[[DIORITA,1],[AMBER,1]],[GRANITO,2]),
+  R('Bloques',[[GRANITO,4]],[GRANITO_P,4]),R('Bloques',[[DIORITA,4]],[DIORITA_P,4]),R('Bloques',[[ANDESITA,4]],[ANDESITA_P,4]),
+  R('Bloques',[[DEEP_COB,4]],[DEEP_POL,4]),R('Bloques',[[DEEP_POL,4]],[DEEP_BRK,4]),R('Bloques',[[DEEP_BRK,4]],[DEEP_TILE,4]),
+  R('Bloques',[[COBBLE,3]],[SLAB_COB,6]),R('Bloques',[[SBRICK,6]],[STAIR_SB,4]),R('Bloques',[[BRICK,3]],[SLAB_BR,6]),R('Bloques',[[BRICK,6]],[STAIR_BR,4]),
+  R('Bloques',[[COBBLE,6]],[WALL_C,6]),R('Bloques',[[MOSSY,6]],[WALL_M,6]),R('Bloques',[[SBRICK,6]],[WALL_S,6]),
+  R('Bloques',[[SANDSTONE,4]],[SSTONE_CUT,4]),R('Bloques',[[DIRT,1],[SAND,1]],[ARCILLA,2]),
+  R('Bloques',[[COAL,9]],[COAL_B,1]),R('Básico',[[COAL_B,1]],[COAL,9]),R('Bloques',[[MELON_S,9]],[MELON,1]),
+  R('Bloques',[[IRON_BLOCK,3],[IRON,4]],[YUNQUE,1]),R('Bloques',[[BRICK,3]],[MACETA,1]),R('Bloques',[[GLASS,6]],[PANEL,16]),
+  R('Básico',[[PLANKS,6],[SLAB,2]],[TONEL,1]),R('Básico',[[SLAB,7]],[COMPOST,1]),R('Básico',[[IRON,7]],[CALDERO,1]),
+  R('Básico',[[PLANKS,4],[REED,2]],[MESA_CART,1]),R('Básico',[[PLANKS,4],[FEATHER,2]],[MESA_FLE,1]),R('Básico',[[PLANKS,4],[IRON,2]],[MESA_HER,1]),R('Básico',[[PLANKS,2],[STRING,2]],[TELAR,1]),
+  R('Bloques',[[DIRT,1],[LEAVES,2]],[MUSGO,1]),R('Bloques',[[DIRT,2],[GRAVEL,2]],[TIERRA_G,4]),
+  R('Bloques',[[BASALT,1],[IGNEA,1]],[PIEDRA_N,2]),R('Bloques',[[PIEDRA_N,4]],[PN_POL,4]),R('Bloques',[[PN_POL,4]],[PN_BRK,4]),
+  R('Bloques',[[IGNEO_BRICK,2],[EMBERM,2]],[IGNEO_R,2]),R('Bloques',[[ICE,4]],[HIELO_C,1]),
+  R('Bloques',[[SAND,4],[FLOWER_R,1]],[ARENA_R,4]),R('Bloques',[[ARENA_R,4]],[ARENISCA_R,2]),R('Bloques',[[AMBER,4]],[AMBAR_B,1]),R('Básico',[[AMBAR_B,1]],[AMBER,4]),
+  R('Básico',[[WOOL,1]],[LANA0,1]),R('Básico',[[LANA0,1]],[WOOL,1]),
+  ...LANAS.slice(1).map(([n,c,src],i)=>R('Bloques',[[LANA0,4],...src.map(s=>[s,1])],[LANA0+i+1,4])),
+  ...TERRAS.map(([n,c,src],i)=>R('Bloques',[[TERRACOTA,4],...src.map(s=>[s,1])],[TERRA0+i,4])),
+  ...ALF.map(([n,w],i)=>R('Bloques',[[LANA0+w,2]],[ALFOMBRA0+i,3])));
+// las recetas chicas se pueden hacer en la cuadrícula de 2×2 de la mochila
+{const S=new Set([PLANKS_B,PLANKS_P,PLANKS_C,COAL,AMBER,LANA0,WOOL,GRANITO_P,DIORITA_P,ANDESITA_P,DEEP_POL,DEEP_BRK,DEEP_TILE,PN_POL,PN_BRK,SSTONE_CUT,ARCILLA,TIERRA_G,DIORITA,ANDESITA,GRANITO,SBRICK_T,ARENISCA_R,HIELO_C,MUSGO,PIEDRA_N,IGNEO_R,AMBAR_B,...ALF.map((_,i)=>ALFOMBRA0+i)]);RECIPES.forEach(rc=>{if(S.has(rc.out[0])&&rc.g!=='Armaduras')rc.small=true})}
+
 
 // ================= HUD =================
 const iconCache={};
@@ -2831,7 +3031,7 @@ function drawPreview(dt){const c=$('pView');if(state!=='craft'||c.offsetParent==
 addEventListener('pointermove',e=>{if(pv&&!pv.bad){pv.x=e.clientX;pv.y=e.clientY}});
 // ---- cofre ----
 function chestAt(x,y,z){const k=fKey(x,y,z);let c=chests.get(k);if(!c){const g=isGenChest(x,y,z);chests.set(k,c={x,y,z,d:dim,l:g?1:0,k:0,s:g?lootFor(x,y,z):Array(27).fill(null)})}return c}
-function openChest(x,y,z){curC=chestAt(x,y,z);state='chest';clearKeys();snd('cofreA',.7,en(x,y,z));drawChest();show('chest');if(document.pointerLockElement)document.exitPointerLock()}
+function openChest(x,y,z){curC=chestAt(x,y,z);$('chest').querySelector('h2').textContent=get(x,y,z)===TONEL?'Tonel':'Cofre';state='chest';clearKeys();snd('cofreA',.7,en(x,y,z));drawChest();show('chest');if(document.pointerLockElement)document.exitPointerLock()}
 function drawChest(){const c=curC;if(!c)return;const g=$('cGrid');g.textContent='';
   c.s.forEach((_,i)=>g.append(slotUI({get:()=>c.s[i],set:q=>{c.s[i]=q;chestSync(c)},quick:q=>addItem(q.id,q.n,q)})));
   drawBag($('cBag'),q=>{const l=putRange(c.s,q,0,27);if(l<q.n)chestSync(c);return l})}
@@ -3317,7 +3517,7 @@ function ray(max=6){
 }
 function setBlock(x,y,z,id,later){
   if(x<0||z<0||x>=WX||z>=WZ||y<YB||y>=YT)return;
-  const ch=chunkAt(x>>4,z>>4);if(id)cGrow(ch,y);const bi=BI(x,y,z),old=bi<ch.b.length?ch.b[bi]:AIR;if(bi<ch.b.length)ch.b[bi]=id;
+  const ch=chunkAt(x>>4,z>>4);if(id)cGrow(ch,y);if(id>255)cWide(ch);const bi=BI(x,y,z),old=bi<ch.b.length?ch.b[bi]:AIR;if(bi<ch.b.length)ch.b[bi]=id;
   if(BL[id].crop<3||BL[id].sapling)ch.grow.push(bi);
   if(mp)mpEdit(x,y,z,id);else edPut(dim,(z>>4)*NC+(x>>4),LI(x,y,z),id,W.cl?++W.clock:0);
   if(BL[old].light||BL[id].light||BL[old].nest||BL[id].nest)scanLights(ch,x>>4,z>>4);
@@ -3364,7 +3564,7 @@ function eat(){
 }
 // ¿lo que tengo delante se puede usar? (puertas, cofres, aldeanos, animales…)
 function usable(){if(p.crouch)return false;const h=ray(),mx=Math.min(3.8,h?h.t:3.8);if(rayFolk(mx))return true;const a=rayAnimal(mx);if(a&&a.K.eat&&heldId()===a.K.eat)return true;
-  const id=h?get(h.x,h.y,h.z):0;return h&&h.t<5&&(isFurn(id)||isChest(id)||isBed(id)||id===MESA||id===ALTAR||isDoor(id)||id===BARREL&&heldId()===TORCH)}
+  const id=h?get(h.x,h.y,h.z):0;return h&&h.t<5&&(isFurn(id)||isChest(id)||isBed(id)||id===MESA||id===ALTAR||isDoor(id)||id===BARREL&&heldId()===TORCH||id===TELAR||id===YUNQUE||id===MESA_HER||id===MESA_CART||id===COMPOST&&!!COMPV[heldId()])}
 function useSpecial(h){ // objetos que hacen algo al usarlos
   const id=heldId(),it=heldIt();
   if(id===BUCKET||id===WATERB||id===LAVAB)return useBucket();
@@ -3377,12 +3577,19 @@ function useSpecial(h){ // objetos que hacen algo al usarlos
   if(id===ABONO){if(useAbono(h))fx.swing=1;return true}
   return false}
 // dónde puede crecer cada planta
-function rootOk(id,x,y,z){const u=get(x,y-1,z),soil=isGrass(u)||u===DIRT||u===MOONM;if(id===LILY)return u===WATER;if(id===MUSH||id===EMBERM)return BL[u].solid&&!BL[u].boxes;if(id===DEADBUSH)return soil||u===SAND;if(id===MOONF)return soil||u===PALE;
+function rootOk(id,x,y,z){const u=get(x,y-1,z),soil=isGrass(u)||u===DIRT||u===MOONM||u===PODZOL||u===MUSGO||u===TIERRA_G||u===MICELIO;if(id===LILY)return u===WATER;if(id===MUSH||id===EMBERM||id===CHAMPI)return BL[u].solid&&!BL[u].boxes;if(id===DEADBUSH)return soil||u===SAND;if(id===MOONF)return soil||u===PALE;
   if(id===REED)return(soil||u===SAND||u===GRAVEL)&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>LIQ[get(x+a,y-1,z+b)]===WATER||LIQ[get(x+a,y,z+b)]===WATER);return soil}
+// compostador: cada planta que echas puede subirlo un nivel; con 7 niveles suelta abono
+const COMPV={[SEEDS]:.3,[LEAVES]:.3,[BIRCH_LEAVES]:.3,[PINE_LEAVES]:.3,[PLUM_LEAVES]:.3,[SAPLING]:.3,[TALLGRASS]:.3,[HELECHO]:.65,[WHEAT_I]:.65,[APPLE]:.65,[MELON_S]:.5,
+  [FLOWER_R]:.65,[FLOWER_Y]:.65,[BELL]:.65,[LAVANDA]:.65,[ORQUIDEA]:.65,[MARGARITA]:.65,[ACIANO]:.65,[TULIPAN]:.65,[LIRIO]:.65,[MUSH]:.65,[CHAMPI]:.65,[CACTUS]:.5,[REED]:.5,[LILY]:.65,[PUMPKIN]:.65,[MELON]:.65,[BREAD]:.85,[HAY]:.85,[MUSGO]:.65};
+const compL=new Map();
+function compostar(h){const id=heldId(),c=COMPV[id];if(!c)return false;const k=fKey(h.x,h.y,h.z);let l=compL.get(k)||0;fx.swing=1;
+  mpSwing();if(mode==='survival')take(id,1);sBloque('pone',COMPOST,.5,h.x,h.y,h.z);if(Math.random()<c)l++;
+  if(l>=7){compL.delete(k);spawnDrop(ABONO,h.x+.5,h.y+1.2,h.z+.5,1);ui('toma',.6);toast('¡El compostador dio abono!')}else{compL.set(k,l);toast('Compostador: '+l+' de 7')}return true}
 function place(){
   if(!p.crouch){const h=ray(),mx=Math.min(3.8,h?h.t:3.8),v=rayFolk(mx);if(v){openTrade(v);return}const a=rayAnimal(mx);if(a&&feedAnimal(a)){fx.swing=1;return}}
   const h0=ray(),hid=h0?get(h0.x,h0.y,h0.z):0;
-  if(h0&&!p.crouch){if(isFurn(hid)){openFurn(h0.x,h0.y,h0.z);return}if(isChest(hid)){openChest(h0.x,h0.y,h0.z);return}if(isBed(hid)){useBed(h0.x,h0.y,h0.z);return}if(hid===MESA){openCraft(true);return}if(hid===ALTAR){openAltar();return}
+  if(h0&&!p.crouch){if(isFurn(hid)){openFurn(h0.x,h0.y,h0.z);return}if(isChest(hid)){openChest(h0.x,h0.y,h0.z);return}if(isBed(hid)){useBed(h0.x,h0.y,h0.z);return}if(hid===MESA){openCraft(true);return}if(hid===ALTAR){openAltar();return}if(hid===TELAR){openCraft(true);return}if(hid===YUNQUE||hid===MESA_HER){openAltar();return}if(hid===MESA_CART){openMap();return}if(hid===COMPOST&&compostar(h0))return;
     if(isDoor(hid)){const b=BL[hid],o=h0.y+(b.half?-1:1),nx=hid+(b.open?-4:4),oid=get(h0.x,o,h0.z);setBlock(h0.x,h0.y,h0.z,nx);if(isDoor(oid))setBlock(h0.x,o,h0.z,DOOR+(b.half?0:8)+(b.open?0:4)+b.dir);snd(b.open?'puertaC':'puertaA',.7,en(h0.x,h0.y,h0.z));fx.swing=1;return}
     if(hid===BARREL&&heldId()===TORCH){prime(h0.x,h0.y,h0.z);goal('boom');fx.swing=1;return}}
   if(useSpecial(h0))return;
@@ -4004,6 +4211,7 @@ const ui=(n,v=.5,r=1)=>snd(n,v,0,r);
 const callar=h=>{if(!h||!AC)return;const t=AC.currentTime;h.a.gain.setTargetAtTime(0,t,.03);try{h.s.stop(t+.2)}catch(e){}};
 // de qué está hecho cada bloque, para los oídos
 const matM=new Map(),MATL={};for(const [m,L] of Object.entries({vidrio:[GLASS,ICE,LAMP,MOONLAMP],nieve:[SNOW,SNOWGRASS],grava:[GRAVEL],arena:[SAND,ASH],metal:[IRON_BLOCK,GOLD_BLOCK,INF_BLOCK,GRATE,RAIL],cristal:[DIAMOND_BLOCK,BRASA,OFRENDA,PORTAL,END_PORTAL],hueso:[BONEB,EGG],seta:[CAP,STEM,MUSH,EMBERM],pasto:[HAY],lana:[MOONM],hoja:[CACTUS,NEST],madera:[SHELF]}))L.forEach(i=>MATL[i]=m);
+[[ARENA_R,'arena'],[YUNQUE,'metal'],[CALDERO,'metal'],[MUSGO,'pasto'],[PANEL,'vidrio'],[HIELO_C,'vidrio'],[AMBAR_B,'cristal'],[CHAMPI,'seta']].forEach(([i,m])=>MATL[i]=m);
 function matDe(id){let m=matM.get(id);if(m)return m;const b=BL[id]||{};
   m=MATL[id]||(LIQ[id]?'agua':b.web?'red':b.leaf?'hoja':b.plant?'pasto':b.bed||b.cloth?'lana':b.torch||b.wood||b.door||b.ladder?'madera':isGrass(id)?'pasto':b.dig?'tierra':'piedra');matM.set(id,m);return m}
 const en=(x,y,z)=>({x:x+.5,y:y+.5,z:z+.5}),sPaso=(id,v,P,r)=>snd('paso_'+matDe(id),v,P,r,15),sBloque=(k,id,v,x,y,z)=>snd(k+'_'+matDe(id),v,en(x,y,z));
@@ -4319,7 +4527,7 @@ function dropsOf(id){const b=BL[id],R=(a,c)=>a+(Math.random()*(c-a+1)|0);
   if(b.crop!==undefined)return b.crop===3?[[WHEAT_I,R(1,2)],[SEEDS,R(1,3)]]:[[SEEDS,1]];
   if(id===TALLGRASS)return Math.random()<.16?[[SEEDS,1]]:[];
   if(b.leaf){const o=[];if(Math.random()<.35)o.push([id,1]);if(Math.random()<.07)o.push([SAPLING,1]);if(id===LEAVES&&Math.random()<.07)o.push([APPLE,1]);if(Math.random()<.05)o.push([STICK,1]);return o}
-  if(id===PUMPKIN)return[[PUMPKIN,1]];if(id===GRAVEL&&Math.random()<.12)return[[COAL,1]];
+  if(id===PUMPKIN)return[[PUMPKIN,1]];if(id===MELON)return[[MELON_S,R(3,7)]];if(id===GRAVEL&&Math.random()<.12)return[[COAL,1]];
   const d=b.drop!==undefined?b.drop:id;return d&&Math.random()<(b.chance||1)?[[d,1]]:[]}
 
 // ================= Clima =================
@@ -4399,7 +4607,7 @@ function applyEds(s){
       if(old>c||(old===c&&(W.ed[d].get(k).get(li)>=id)))continue;
       edPut(d,k,li,id,c);const x=X0+(li&15),y=LY(li),z=Z0+((li>>4)&15);
       if(!isChest(id))chests.delete(d+':'+x+','+y+','+z);
-      if(!ck||y<YB||y>=YT)continue;if(id)cGrow(ck,y);const bi=BI(x,y,z),was=bi<ck.b.length?ck.b[bi]:AIR;
+      if(!ck||y<YB||y>=YT)continue;if(id)cGrow(ck,y);if(id>255)cWide(ck);const bi=BI(x,y,z),was=bi<ck.b.length?ck.b[bi]:AIR;
       if(was!==id){const la=LIQ[was],lb=LIQ[id];ck.b[bi]=id;if(suelto)cambio(was,id,x,y,z);
         if((la||lb)&&now-(flowOwn.get(k)||-1e9)<4000)wakeL(la||lb,x,y,z); // si yo también muevo agua aquí, reviso el borde
         if((!was||la)&&(!id||lb)){if(la===LAVA||lb===LAVA){soft.add(k);markLazy(x,z,dim===1?1:15,y)}if(la===WATER||lb===WATER)markW(x,z,y)}
@@ -4460,7 +4668,7 @@ function oldPeer(pe,n){if(!mp)return;mp.old=mp.old||new Set();if(mp.old.has(pe))
 function golpeo(a){if(!AC||a.d!==dim||Math.hypot(a.x-p.x,a.z-p.z)>20)return;const c=Math.cos(a.pitch),X=-Math.sin(a.yaw)*c,Y=Math.sin(a.pitch),Z=-Math.cos(a.yaw)*c;for(let t=.3;t<4.6;t+=.25){const x=Math.floor(a.x+X*t),y=Math.floor(a.y+1.62+Y*t),z=Math.floor(a.z+Z*t),id=get(x,y,z);if(id&&!LIQ[id]){sBloque('pica',id,.38,x,y,z);return}}}
 function applyPeer(pe){
   const pr=pe.presence;if(!pr||typeof pr!=='object')return;
-  if(typeof pr.n==='string'){if([1,2,3,4,5].includes(pr.G))adoptGen(pr.G,Number.isFinite(pr.cr)?pr.cr:0);else if(pr.g===1||pr.g===2)adoptGen(pr.g,0);else if(W.gen>=4)oldPeer(pe.peer,pr.n)}
+  if(typeof pr.n==='string'){if([1,2,3,4,5,6].includes(pr.G))adoptGen(pr.G,Number.isFinite(pr.cr)?pr.cr:0);else if(pr.g===1||pr.g===2)adoptGen(pr.g,0);else if(W.gen>=4)oldPeer(pe.peer,pr.n)}
   let a=mp.av.get(pe.peer);
   const ps=Array.isArray(pr.p)&&pr.p.length===5&&pr.p.every(Number.isFinite)?pr.p:null;
   if(!a&&ps){
@@ -4658,8 +4866,22 @@ const DIRN=['norte','noroeste','oeste','suroeste','sur','sureste','este','norest
 const zoneN=()=>dim===1?'Inframundo':dim===2?'El Confín':BIO[GEN>1?biomeAt(Math.floor(p.x),Math.floor(p.z)):0];
 let infoT=0,fpsN=0;
 function drawInfo(dt){if((infoT-=dt)>0)return;infoT=.1;const el=$('info');el.hidden=!opt.info;if(!opt.info)return;
-  const a='Posición: '+posTxt(p),b=`Mirando al ${facing()} · ${zoneN()} · Día ${(W.day||0)+1}${dim===0&&dayF<=.5?' (noche)':''}${mode==='creative'?p.fly?' · Volando':' · Creativo':''}${opt.info>1?` · ${fpsN} fps`:''}`;
-  if($('iPos').textContent!==a)$('iPos').textContent=a;if($('iDet').textContent!==b)$('iDet').textContent=b}
+  const f3=v=>(Math.round(v*1000)/1000).toFixed(3),full=opt.info>1,X=rx(p.x),Y=Math.floor(p.y+.01),Z=rz(p.z),d=(Math.round(p.yaw/(Math.PI/4))%8+8)%8;
+  const L=[];if(full)L.push(`Mundo de bloques ${APPV} (${fpsN} fps)`);
+  L.push(`XYZ: ${f3(p.x-WX/2)} / ${f3(p.y)} / ${f3(p.z-WZ/2)}`,`Bloque: ${X} ${Y} ${Z}`);
+  if(full)L.push(`Chunk: ${X&15} ${Y&15} ${Z&15} en ${X>>4} ${Y>>4} ${Z>>4}`);
+  L.push(`Mirando: ${facing()} (hacia ${['-Z','-X -Z','-X','-X +Z','+Z','+X +Z','+X','+X -Z'][d]})`+(full?` (${(((-p.yaw*180/Math.PI)%360+360)%360).toFixed(1)} / ${(p.pitch*180/Math.PI).toFixed(1)})`:''));
+  L.push(`Bioma: ${zoneN()}`);
+  if(full){const x=Math.floor(p.x),z=Math.floor(p.z),y=Math.floor(p.y+.2),s=dim===0?Math.round(skyL(x,y,z)*15):0,k=lightNear(x,y,z);L.push(`Luz: ${Math.max(Math.round(s*(.2+.8*dayF)),k)} (${s} cielo, ${k} bloques)`)}
+  const hh=(6+tod*24)%24,clk=dim===0?` · ${String(Math.floor(hh)).padStart(2,'0')}:${String(Math.floor(hh%1*60)).padStart(2,'0')}`:'';
+  L.push(`Día ${(W.day||0)+1}${clk}${mode==='creative'?p.fly?' · Volando':' · Creativo':''}`);
+  if(full){L.push(`Modo: ${mode==='creative'?'creativo':'supervivencia'} · Dificultad ${['pacífica','normal','difícil'][W.diff]||'normal'}`);const h=ray();if(h)L.push(`Bloque mirado: ${nameOf(get(h.x,h.y,h.z))} (${rx(h.x)} ${h.y} ${rz(h.z)})`)}
+  const a=L.join('\n');if($('iPos').textContent!==a)$('iPos').textContent=a;if($('iDet').textContent)$('iDet').textContent=''}
+// luz de los bloques cerca (antorchas, faroles, lava...): la más fuerte que llega, contando la distancia
+let lightC={t:0,k:'',v:0};
+function lightNear(x,y,z){const now=performance.now(),k=x+','+y+','+z;if(k===lightC.k&&now-lightC.t<500)return lightC.v;let m=0;
+  for(let dy=-8;dy<=8;dy++)for(let dz=-8;dz<=8;dz++)for(let dx=-8;dx<=8;dx++){const e=Math.abs(dx)+Math.abs(dy)+Math.abs(dz);if(e>14)continue;const l=BL[get(x+dx,y+dy,z+dz)].light;if(l&&l-e>m)m=l-e}
+  lightC={t:now,k,v:m};return m}
 // dónde dejar al jugador al ir a un punto: sobre el suelo o flotando en el agua; nunca en una cueva, en lava ni en el vacío
 function landAt(X,Z,y0,fly){const bl=y=>BL[get(X,y,Z)].solid||BL[get(X,y+1,Z)].solid,fl=y=>BL[get(X,y,Z)].solid||LIQ[get(X,y,Z)];
   if(y0!==null){let y=Math.max(YB+1,Math.min(YT-1,y0));if(bl(y))while(y<YT&&bl(y))y++;else if(!fly)while(y>YB&&!fl(y-1))y--;return y>YB&&(fly||LIQ[get(X,y-1,Z)]!==LAVA)?[X,y,Z]:null}
@@ -4672,6 +4894,8 @@ function die(){state='dead';clearKeys();$('deadWhy').textContent=deadWhy;const l
 // ---- hornos: cada uno guarda lo que cocina; cocinar tarda 10 s por objeto, el carbón dura 80 s (8 objetos) ----
 const SMELT={[IRON_ORE]:IRON,[GOLD_ORE]:GOLD,[INF_ORE]:INF,[SAND]:GLASS,[COBBLE]:STONE,[RAW]:COOKED,[FISH]:FISHC,[LOG]:COAL,[BIRCH_LOG]:COAL,[IGNEA]:IGNEO_BRICK,[PINE_LOG]:COAL,[PLUM_LOG]:COAL,[SBRICK]:SBRICK_C};
 const FUEL={[COAL]:80,[LOG]:15,[BIRCH_LOG]:15,[PLANKS]:15,[STICK]:5,[PINE_LOG]:15,[PLUM_LOG]:15,[SAPLING]:5,[LADDER]:8,[FENCE]:15,[DOOR]:10,[SLAB]:8,[STAIR]:15,[LAVAB]:600};
+Object.assign(SMELT,{[STONE]:LISA,[SANDSTONE]:SSTONE_L,[ARCILLA]:TERRACOTA,[DEEP_COB]:DEEPR});
+Object.assign(FUEL,{[PLANKS_B]:15,[PLANKS_P]:15,[PLANKS_C]:15,[SLAB_B]:8,[SLAB_PI]:8,[SLAB_CI]:8,[FENCE_B]:15,[FENCE_P]:15,[FENCE_C]:15,[STAIR_PI]:15,[COAL_B]:800,[TONEL]:15,[COMPOST]:15,[MESA_CART]:15,[MESA_FLE]:15,[MESA_HER]:15,[TELAR]:15});
 const COOK=10,furnaces=new Map();let curF=null,furnT=0;
 const fKey=(x,y,z)=>dim+':'+x+','+y+','+z;
 function furnAt(x,y,z){const k=fKey(x,y,z);let f=furnaces.get(k);if(!f)furnaces.set(k,f={x,y,z,d:dim,in:null,fuel:null,out:null,burn:0,burnMax:1,cook:0});return f}
@@ -4759,7 +4983,8 @@ function command(t){const [c,...a]=t.slice(1).toLowerCase().split(/\s+/);
 const playing=()=>state==='play'&&(locked||freeLook)&&$('travel').hidden;
 addEventListener('mousemove',e=>{if(!playing()||Math.abs(e.movementX)>250||Math.abs(e.movementY)>250)return;
   const k=.0026*opt.sens/100;p.yaw-=e.movementX*k;p.pitch=Math.max(-1.55,Math.min(1.55,p.pitch-e.movementY*k))});
-canvas.addEventListener('mousedown',e=>{if(!playing())return;e.preventDefault();if(e.button===1){const h=ray();if(h&&mode==='creative'){let id=get(h.x,h.y,h.z);const d=BL[id].drop;if(BL[id].hide&&d)id=d;inv[sel]={id,n:1};lastHeld=-1;drawBar()}}else if(e.button===2){mouseR=true;rep=0}else if(e.button===0){mouseL=clic=true;rep=0}});
+function pickHave(id){const d=BL[id].drop;if(BL[id].hide&&d)id=d;const i=inv.findIndex(q=>q&&q.id===id);if(i<0)return;if(i<10){pick(i);return}const t=inv[sel];inv[sel]=inv[i];inv[i]=t;lastHeld=-1;drawBar();pick(sel)}
+canvas.addEventListener('mousedown',e=>{if(!playing())return;e.preventDefault();if(e.button===1){const h=ray();if(h&&mode==='creative'){let id=get(h.x,h.y,h.z);const d=BL[id].drop;if(BL[id].hide&&d)id=d;inv[sel]={id,n:1};lastHeld=-1;drawBar()}else if(h)pickHave(get(h.x,h.y,h.z))}else if(e.button===2){mouseR=true;rep=0}else if(e.button===0){mouseL=clic=true;rep=0}});
 addEventListener('mouseup',e=>{if(e.button===2)mouseR=false;else if(e.button===0)mouseL=false});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('wheel',e=>{if(playing())pick(sel+(e.deltaY>0?1:-1))},{passive:true});
@@ -4841,7 +5066,7 @@ scr('scrMain');
 // Cada mundo vive en el navegador (IndexedDB): una ficha con el jugador y los cofres, y aparte los chunks que cambiaste.
 // Al guardar solo se escriben los chunks tocados desde la última vez.
 const newId=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const newW=o=>({id:null,name:'Mundo',seed:1337,mode:'survival',diff:1,gen:5,keep:null,kind:'sp',code:'',created:Date.now(),played:0,time:0,thumb:'',sp:null,
+const newW=o=>({id:null,name:'Mundo',seed:1337,mode:'survival',diff:1,gen:6,keep:null,kind:'sp',code:'',created:Date.now(),played:0,time:0,thumb:'',sp:null,
   ed:[new Map(),new Map(),new Map()],cl:null,dc:new Set(),dirty:false,...o});
 W=newW({});
 function edPut(d,k,li,id,c){let m=W.ed[d].get(k);if(!m)W.ed[d].set(k,m=new Map());
@@ -4850,7 +5075,7 @@ function edPut(d,k,li,id,c){let m=W.ed[d].get(k);if(!m)W.ed[d].set(k,m=new Map()
 // ---- guardado en este navegador (IndexedDB) ----
 // NO CAMBIAR NUNCA el nombre 'mundo-de-bloques', la versión 1 ni los almacenes 'worlds' y 'chunks': ahí están las partidas de todas
 // las versiones anteriores y cada versión nueva tiene que abrirlas tal cual. Lo nuevo se guarda dentro de ellos, con claves nuevas.
-const APPV='2.9';
+const APPV='3.0';
 const store=(()=>{
   const mem={w:new Map(),c:new Map()},BK='~copia|';let db=null,busy=null,tries=0,gave=false,merging=null;
   const rq=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
@@ -4891,12 +5116,12 @@ const store=(()=>{
 })();
 const METAK=['id','name','seed','mode','diff','gen','keep','kind','code','created','played','time','thumb','sp','app'];
 const metaOf=w=>{const m={};METAK.forEach(k=>m[k]=w[k]);return m};
-function packChunk(w,d,k){const m=w.ed[d].get(k),n=m.size,li=new([...m.keys()].some(l=>l>65535)?Uint32Array:Uint16Array)(n),id=new Uint8Array(n),c=w.cl?new Float64Array(n):null,cm=w.cl&&w.cl[d].get(k);let i=0;
+function packChunk(w,d,k){const m=w.ed[d].get(k),n=m.size,li=new([...m.keys()].some(l=>l>65535)?Uint32Array:Uint16Array)(n),id=new([...m.values()].some(v=>v>255)?Uint16Array:Uint8Array)(n),c=w.cl?new Float64Array(n):null,cm=w.cl&&w.cl[d].get(k);let i=0;
   m.forEach((v,l)=>{li[i]=l;id[i]=v;if(c)c[i]=cm&&cm.get(l)||1;i++});return{d,k,li,id,c}}
 function readChunk(w,q){if(!q||![0,1,2].includes(q.d)||!(q.k>=0&&q.k<NC*NC)||!q.li||!q.id)return;const m=new Map(),cm=new Map();
   for(let i=0;i<q.li.length;i++){const l=q.li[i],v=q.id[i];if(!(l>=0&&l<EK)||!(v===0||isBlock(v)))continue;m.set(l,v);cm.set(l,q.c&&q.c[i]>0?q.c[i]:1)}
   w.ed[q.d].set(q.k,m);if(w.cl)w.cl[q.d].set(q.k,cm)}
-const cleanMeta=m=>({name:cleanTxt(m.name,28)||'Mundo',seed:Number.isFinite(m.seed)?m.seed|0:1337,mode:m.mode==='creative'?'creative':'survival',diff:[0,1,2].includes(m.diff)?m.diff:1,gen:[1,2,3,4,5].includes(m.gen)?m.gen:2,keep:Array.isArray(m.keep)?m.keep.filter(Number.isSafeInteger):null,
+const cleanMeta=m=>({name:cleanTxt(m.name,28)||'Mundo',seed:Number.isFinite(m.seed)?m.seed|0:1337,mode:m.mode==='creative'?'creative':'survival',diff:[0,1,2].includes(m.diff)?m.diff:1,gen:[1,2,3,4,5,6].includes(m.gen)?m.gen:2,keep:Array.isArray(m.keep)?m.keep.filter(Number.isSafeInteger):null,
   kind:m.kind==='mp'?'mp':'sp',code:m.kind==='mp'?cleanCode(m.code):'',created:+m.created||Date.now(),played:+m.played||0,time:+m.time||0,thumb:typeof m.thumb==='string'&&/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(m.thumb)?m.thumb:'',sp:m.sp&&typeof m.sp==='object'?m.sp:null,app:typeof m.app==='string'?m.app.slice(0,12):''});
 const cleanTxt=(v,n)=>(typeof v==='string'?v:'').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/g,'').trim().slice(0,n);
 async function loadWorld(id){

@@ -4,6 +4,8 @@ Juego sandbox de bloques en 3D, en primera o tercera persona, hecho con HTML y t
 
 Es un juego original: nombre, texturas, criaturas, sonidos, música, letra, logo e interfaz son propios y están hechos con código.
 
+La versión 3.0 trae 97 bloques nuevos para construir: tablones, losas y cercas de abedul, pino y ciruelo; escalones de pino, de ladrillo y de ladrillo de piedra; piedra lisa, granito, diorita y andesita (también pulidos); roca profunda picada, en ladrillos, en baldosas y pulida; muros de piedra que se unen entre sí; paneles de vidrio; 16 colores de lana, 8 de terracota y 8 alfombras; arena y arenisca roja, hielo compacto, musgo, podsol, micelio, helechos y cinco flores nuevas. Hay bloques que sirven para algo: el tonel guarda cosas como un cofre, el compostador convierte semillas y plantas en abono, el telar abre la mesa de fabricar, el yunque y la mesa de herrería abren el altar, y la mesa de cartografía abre el mapa. Las coordenadas ahora tienen el formato clásico (XYZ, bloque, hacia dónde miras con su eje, zona, día y hora), en letra blanca con sombra y sin fondo; con F3 dos veces sale todo: fps, chunk, giro, luz, modo y el bloque que miras. La niebla empieza más lejos, así que el paisaje se ve hasta el borde. Los mundos nuevos traen granito, diorita y andesita bajo tierra, arcilla bajo el agua poco honda, podsol y helechos en la taiga, musgo en el pantano, sandías en la sabana y aldeas con tonel, compostador, macetas, yunque y mesas de oficio. Los mundos que ya tenías conservan su terreno tal cual, y los bloques nuevos se pueden usar en todos.
+
 La versión 2.9 cuida tus partidas en cada actualización: los mundos, la mochila, los cofres, tu posición y los mundos con amigos siguen igual al abrir una versión nueva. Antes de abrir un mundo con una versión nueva se guarda una copia, y en «Editar mundo» aparece «Volver a como estaba antes de actualizar» por si algo no te gusta. Si el navegador tarda en abrir el guardado, el menú lo dice y tus mundos aparecen solos en cuanto responde; lo que juegues mientras tanto también se guarda. Si el navegador corta la conexión con el guardado, el juego se vuelve a conectar solo. Además los bloques se ven con la luz clásica: cada cara tiene su brillo fijo (arriba la más clara, los costados más oscuros), sin bordes claros en las aristas, y hay dibujos nuevos para la grava, los minerales, el pasto y el corte de los troncos. Los dibujos siguen siendo propios.
 
 La versión 2.8 le da a todo un estilo de píxeles clásico: los bloques, el agua, la lava y las grietas se dibujan en 16×16 con pocos tonos; los objetos y las herramientas tienen dibujos nítidos de 16×16 con contorno, y las criaturas y los personajes tienen un píxel de piel por cada 1/16 de bloque, igual que los bloques. Todos los dibujos son nuevos y propios.
@@ -27,6 +29,7 @@ También puedes abrir `index.html` en un navegador.
 | W A S D | moverse |
 | Ratón | mirar |
 | Clic izquierdo | romper bloque / atacar |
+| Clic del medio | tomar el bloque que miras (en supervivencia, si lo tienes en la mochila) |
 | Clic derecho | poner bloque / usar mesa, horno, cofre, cama, puerta o altar / hablar con un aldeano / dar de comer a un animal |
 | Clic derecho (mantener) | comer / tensar el arco (suelta para disparar) |
 | Clic derecho con armadura | ponértela |
@@ -36,7 +39,7 @@ También puedes abrir `index.html` en un navegador.
 | Shift | agacharse (no te caes de los bordes) / bajar en el agua |
 | E o botón «Mochila» | mochila, armadura y fabricar |
 | M | mapa (señala un punto para ver sus coordenadas) |
-| F3 | mostrar la posición, la posición y los fps, o nada |
+| F3 | mostrar las coordenadas, todos los datos o nada |
 | Q | tirar un objeto (Ctrl + Q, todos) |
 | T o Intro | chat y comandos (`/ayuda`) |
 | F | volar (modo creativo) |
@@ -49,7 +52,19 @@ En el celular aparecen controles táctiles: palanca para andar, arrastrar para m
 
 ## Coordenadas
 
-Arriba a la izquierda sale tu posición con tres números: cuánto estás al este, a qué altura y cuánto al sur. El 0, 0 es el centro del mundo, y la primera vez apareces ahí o cerca. Hacia el oeste y hacia el norte los números son negativos. Debajo dice hacia dónde miras, en qué zona estás y qué día es.
+Arriba a la izquierda, en letra blanca con sombra y sin fondo, sale:
+
+```
+XYZ: 120.500 / 64.000 / -40.500
+Bloque: 120 64 -41
+Mirando: norte (hacia -Z)
+Bioma: Llanura
+Día 3 · 14:20
+```
+
+Los tres números de XYZ dicen cuánto estás al este, a qué altura y cuánto al sur. El 0, 0 es el centro del mundo, y la primera vez apareces ahí o cerca. Hacia el oeste y hacia el norte los números son negativos. «Bloque» es el bloque donde tienes los pies y «Mirando» dice hacia dónde miras y hacia qué lado crecen o bajan los números.
+
+Pulsa F3 para cambiar entre las coordenadas, todos los datos o nada. Con todos los datos se agregan la versión y los fps, el chunk donde estás, el giro de la cámara en grados, la luz del lugar, el modo y la dificultad, y el nombre y la posición del bloque que miras. En Opciones está lo mismo.
 
 La altura va de −64 (piedra madre, abajo del todo) a 320 (lo más alto donde se puede construir). El mar está a la altura 20.
 
@@ -80,7 +95,9 @@ Son los mismos números en la pantalla, en el mapa, al morir (para volver por tu
   - En el Confín: observatorios, jardines colgantes, esqueletos de wyrm y balizas.
 - Nidos de criaturas en los lugares peligrosos: sacan criaturas cuando te acercas y dan experiencia si los rompes.
 - Arcos lunares en el Confín: vencido el Wyrm, llevan de la isla central a las islas lejanas.
-- Bloques con forma: puertas, cercas, losas, escalones, escaleras de mano, faroles y más.
+- Bloques con forma: puertas, cercas, losas, escalones, escaleras de mano, faroles, muros, paneles de vidrio, alfombras y más.
+- Bloques de construcción: piedra, piedra lisa, granito, diorita y andesita (y pulidos), roca profunda (picada, en ladrillos, en baldosas y pulida), ladrillos de piedra (musgosos, agrietados y cincelados), piedra negra y sus ladrillos, ladrillo ígneo rojo, arenisca normal, lisa, cortada y roja, tablones de roble, abedul, pino y ciruelo, terracota de 8 colores, lana de 16 colores, bloque de carbón, bloque de ámbar, hielo compacto y más.
+- Bloques que sirven para algo: tonel (27 casillas, como un cofre), compostador (cada semilla o planta lo llena un poco; lleno, da abono), telar (abre la mesa de fabricar), yunque y mesa de herrería (abren el altar rúnico), mesa de cartografía (abre el mapa), caldero, maceta y sandía (se rompe en rodajas para comer).
 - Agua y lava que corren: el agua avanza hasta 7 bloques por el piso, busca los bordes, cae y se seca si quitas el bloque donde nace. La lava hace lo mismo más despacio y llega a 3 bloques (7 en el Inframundo). Donde se tocan se forma piedra. La corriente arrastra al jugador, a las criaturas y a los objetos tirados, y se lleva flores y antorchas.
 - Objetos con física: la arena y la grava caen; flores, antorchas, rieles, cactus y puertas se sueltan si les quitas el apoyo; las hojas se caen al cortar el árbol; los objetos tirados flotan, se juntan y se queman en la lava; las explosiones empujan lo que tengan cerca y bajo el agua no rompen bloques.
 - Granja: ara con la azada, siembra, usa abono y cosecha trigo para hacer pan. Los animales se crían dándoles trigo (semillas para las gallinas) y los brotes se vuelven árboles.
@@ -120,9 +137,9 @@ Son los mismos números en la pantalla, en el mapa, al morir (para volver por tu
 - Tercera persona con un personaje propio: un explorador con chaqueta de cuero, camisa mostaza, mochila y botas, pintado píxel a píxel. Los demás jugadores llevan la chaqueta de su color.
 - Animaciones del personaje: balanceo de brazos y piernas al caminar, inclinación al correr, respiración en reposo, agacharse, brazos abiertos al saltar o caer, brazadas al nadar de pie, nado acostado con brazadas y patadas, gateo, golpe con el brazo, comer, tensar el arco y destello rojo al recibir daño. El cuerpo sigue a la cabeza con un poco de retraso.
 - Nadar: en el agua honda, con Ctrl o doble W, te acuestas y nadas a 5,4 m/s hacia donde miras: mira abajo para bucear y arriba para volver a la superficie, donde flotas con los ojos fuera del agua. Al soltar W te pones de pie. Nadando cabes por túneles de un bloque de alto, y si sales a un hueco seco igual de bajo, sigues acostado y avanzas gateando hasta que haya lugar para pararte. Para salir del agua, nada hasta la orilla y pulsa Espacio. Nadar gasta un poco de comida, y bajo el agua se te acaba el aire.
-- Letra propia, «Bloques»: una letra de píxeles con trazos de 2 píxeles, hecha para el juego. Se dibuja siempre en tamaños exactos (8, 16, 24, 32 o 40 píxeles), así que se ve nítida, sin borrones, en las coordenadas, los nombres de los lugares, los menús y los nombres de los jugadores. Tiene acentos, ñ, ¿ y ¡.
+- Letra propia, «Bloques»: una letra de píxeles con trazos de 2 píxeles, hecha para el juego, y una versión fina de 1 píxel, «Bloques fina», para las coordenadas. Se dibuja siempre en tamaños exactos (8, 16, 24, 32 o 40 píxeles), así que se ve nítida, sin borrones, en las coordenadas, los nombres de los lugares, los menús y los nombres de los jugadores. Tiene acentos, ñ, ¿ y ¡.
 - En primera persona, el brazo lleva la manga de la chaqueta y la mano se mueve al cambiar de objeto.
-- Ciclo de día y noche: el día dura 10 minutos y la noche otros 10. Nubes de bloques en 3D, agua y lava animadas, sin sombras proyectadas para que vaya más fluido.
+- Ciclo de día y noche: el día dura 10 minutos y la noche otros 10. La niebla empieza cerca del borde de lo que ves y se espesa con la lluvia. Nubes de bloques en 3D, agua y lava animadas, sin sombras proyectadas para que vaya más fluido.
 - Hierba alta y flores en manchas, sin tapar todo; robles y abedules con corteza y anillos detallados; el verde del pasto cambia según la zona. Las cuevas son más oscuras cuanto más hondas, con niebla oscura bajo tierra.
 - Menú principal con el mundo de fondo y opciones de gráficos, distancia de visión, campo de visión y sensibilidad.
 
@@ -166,6 +183,7 @@ Pulsa **Jugar con amigos**, escribe tu nombre y un código de mundo, y comparte 
 - Los mundos de un jugador creados con la 2.0 o la 2.1 reciben las construcciones nuevas en las zonas que no tocaste. Los creados antes de la versión 2 conservan su terreno tal cual.
 - En un mundo compartido todos usan la misma receta de terreno: manda la copia más antigua, para que todos vean lo mismo. Si alguien entra con la versión anterior del juego, a los demás les sale un aviso para que recargue la página.
 - Los mundos compartidos de antes de la 2.2 se quedan como estaban. Las construcciones nuevas salen al usar un código nuevo.
+- Los mundos creados antes de la 3.0, solos o con amigos, conservan su terreno bloque por bloque. Lo que la 3.0 agrega al terreno (granito, diorita, andesita, arcilla, podsol, musgo, flores nuevas y lo nuevo de las aldeas) sale en los mundos nuevos. Los bloques nuevos se pueden poner en cualquier mundo.
 - En multijugador se comparten los bloques, los cofres, la hora y el chat. Las criaturas, los aldeanos y los hornos son de cada jugador.
 - No hay cuentas ni contraseñas. Para seguir en otro aparato usa **Tu perfil → Guardar copia de todo** y carga ese archivo allí.
 - Si borras los datos del navegador o juegas en una ventana privada, los mundos se pierden: exporta antes una copia.
